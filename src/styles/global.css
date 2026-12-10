@@ -1,0 +1,256 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-white);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--bg-royal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-hero);
+  line-height: 0.88;
+}
+
+h2 {
+  font-size: var(--text-h2);
+  line-height: 0.9;
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+  max-width: 58ch;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Crisp tactile 3D game buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.72rem 1.6rem;
+  border-radius: var(--radius-btn);
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.btn-gold {
+  background-color: var(--bg-gold);
+  color: var(--bg-navy);
+  box-shadow: 0 4px 0 var(--bg-gold-shadow);
+}
+
+.btn-gold:hover {
+  background-color: #ffd56b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--bg-gold-shadow);
+}
+
+.btn-gold:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--bg-gold-shadow);
+}
+
+.btn-royal {
+  background-color: var(--bg-royal);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--bg-royal-deep);
+}
+
+.btn-royal:hover {
+  background-color: #1c46a8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--bg-royal-deep);
+}
+
+.btn-royal:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--bg-royal-deep);
+}
+
+.btn-outline-dark {
+  background-color: #ffffff;
+  color: var(--ink);
+  border: 1.5px solid rgba(16, 42, 81, 0.24);
+  box-shadow: none;
+}
+
+.btn-outline-dark:hover {
+  background-color: var(--bg-surface);
+  border-color: rgba(16, 42, 81, 0.55);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--ink);
+  border: 1.5px solid rgba(16, 42, 81, 0.22);
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-surface);
+}
+
+.btn-primary {
+  background-color: var(--accent-red);
+  color: #ffffff;
+  box-shadow: 0 4px 0 #7b2213;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-red-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #7b2213;
+}
+
+.btn-link-light,
+.btn-link-royal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--bg-royal);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.btn-link-light:hover,
+.btn-link-royal:hover {
+  color: var(--accent-red);
+}
+
+.btn-link-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--accent-red);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.btn-link-gold:hover {
+  color: var(--bg-royal);
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 0.5rem 1.05rem;
+  font-size: var(--text-sm);
+}
+
+.btn[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+}

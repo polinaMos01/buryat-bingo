@@ -1,0 +1,745 @@
+---
+interface WordCard {
+  id: string;
+  buryat: string;
+  english: string;
+  phonetic: string;
+  image: string;
+  audio: string;
+}
+
+interface StepItem {
+  number: string;
+  title: string;
+  detail: string;
+}
+
+interface Props {
+  headline: string;
+  description: string;
+  steps: StepItem[];
+  tryTurnLabel: string;
+  audioHint?: string;
+  cards: WordCard[];
+}
+
+const { cards } = Astro.props;
+const boardCards = cards.slice(0, 16);
+
+const figmaSteps = [
+  {
+    title: 'Choose a board',
+    detail: 'Give everyone a board. Put the picture cards and tokens within reach.',
+    icon: 'grid',
+  },
+  {
+    title: 'Flip, say, match',
+    detail: 'Reveal a card, say the word, and cover the matching picture with a token.',
+    icon: 'cards',
+  },
+  {
+    title: 'Call "Bingo!"',
+    detail: 'Cover four in a row — across, down, or diagonally.',
+    icon: 'star',
+  },
+];
+---
+
+<section id="how-to-play" class="htp-section" aria-labelledby="htp-heading">
+  <div class="container htp-layout">
+    <!-- Left: Interactive 4x4 board with subtle tactile invite micro-animation (no cluttered text badges) -->
+    <div class="htp-studio">
+      <div class="bingo-board" id="htp-bingo-board">
+        <div class="bingo-board__grid" role="grid" aria-label="Interactive 4 by 4 Buryat Bingo board">
+          {boardCards.map((card, index) => (
+            <button
+              type="button"
+              class:list={['board-cell', { 'is-invite': index === 0 }]}
+              data-cell-index={index}
+              data-word-id={card.id}
+              data-buryat={card.buryat}
+              data-english={card.english}
+              data-phonetic={card.phonetic}
+              data-image={card.image}
+              data-audio={card.audio}
+              aria-label={`${card.buryat} (${card.english}) — tap to place token`}
+            >
+              <img
+                src={card.image}
+                alt={`${card.buryat} — ${card.english}`}
+                class="board-cell__img"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="board-cell__ghost-token" aria-hidden="true">
+                <img src="./images/tokens/token-soyombo.png" alt="" width="40" height="40" />
+              </span>
+              <span class="board-cell__token" aria-hidden="true">
+                <img src="./images/tokens/token-soyombo.png" alt="" width="48" height="48" />
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div class="bingo-board__footer">
+          <span class="bingo-board__brand" id="board-progress-label">0 / 4 in a row</span>
+          <span class="bingo-board__status" id="board-bingo-badge" hidden>Bingo — 4 in a row!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Exact Figma "YOUR FIRST BINGO." steps + gold Try a turn button -->
+    <div class="htp-copy">
+      <p class="eyebrow htp-eyebrow">How to play</p>
+      <h2 id="htp-heading" class="htp-heading">
+        <span class="line-cream">Your first</span>
+        <span class="line-gold">Bingo.</span>
+      </h2>
+
+      <ol class="htp-steps">
+        {figmaSteps.map((step, i) => (
+          <li class="htp-step" data-htp-step={i}>
+            <span class="htp-step__icon" aria-hidden="true">
+              {step.icon === 'grid' && (
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="7" height="7" x="3" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="14" rx="1" />
+                  <rect width="7" height="7" x="3" y="14" rx="1" />
+                </svg>
+              )}
+              {step.icon === 'cards' && (
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="18" x="7" y="3" rx="2" />
+                  <path d="M3 7v11a2 2 0 0 0 2 2h9" />
+                </svg>
+              )}
+              {step.icon === 'star' && (
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              )}
+            </span>
+            <div class="htp-step__body">
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="htp-controls">
+        <button type="button" class="btn btn-royal" id="htp-try-turn-btn">
+          Try a turn
+        </button>
+        <button type="button" class="btn btn-outline-dark" id="htp-reset-btn" hidden>
+          Reset board
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { playBuryatWord } from '../scripts/audio';
+
+  const board = document.getElementById('htp-bingo-board');
+  const tryBtn = document.getElementById('htp-try-turn-btn') as HTMLButtonElement | null;
+  const resetBtn = document.getElementById('htp-reset-btn') as HTMLButtonElement | null;
+  const bingoBadge = document.getElementById('board-bingo-badge');
+  const progressLabel = document.getElementById('board-progress-label');
+  const stepItems = Array.from(document.querySelectorAll<HTMLLIElement>('[data-htp-step]'));
+
+  if (board && tryBtn && resetBtn) {
+    const cells = Array.from(board.querySelectorAll<HTMLButtonElement>('.board-cell'));
+    const demoSequence = [0, 5, 10, 15];
+    let demoStep = 0;
+    let lastWordText = '';
+    let hasInteracted = false;
+    let inviteIdx = 0;
+
+    // Gentle living micro-animation: softly cycles the inviting pulse + floating token across diagonal tiles until the user clicks
+    const inviteTimer = window.setInterval(() => {
+      if (hasInteracted) return;
+      cells.forEach((c) => c.classList.remove('is-invite'));
+      inviteIdx = (inviteIdx + 1) % demoSequence.length;
+      cells[demoSequence[inviteIdx]]?.classList.add('is-invite');
+    }, 2200);
+
+    function stopInvite(): void {
+      if (hasInteracted) return;
+      hasInteracted = true;
+      window.clearInterval(inviteTimer);
+      cells.forEach((c) => c.classList.remove('is-invite'));
+    }
+
+    function highlightStep(idx: number): void {
+      stepItems.forEach((el, i) => el.classList.toggle('is-current', i === idx));
+    }
+
+    async function speakCell(cell: HTMLButtonElement): Promise<void> {
+      stopInvite();
+      const id = cell.dataset.wordId ?? '';
+      const buryat = cell.dataset.buryat ?? '';
+      const english = cell.dataset.english ?? '';
+      const audio = cell.dataset.audio ?? '';
+
+      lastWordText = `${buryat} — ${english}`;
+
+      cells.forEach((c) => c.classList.remove('is-speaking'));
+      cell.classList.add('is-speaking');
+
+      await playBuryatWord(audio, id);
+    }
+
+    cells.forEach((cell) => {
+      cell.addEventListener('click', () => {
+        cell.classList.toggle('is-marked');
+        resetBtn.removeAttribute('hidden');
+        highlightStep(1);
+        void speakCell(cell);
+        checkBingo();
+      });
+    });
+
+    function checkBingo(): void {
+      const lines = [
+        [0, 1, 2, 3],
+        [4, 5, 6, 7],
+        [8, 9, 10, 11],
+        [12, 13, 14, 15],
+        [0, 4, 8, 12],
+        [1, 5, 9, 13],
+        [2, 6, 10, 14],
+        [3, 7, 11, 15],
+        [0, 5, 10, 15],
+        [3, 6, 9, 12],
+      ];
+
+      cells.forEach((c) => c.classList.remove('is-winning'));
+      let won = false;
+      let bestLine = 0;
+      for (const line of lines) {
+        const count = line.filter((idx) => cells[idx]?.classList.contains('is-marked')).length;
+        if (count > bestLine) bestLine = count;
+        if (count === 4) {
+          line.forEach((idx) => cells[idx]?.classList.add('is-winning'));
+          won = true;
+        }
+      }
+
+      if (progressLabel) {
+        const suffix = lastWordText ? ` · ${lastWordText}` : '';
+        progressLabel.textContent = won
+          ? `4 / 4 in a row!${suffix}`
+          : `${bestLine} / 4 in a row${suffix}`;
+      }
+
+      if (won) {
+        bingoBadge?.removeAttribute('hidden');
+        resetBtn?.removeAttribute('hidden');
+        highlightStep(2);
+      } else {
+        bingoBadge?.setAttribute('hidden', '');
+      }
+    }
+
+    tryBtn.addEventListener('click', () => {
+      if (demoStep >= demoSequence.length) {
+        resetBoard();
+      }
+      const targetIdx = demoSequence[demoStep];
+      const cell = cells[targetIdx];
+      if (cell) {
+        cell.classList.add('is-marked');
+        highlightStep(demoStep === 0 ? 0 : 1);
+        void speakCell(cell);
+      }
+      demoStep += 1;
+      resetBtn.removeAttribute('hidden');
+      checkBingo();
+
+      if (demoStep >= demoSequence.length) {
+        tryBtn.textContent = 'Bingo! Play again';
+      } else {
+        tryBtn.textContent = `Try another turn (${demoStep}/4)`;
+      }
+    });
+
+    function resetBoard(): void {
+      demoStep = 0;
+      lastWordText = '';
+      cells.forEach((c) => {
+        c.classList.remove('is-marked', 'is-winning', 'is-speaking', 'is-invite');
+      });
+      bingoBadge?.setAttribute('hidden', '');
+      resetBtn?.setAttribute('hidden', '');
+      if (progressLabel) progressLabel.textContent = '0 / 4 in a row';
+      highlightStep(0);
+      if (tryBtn) tryBtn.textContent = 'Try a turn';
+    }
+
+    resetBtn.addEventListener('click', resetBoard);
+    highlightStep(0);
+  }
+</script>
+
+<style>
+  /* Sized to fit comfortably in 100svh on crisp white */
+  .htp-section {
+    background-color: var(--bg-white);
+    color: var(--ink);
+    min-height: calc(100svh - 76px);
+    display: flex;
+    align-items: center;
+    padding-block: clamp(2rem, 4vh, 3.75rem);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .htp-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
+    gap: clamp(2rem, 4.5vw, 4.75rem);
+    align-items: center;
+  }
+
+  /* Viewport-aware board width so 4x4 grid + audio bar NEVER overflow 100svh */
+  .htp-studio {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    width: min(100%, clamp(300px, 50svh, 430px));
+    margin-inline: auto;
+  }
+
+  .htp-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: flex-start;
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    background: var(--bg-gold-soft);
+    border: 1px solid rgba(205, 143, 36, 0.36);
+    color: var(--ink);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .htp-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-red);
+    box-shadow: 0 0 0 0 rgba(179, 58, 37, 0.55);
+    animation: htp-pulse 1.8s infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes htp-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(179, 58, 37, 0.55);
+    }
+    70% {
+      box-shadow: 0 0 0 7px rgba(179, 58, 37, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(179, 58, 37, 0);
+    }
+  }
+
+  .bingo-board {
+    padding: 0.65rem 0.65rem 0.55rem;
+    background-color: #ffffff;
+    border: 1.5px solid rgba(16, 42, 81, 0.14);
+    border-radius: 12px;
+    box-shadow: 0 20px 44px rgba(16, 42, 81, 0.12);
+  }
+
+  .bingo-board__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.36rem;
+  }
+
+  .board-cell {
+    position: relative;
+    padding: 0;
+    border: 1.5px solid rgba(16, 42, 81, 0.14);
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #ffffff;
+    cursor: pointer;
+    aspect-ratio: 3 / 4;
+    transition:
+      transform 160ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      box-shadow 160ms var(--ease-out);
+  }
+
+  .board-cell:hover {
+    transform: translateY(-2px) scale(1.02);
+    border-color: var(--bg-royal);
+    box-shadow: 0 6px 14px rgba(16, 42, 81, 0.25);
+    z-index: 2;
+  }
+
+  .board-cell.is-invite {
+    border-color: var(--bg-gold);
+    animation: card-invite-pulse 2s ease-in-out infinite;
+    z-index: 2;
+  }
+
+  @keyframes card-invite-pulse {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+      box-shadow: 0 0 0 2px rgba(255, 203, 85, 0.7), 0 6px 14px rgba(16, 42, 81, 0.14);
+    }
+    50% {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 0 4px rgba(255, 203, 85, 0.95), 0 12px 22px rgba(16, 42, 81, 0.24);
+    }
+  }
+
+  .board-cell__ghost-token {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 260ms var(--ease-out);
+  }
+
+  .board-cell__ghost-token img {
+    width: 52%;
+    height: auto;
+    filter: drop-shadow(0 6px 10px rgba(16, 42, 81, 0.28));
+  }
+
+  .board-cell.is-invite:not(.is-marked) .board-cell__ghost-token {
+    opacity: 0.72;
+    animation: ghost-token-hover 2s ease-in-out infinite;
+  }
+
+  @keyframes ghost-token-hover {
+    0%, 100% {
+      transform: translateY(-4px) scale(0.92) rotate(-6deg);
+    }
+    50% {
+      transform: translateY(2px) scale(1.04) rotate(4deg);
+    }
+  }
+
+  .board-cell.is-speaking {
+    border-color: var(--accent-red);
+    box-shadow: 0 0 0 2.5px rgba(179, 58, 37, 0.55);
+    z-index: 3;
+  }
+
+  .board-cell.is-winning {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(255, 203, 85, 0.9);
+  }
+
+  .board-cell__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .board-cell__audio-pip {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    display: grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: rgba(16, 43, 102, 0.78);
+    color: var(--gold);
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+    pointer-events: none;
+  }
+
+  .board-cell:hover .board-cell__audio-pip,
+  .board-cell.is-hint .board-cell__audio-pip,
+  .board-cell.is-speaking .board-cell__audio-pip {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .board-cell__token {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(16, 43, 102, 0.16);
+    opacity: 0;
+    transform: scale(0.55) rotate(-14deg);
+    pointer-events: none;
+    transition:
+      opacity 180ms var(--ease-out),
+      transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .board-cell__token img {
+    width: 66%;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(10, 24, 58, 0.42));
+  }
+
+  .board-cell.is-marked .board-cell__token {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+
+  .bingo-board__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid rgba(16, 42, 81, 0.14);
+  }
+
+  .bingo-board__brand {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .bingo-board__status {
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    background-color: var(--accent-red);
+    color: #fff9e9;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .bingo-board__status[hidden] {
+    display: none;
+  }
+
+  .word-readout {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    background-color: rgba(255, 249, 233, 0.08);
+    border: 1px solid rgba(255, 249, 233, 0.22);
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--ink-on-dark);
+    transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .word-readout:hover,
+  .word-readout.is-pulsing {
+    border-color: var(--gold);
+    background-color: rgba(255, 249, 233, 0.14);
+  }
+
+  .word-readout__thumb {
+    width: 34px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1.5px solid #fff3d5;
+    flex-shrink: 0;
+  }
+
+  .word-readout__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .word-readout__line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem;
+    font-size: 0.92rem;
+  }
+
+  .word-readout__line strong {
+    font-family: var(--font-body);
+    font-weight: 700;
+    color: var(--ink-on-dark);
+  }
+
+  .word-readout__line em {
+    font-style: normal;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .word-readout__line span {
+    color: var(--ink-on-dark-muted);
+  }
+
+  .word-readout__sep {
+    opacity: 0.45;
+  }
+
+  .word-readout__sub {
+    font-size: 0.72rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .word-readout__speaker {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--bg-navy);
+    flex-shrink: 0;
+  }
+
+  /* Right column: Light editorial steps */
+  .htp-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .htp-eyebrow {
+    color: var(--bg-royal);
+    margin-bottom: 0.7rem;
+  }
+
+  .htp-heading {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(3rem, min(5.6vw, 10vh), 5.25rem);
+    line-height: 0.88;
+    margin-bottom: clamp(1.25rem, 2.5vh, 2rem);
+  }
+
+  .line-cream {
+    color: var(--ink);
+  }
+
+  .line-gold {
+    color: var(--accent-red);
+  }
+
+  .htp-steps {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.95rem, 2vh, 1.35rem);
+    margin: 0 0 clamp(1.35rem, 2.8vh, 2rem);
+    padding: 0;
+    list-style: none;
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .htp-step {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: start;
+  }
+
+  .htp-step__icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    color: var(--bg-royal);
+    opacity: 0.88;
+    margin-top: 0.05rem;
+    transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+
+  .htp-step.is-current .htp-step__icon {
+    opacity: 1;
+    color: var(--accent-red);
+    transform: scale(1.08);
+  }
+
+  .htp-step__body h3 {
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+
+  .htp-step__body p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  .htp-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .htp-helper-note {
+    margin-top: 0.9rem;
+    font-size: 0.8rem;
+    color: var(--ink-subtle);
+    max-width: 42ch;
+  }
+
+  .htp-helper-note strong {
+    color: var(--bg-royal);
+    font-weight: 700;
+  }
+
+  @media (max-width: 960px) {
+    .htp-section {
+      min-height: auto;
+      padding-block: 3.5rem;
+    }
+
+    .htp-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .htp-studio {
+      width: min(100%, 420px);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .htp-controls {
+      width: 100%;
+    }
+
+    .htp-controls :global(.btn) {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .htp-live-dot {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import HeroV7 from './HeroV7.astro';
+import FullTableSplit from './FullTableSplit.astro';
+import LookSayConnect from './LookSayConnect.astro';
+import InsideTheBox from './InsideTheBox.astro';
+import WorldInOneBox from './WorldInOneBox.astro';
+import HowToPlay from './HowToPlay.astro';
+import GetTheGame from './GetTheGame.astro';
+import OneMoreRound from './OneMoreRound.astro';
+import CartDrawer from './CartDrawer.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  product: CollectionEntry<'products'>['data'];
+}
+
+const { product } = Astro.props;
+---
+
+<BaseLayout title={product.meta.title} description={product.meta.description}>
+  <Header brandName={product.name} />
+
+  <main>
+    <!-- 1 & 2. Hero + Gold Game at a Glance bar -->
+    <HeroV7
+      eyebrow={product.eyebrow}
+      priceFormatted={product.priceFormatted}
+      boxImage={product.hero.boxImage}
+      boxAlt={product.hero.boxAlt}
+      stats={product.stats}
+    />
+
+    <!-- 3. Full-bleed family feature split -->
+    <FullTableSplit />
+
+    <!-- 4. Look. Say. Connect. -->
+    <LookSayConnect />
+
+    <!-- 5. Interactive 3D Unboxing (Three.js + GSAP ScrollTrigger) -->
+    <InsideTheBox
+      headline={product.unbox.headline}
+      description={product.unbox.description}
+      scrollPrompt={product.unbox.scrollPrompt}
+      stages={product.unbox.stages}
+      contents={product.unbox.contents}
+    />
+
+    <!-- 6. A Whole World. In One Box. -->
+    <WorldInOneBox />
+
+    <!-- 7. How to Play — Interactive 4x4 board with Buryat audio + Try a turn -->
+    <HowToPlay
+      headline={product.howToPlay.headline}
+      description={product.howToPlay.description}
+      steps={product.howToPlay.steps}
+      tryTurnLabel={product.howToPlay.tryTurnLabel}
+      audioHint={product.howToPlay.audioHint}
+      cards={product.howToPlay.cards}
+    />
+
+    <!-- 8. Bring Bingo Home (Purchase CTA) -->
+    <GetTheGame
+      name={product.name}
+      edition={product.edition}
+      priceFormatted={product.priceFormatted}
+      description={product.purchase.description}
+      addToCartLabel={product.purchase.addToCartLabel}
+      amazonLabel={product.purchase.amazonLabel}
+      amazonUrl={product.amazonUrl}
+      ageWarning={product.purchase.ageWarning}
+      highlights={product.purchase.highlights}
+      boxImage={product.hero.boxImage}
+    />
+
+    <!-- 9. One More Round? Closing CTA -->
+    <OneMoreRound ctaHref="#get-the-game" ctaLabel="Get the game" />
+  </main>
+
+  <Footer
+    brandName={product.name}
+    credits={product.footer.credits}
+    backToTopLabel={product.footer.backToTopLabel}
+  />
+
+  <CartDrawer
+    productName={product.name}
+    edition={product.edition}
+    price={product.price}
+    priceFormatted={product.priceFormatted}
+    thumbnail={product.hero.boxImage}
+    amazonUrl={product.amazonUrl}
+    amazonLabel={product.purchase.amazonLabel}
+  />
+</BaseLayout>
+
+<script>
+  import { initSmoothMotion } from '../scripts/motion';
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSmoothMotion, { once: true });
+  } else {
+    initSmoothMotion();
+  }
+</script>

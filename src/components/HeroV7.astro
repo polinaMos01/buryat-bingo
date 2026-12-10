@@ -1,0 +1,550 @@
+---
+interface Props {
+  eyebrow: string;
+  priceFormatted: string;
+  boxImage: string;
+  boxAlt: string;
+  stats: Array<{ value: string; label: string }>;
+}
+
+const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
+---
+
+<div class="hero-screen">
+  <section class="hero-figma" aria-labelledby="hero-heading">
+    <div class="hero-bg-glow" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">{eyebrow}</p>
+
+        <h1 id="hero-heading" class="hero-title">
+          <span class="line-primary">Little words.</span>
+          <span class="line-accent">Big moments.</span>
+        </h1>
+
+        <p class="hero-desc">
+          A picture, a word, a little friendly competition. Discover Buryatia, one
+          family game night at a time.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#get-the-game" class="btn btn-royal hero-cta">
+            Get the game
+          </a>
+          <a href="#inside-the-box" class="btn-link-royal hero-secondary">
+            Watch it unfold
+          </a>
+          <span class="hero-price-tag" aria-label={`Price ${priceFormatted}`}>
+            {priceFormatted}
+          </span>
+        </div>
+
+        <a href="#full-table" class="hero-table-note">
+          <span class="hero-thumb-frame">
+            <img
+              src="./images/lifestyle/family-game-night.jpg"
+              alt="Buryat family playing Buryat Bingo together around a warm table"
+              width="107"
+              height="68"
+              loading="eager"
+            />
+          </span>
+          <span class="hero-thumb-caption">For everyone<br />at the table.</span>
+        </a>
+      </div>
+
+      <div class="hero-stage" aria-label="Buryat Bingo box, cards, and Soyombo token above a miniature Buryat steppe landscape">
+        <div class="stage-ring" aria-hidden="true"></div>
+
+        <img
+          src="./images/hero/steppe-island.png"
+          alt=""
+          aria-hidden="true"
+          width="941"
+          height="627"
+          class="stage-island"
+          loading="eager"
+        />
+
+        <div class="stage-bur-eng" aria-hidden="true">
+          <span class="lang-bur">BUR</span>
+          <span class="lang-eng">ENG</span>
+        </div>
+
+        <div class="stage-box-wrap">
+          <img
+            src={boxImage}
+            alt={boxAlt}
+            width="660"
+            height="460"
+            class="stage-box"
+            loading="eager"
+          />
+        </div>
+
+        <img
+          src="./images/cards/nokhoi.png"
+          alt="Нохой — Dog picture card"
+          width="140"
+          height="196"
+          class="stage-card stage-card-left"
+          loading="eager"
+        />
+
+        <img
+          src="./images/cards/modon.png"
+          alt="Модон — Tree picture card"
+          width="140"
+          height="196"
+          class="stage-card stage-card-right"
+          loading="eager"
+        />
+
+        <img
+          src="./images/tokens/token-soyombo.png"
+          alt="Red and gold Buryat Soyombo game token"
+          width="76"
+          height="76"
+          class="stage-token"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="glance-bar" aria-label="Game at a glance">
+    <div class="container glance-grid">
+      <div class="glance-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <span><strong>2–12</strong> players</span>
+      </div>
+
+      <div class="glance-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+        <span><strong>Ages 3+</strong></span>
+      </div>
+
+      <div class="glance-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        <span><strong>10–20</strong> minutes</span>
+      </div>
+
+      <div class="glance-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+        </svg>
+        <span><strong>5</strong> ways to play</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  /* Full adaptive viewport first screen on crisp white: Header (76px) + Hero + Gold Glance Bar = 100svh (capped for ultra-tall displays) */
+  .hero-screen {
+    display: flex;
+    flex-direction: column;
+    min-height: min(calc(100svh - 76px), 960px);
+    background: var(--bg-white);
+  }
+
+  .hero-figma {
+    position: relative;
+    flex: 1 0 auto;
+    display: flex;
+    align-items: center;
+    background: var(--bg-white);
+    color: var(--ink);
+    padding-block: clamp(1.75rem, 3.8vh, 3.5rem);
+    overflow: hidden;
+  }
+
+  .hero-bg-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 50% 68% at 72% 46%,
+      rgba(255, 203, 85, 0.14) 0%,
+      rgba(214, 230, 242, 0.22) 38%,
+      rgba(255, 255, 255, 0) 70%
+    );
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-eyebrow {
+    color: var(--bg-royal);
+    margin-bottom: clamp(0.75rem, 1.6vh, 1.25rem);
+  }
+
+  .hero-title {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(3.4rem, min(7.4vw, 13.5vh), 8.2rem);
+    line-height: 0.86;
+    letter-spacing: -0.022em;
+    margin-bottom: clamp(1rem, 2.2vh, 1.6rem);
+  }
+
+  .line-primary {
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .line-accent {
+    color: var(--accent-red);
+    white-space: nowrap;
+  }
+
+  .hero-desc {
+    color: var(--ink-muted);
+    font-size: clamp(0.98rem, 1.15vw, 1.14rem);
+    line-height: 1.56;
+    max-width: 37ch;
+    margin-bottom: clamp(1.25rem, 2.6vh, 1.9rem);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.45rem;
+    margin-bottom: clamp(1.4rem, 3.2vh, 2.35rem);
+  }
+
+  .hero-cta {
+    min-height: 52px;
+    padding-inline: 1.65rem;
+    font-size: 0.98rem;
+  }
+
+  .hero-price-tag {
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ink);
+    padding: 0.3rem 0.72rem;
+    border-radius: 5px;
+    background: var(--bg-gold-soft);
+    border: 1px solid rgba(205, 143, 36, 0.35);
+  }
+
+  .hero-table-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    text-decoration: none;
+    margin-left: clamp(0rem, 8vw, 7.5rem);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .hero-table-note:hover {
+    transform: translateY(-2px);
+  }
+
+  .hero-thumb-frame {
+    width: 102px;
+    height: 66px;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 3px solid #ffffff;
+    box-shadow: 0 10px 24px rgba(16, 42, 81, 0.18);
+    transform: rotate(-4deg);
+    flex-shrink: 0;
+  }
+
+  .hero-thumb-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-thumb-caption {
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--ink-muted);
+  }
+
+  /* Right product stage */
+  .hero-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 765 / 620;
+    max-height: calc(100svh - 210px);
+  }
+
+  .stage-ring {
+    position: absolute;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(23, 60, 145, 0.08);
+    background: radial-gradient(
+      circle at 46% 36%,
+      rgba(255, 203, 85, 0.16) 0%,
+      rgba(214, 230, 242, 0.28) 56%,
+      rgba(241, 246, 251, 0.1) 78%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  .stage-island {
+    position: absolute;
+    z-index: 1;
+    width: 102%;
+    max-width: none;
+    height: auto;
+    bottom: -2%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 16px 26px rgba(16, 42, 81, 0.16));
+  }
+
+  .stage-box-wrap {
+    position: relative;
+    z-index: 2;
+    width: 70%;
+    transform: translateY(-6%) rotate(0.9deg);
+    filter: drop-shadow(0 24px 36px rgba(16, 42, 81, 0.28));
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .hero-stage:hover .stage-box-wrap {
+    transform: translateY(-7.5%) rotate(0deg);
+  }
+
+  .stage-box {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+  }
+
+  .stage-card {
+    position: absolute;
+    z-index: 3;
+    width: 16%;
+    height: auto;
+    border-radius: 6px;
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 14px 24px rgba(16, 42, 81, 0.22);
+    transition: transform 0.45s var(--ease-out);
+  }
+
+  .stage-card-left {
+    left: 1%;
+    bottom: 24%;
+    transform: rotate(-16deg);
+  }
+
+  .stage-card-right {
+    right: 2%;
+    top: 24%;
+    transform: rotate(15deg);
+  }
+
+  .hero-stage:hover .stage-card-left {
+    transform: rotate(-19deg) translate(-4px, -5px);
+  }
+
+  .hero-stage:hover .stage-card-right {
+    transform: rotate(18deg) translate(4px, -5px);
+  }
+
+  .stage-token {
+    position: absolute;
+    z-index: 4;
+    right: 12%;
+    bottom: 14%;
+    width: 10.5%;
+    height: auto;
+    filter: drop-shadow(0 8px 14px rgba(16, 42, 81, 0.26));
+    transform: rotate(-10deg);
+  }
+
+  .stage-bur-eng {
+    position: absolute;
+    z-index: 4;
+    top: 4%;
+    right: 6%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 0.95rem;
+    border-radius: 6px;
+    background: var(--gold);
+    box-shadow: 0 4px 0 #bd8a26, 0 12px 22px rgba(16, 42, 81, 0.16);
+    transform: rotate(11deg);
+    font-family: var(--font-display);
+    font-size: 1.38rem;
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+  }
+
+  .lang-bur {
+    color: var(--bg-navy);
+  }
+
+  .lang-eng {
+    color: var(--accent-red);
+  }
+
+  /* Section 2 — Signature Honey Gold Game at a Glance bar */
+  .glance-bar {
+    flex-shrink: 0;
+    background: var(--bg-gold);
+    border-top: 1px solid rgba(205, 143, 36, 0.22);
+    border-bottom: 1px solid rgba(205, 143, 36, 0.25);
+    color: var(--bg-navy);
+  }
+
+  .glance-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    min-height: 74px;
+  }
+
+  .glance-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.9rem 0.75rem;
+    font-size: 0.98rem;
+    font-weight: 400;
+    color: var(--bg-navy);
+    border-left: 1px solid rgba(184, 128, 37, 0.22);
+  }
+
+  .glance-item:first-child {
+    border-left: none;
+  }
+
+  .glance-item strong {
+    font-weight: 700;
+  }
+
+  @media (max-width: 960px) {
+    .hero-screen {
+      min-height: auto;
+    }
+
+    .hero-figma {
+      padding-block: 2.5rem 3rem;
+    }
+
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.25rem;
+    }
+
+    .line-primary,
+    .line-accent {
+      white-space: normal;
+    }
+
+    .hero-table-note {
+      margin-left: 0;
+    }
+
+    .hero-actions {
+      width: 100%;
+    }
+
+    .hero-cta {
+      width: 100%;
+    }
+
+    .hero-stage {
+      max-height: none;
+      max-width: 480px;
+      margin-inline: auto;
+      overflow: visible;
+    }
+
+    .stage-island {
+      width: 98%;
+    }
+
+    .stage-box-wrap {
+      width: 70%;
+    }
+
+    .stage-card {
+      width: 18%;
+    }
+
+    .stage-bur-eng {
+      top: 4%;
+      right: 4%;
+      padding: 0.45rem 0.7rem;
+      font-size: 1.08rem;
+    }
+
+    .glance-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .glance-item {
+      border-left: none;
+      border-top: 1px solid rgba(184, 128, 37, 0.22);
+    }
+
+    .glance-item:nth-child(1),
+    .glance-item:nth-child(2) {
+      border-top: none;
+    }
+
+    .glance-item:nth-child(even) {
+      border-left: 1px solid rgba(184, 128, 37, 0.22);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage-box-wrap,
+    .stage-card,
+    .hero-table-note {
+      transition: none;
+    }
+  }
+</style>

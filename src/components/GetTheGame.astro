@@ -1,0 +1,296 @@
+---
+interface Props {
+  name: string;
+  edition: string;
+  priceFormatted: string;
+  description: string;
+  addToCartLabel: string;
+  amazonLabel: string;
+  amazonUrl: string;
+  ageWarning: string;
+  highlights: string[];
+  boxImage: string;
+}
+
+const {
+  name,
+  edition,
+  priceFormatted,
+  addToCartLabel,
+  amazonLabel,
+  amazonUrl,
+  boxImage,
+} = Astro.props;
+---
+
+<section id="get-the-game" class="purchase-section" aria-labelledby="purchase-heading">
+  <div class="container purchase-grid">
+    <!-- Left: Sunlit gold halo (#ffde90) + real box + fanned Нохой & Модон cards + Soyombo coin -->
+    <div class="purchase-visual">
+      <div class="product-still">
+        <div class="product-still__halo" aria-hidden="true"></div>
+        <img
+          src={boxImage}
+          alt={`${name} — ${edition}`}
+          width="1292"
+          height="856"
+          loading="lazy"
+          class="product-still__box"
+        />
+        <img src="./images/cards/hara.png" alt="" aria-hidden="true" class="still-card still-card--back" loading="lazy" />
+        <img src="./images/cards/khada.png" alt="" aria-hidden="true" class="still-card still-card--front" loading="lazy" />
+        <img src="./images/tokens/token-soyombo.png" alt="" aria-hidden="true" class="still-token" loading="lazy" />
+      </div>
+    </div>
+
+    <!-- Right: Exact Figma "BRING BINGO HOME." -->
+    <div class="purchase-info">
+      <p class="eyebrow purchase-kicker">{edition}</p>
+      <h2 id="purchase-heading" class="purchase-title">
+        <span class="purchase-title__top">Bring</span>
+        <span class="purchase-title__bottom">Bingo home.</span>
+      </h2>
+      <p class="purchase-desc">
+        One box. Twelve boards. Sixty-four little discoveries. Your next game night is ready.
+      </p>
+
+      <div class="purchase-price-row">
+        <span class="purchase-price">{priceFormatted}</span>
+        <span class="purchase-edition">USD</span>
+      </div>
+
+      <div class="purchase-actions">
+        <button type="button" class="btn btn-royal" data-add-to-cart>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          {addToCartLabel}
+        </button>
+        <a
+          href={amazonUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline-dark"
+        >
+          {amazonLabel}
+        </a>
+      </div>
+
+      <p class="purchase-age">Ages 3+. Contains small parts.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .purchase-section {
+    background-color: var(--bg-gold-soft);
+    color: var(--ink);
+    padding-block: clamp(4.75rem, 7.5vw, 6.75rem);
+    border-bottom: 1px solid var(--border-light);
+    overflow: hidden;
+  }
+
+  .purchase-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(2.5rem, 5vw, 5.25rem);
+    align-items: center;
+  }
+
+  .purchase-visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  .product-still {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 520px;
+    padding: 2.5rem 2rem 3rem;
+  }
+
+  .product-still__halo {
+    position: absolute;
+    width: min(92%, 440px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--bg-gold-halo);
+    pointer-events: none;
+  }
+
+  .product-still__box {
+    position: relative;
+    z-index: 1;
+    width: 92%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 24px 42px -12px rgba(16, 42, 81, 0.36);
+    transition: transform 360ms var(--ease-out);
+  }
+
+  .product-still:hover .product-still__box {
+    transform: translateY(-4px);
+  }
+
+  .still-card {
+    position: absolute;
+    width: 106px;
+    height: auto;
+    border-radius: 7px;
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 14px 26px rgba(16, 42, 81, 0.3);
+    pointer-events: none;
+  }
+
+  .still-card--back {
+    right: 12px;
+    bottom: 42px;
+    transform: rotate(12deg);
+    z-index: 2;
+  }
+
+  .still-card--front {
+    right: 84px;
+    bottom: 6px;
+    transform: rotate(-7deg);
+    z-index: 3;
+  }
+
+  .still-token {
+    position: absolute;
+    right: -2px;
+    bottom: 20px;
+    width: 54px;
+    height: 54px;
+    z-index: 4;
+    filter: drop-shadow(0 8px 14px rgba(16, 42, 81, 0.3));
+  }
+
+  .purchase-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .purchase-kicker {
+    color: var(--ink);
+    opacity: 0.78;
+    margin-bottom: 0.85rem;
+  }
+
+  .purchase-title {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(3.5rem, 6.2vw, 5.5rem);
+    line-height: 0.88;
+  }
+
+  .purchase-title__top {
+    color: var(--ink);
+  }
+
+  .purchase-title__bottom {
+    color: var(--accent-red);
+  }
+
+  .purchase-desc {
+    margin-top: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.62;
+    color: var(--ink);
+    opacity: 0.86;
+    max-width: 40ch;
+  }
+
+  .purchase-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+  }
+
+  .purchase-price {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 2.5vw, 2.15rem);
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .purchase-edition {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+    opacity: 0.68;
+  }
+
+  .purchase-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.85rem;
+    margin-top: 1.4rem;
+  }
+
+  .purchase-actions :global(.btn) {
+    height: 48px;
+    min-height: 48px;
+    padding-block: 0;
+  }
+
+  .purchase-actions :global(.btn-outline-dark) {
+    box-shadow: 0 4px 0 rgba(16, 42, 81, 0.14);
+  }
+
+  .purchase-actions :global(.btn-outline-dark:hover) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 rgba(16, 42, 81, 0.18);
+  }
+
+  .purchase-actions :global(.btn-outline-dark:active) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 rgba(16, 42, 81, 0.14);
+  }
+
+  .purchase-age {
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink);
+    opacity: 0.62;
+  }
+
+  @media (max-width: 900px) {
+    .purchase-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.25rem;
+    }
+
+    .still-card {
+      width: 82px;
+    }
+
+    .still-card--front {
+      right: 68px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .purchase-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      gap: 0.65rem;
+    }
+
+    .purchase-actions :global(.btn) {
+      width: 100%;
+      padding-inline: 0.75rem;
+      font-size: 0.88rem;
+    }
+  }
+</style>

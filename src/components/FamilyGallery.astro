@@ -1,0 +1,213 @@
+---
+/**
+ * Playful Game Gallery with sculpted cloud/wave transition (inspired by Disney Magic Kingdoms & Chzzk)
+ * showcasing the user's 3 real sunlit Buryat family & tabletop photos as tactile tilted polaroids!
+ */
+interface Props {
+  quote: string;
+  author: string;
+}
+
+const { quote, author } = Astro.props;
+---
+
+<section id="family-table" class="gallery-section" aria-labelledby="gallery-heading">
+  <!-- Sculpted cloud-wave transition from Deep Navy 3D Unboxing into bright Ice-Sky Game Gallery -->
+  <div class="cloud-wave-top" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M0 110V52C65 18 145 14 215 48C278 12 365 8 438 44C510 6 602 8 674 48C745 10 838 12 910 46C982 8 1074 12 1146 48C1222 14 1318 16 1388 46C1410 38 1428 34 1440 32V110H0Z"
+        fill="#D6E8F8"
+      />
+    </svg>
+  </div>
+
+  <div class="container gallery-inner">
+    <div class="gallery-head">
+      <h2 id="gallery-heading" class="gallery-title">
+        <span>THREE GENERATIONS.</span>
+        <span class="gallery-title__accent">ONE KITCHEN TABLE.</span>
+      </h2>
+      <p class="gallery-sub">
+        No knowledge of Buryat needed — pictures and words bring grandparents, parents, and kids
+        together from the very first round.
+      </p>
+    </div>
+
+    <!-- Playful tilted polaroid game gallery -->
+    <div class="polaroid-strip">
+      <figure class="polaroid polaroid--1">
+        <img
+          src="./images/lifestyle/grandmother-girl.jpg"
+          alt="Buryat grandmother and granddaughter laughing over the Морин picture card"
+          loading="lazy"
+        />
+        <figcaption><strong>Морин</strong> · Horse</figcaption>
+      </figure>
+
+      <figure class="polaroid polaroid--2">
+        <img
+          src="./images/lifestyle/family-game-night.jpg"
+          alt="Family laughing and playing Buryat Bingo around a sunlit wooden table"
+          loading="lazy"
+        />
+        <figcaption><strong>Бүлэ / Айл</strong> · Family game night</figcaption>
+      </figure>
+
+      <figure class="polaroid polaroid--3">
+        <img
+          src="./images/lifestyle/tabletop-play.jpg"
+          alt="Hands placing four red Soyombo tokens in a row on a Buryat Bingo board"
+          loading="lazy"
+        />
+        <figcaption><strong>Бинго!</strong> · Four in a row</figcaption>
+      </figure>
+    </div>
+
+    <div class="gallery-quote">
+      <span>{quote}</span>
+      <small>{author}</small>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery-section {
+    position: relative;
+    background-color: #D6E8F8;
+    color: #0E2044;
+    padding-bottom: clamp(4.5rem, 8vw, 6.75rem);
+    overflow: hidden;
+  }
+
+  .cloud-wave-top {
+    width: 100%;
+    background-color: #0D1C33;
+    line-height: 0;
+  }
+
+  .cloud-wave-top svg {
+    width: 100%;
+    height: clamp(54px, 7vw, 100px);
+    display: block;
+  }
+
+  .gallery-inner {
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    text-align: center;
+  }
+
+  .gallery-head {
+    max-width: 780px;
+    margin-inline: auto;
+  }
+
+  .gallery-title {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(2.85rem, 5.8vw, 4.85rem);
+    line-height: 0.92;
+    color: #0E2044;
+  }
+
+  .gallery-title__accent {
+    color: #D93025;
+  }
+
+  .gallery-sub {
+    margin: 1rem auto 0;
+    font-size: var(--text-lead);
+    font-weight: 700;
+    color: #3A4F75;
+    max-width: 54ch;
+  }
+
+  .polaroid-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
+    align-items: center;
+  }
+
+  .polaroid {
+    margin: 0;
+    padding: 0.75rem 0.75rem 1.05rem;
+    background-color: #FFFFFF;
+    border: 2.5px solid #0E2044;
+    border-radius: 18px;
+    box-shadow: 0 14px 32px -10px rgba(14, 32, 68, 0.28), 0 6px 0 #0E2044;
+    transition: transform 280ms var(--ease-out);
+  }
+
+  .polaroid img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 22%;
+    border-radius: 11px;
+  }
+
+  .polaroid figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #3A4F75;
+  }
+
+  .polaroid figcaption strong {
+    color: #0E2044;
+    font-weight: 900;
+  }
+
+  .polaroid--1 { transform: rotate(-2.5deg); }
+  .polaroid--2 { transform: translateY(-12px) rotate(1.2deg); z-index: 2; }
+  .polaroid--3 { transform: rotate(2.5deg); }
+
+  .polaroid:hover {
+    transform: translateY(-10px) rotate(0deg) scale(1.02);
+    z-index: 4;
+  }
+
+  .gallery-quote {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+    padding: 1rem 1.75rem;
+    background-color: #FFF9EC;
+    border: 2px solid #0E2044;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 #0E2044;
+  }
+
+  .gallery-quote span {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #0E2044;
+  }
+
+  .gallery-quote small {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #3A4F75;
+  }
+
+  @media (max-width: 860px) {
+    .polaroid-strip {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .polaroid--1,
+    .polaroid--2,
+    .polaroid--3 {
+      transform: none;
+    }
+    .gallery-quote {
+      border-radius: 20px;
+    }
+  }
+</style>
+

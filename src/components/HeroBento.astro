@@ -1,0 +1,288 @@
+---
+/**
+ * CONCEPT 6: MIDNIGHT BAIKAL COLLECTOR'S BENTO HERO
+ * Dark luxury asymmetric Bento Grid filling the first screen:
+ * - Main hero showcase tile (box + headline + $29.00 + Add to cart)
+ * - Real 4x4 board tile
+ * - Live interactive "Tap to hear" Buryat word tile
+ * - 100 Soyombo Coins tile
+ */
+interface Props {
+  priceFormatted: string;
+  boxImage: string;
+  boxAlt: string;
+}
+
+const { priceFormatted, boxImage, boxAlt } = Astro.props;
+---
+
+<section class="hero-bento" aria-labelledby="bento-heading">
+  <div class="container bento-grid">
+    <!-- Tile 1: Main Collector's Box Tile -->
+    <article class="bento-tile bento-tile--main">
+      <div class="bento-main__copy">
+        <span class="bento-badge">Buryat &amp; English Edition</span>
+        <h1 id="bento-heading" class="bento-title">Little words. Big moments.</h1>
+        <p class="bento-desc">
+          A keepsake tabletop game created to celebrate and share the living Buryat language across
+          generations.
+        </p>
+        <div class="bento-actions">
+          <span class="bento-price">{priceFormatted}</span>
+          <a href="#get-the-game" class="btn btn-primary">Get the game →</a>
+          <a href="#inside-the-box" class="btn btn-on-navy">3D Unbox ↓</a>
+        </div>
+      </div>
+
+      <div class="bento-main__art">
+        <img src={boxImage} alt={boxAlt} class="bento-box" width="1292" height="856" loading="eager" />
+      </div>
+    </article>
+
+    <!-- Tile 2: Real 4x4 Board Preview -->
+    <article class="bento-tile bento-tile--board">
+      <div class="bento-mini-head">
+        <strong>12 Boards</strong>
+        <span>2–12 Players · Ages 3+</span>
+      </div>
+      <img src="./images/boards/board-01.png" alt="Real 4×4 Buryat Bingo board" class="bento-board-img" loading="eager" />
+    </article>
+
+    <!-- Tile 3: Live Playable Word Tile -->
+    <button
+      type="button"
+      class="bento-tile bento-tile--word"
+      id="bento-word-btn"
+      aria-label="Hear Buryat word Морин (Horse)"
+    >
+      <img src="./images/cards/morin.png" alt="Морин — Horse" class="bento-word-img" />
+      <span class="bento-word-meta">
+        <span class="bento-word-label">Tap to hear</span>
+        <strong>Морин</strong>
+        <span>Horse · /mo-rin/</span>
+      </span>
+    </button>
+
+    <!-- Tile 4: 100 Soyombo Coins -->
+    <article class="bento-tile bento-tile--coins">
+      <div class="bento-coins-art">
+        <img src="./images/tokens/token-soyombo.png" alt="Soyombo token" />
+        <img src="./images/tokens/token-soyombo.png" alt="" aria-hidden="true" />
+      </div>
+      <div class="bento-mini-head">
+        <strong>100 Tokens</strong>
+        <span>Red &amp; gold Soyombo</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  import { playBuryatWord } from '../scripts/audio';
+
+  const btn = document.getElementById('bento-word-btn');
+  btn?.addEventListener('click', () => {
+    void playBuryatWord('./audio/morin.mp3', 'morin');
+  });
+</script>
+
+<style>
+  .hero-bento {
+    min-height: calc(100svh - 70px);
+    display: flex;
+    align-items: center;
+    background-color: #09162B;
+    padding-block: clamp(1.75rem, 3.5vw, 3rem);
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 0.65fr 0.65fr;
+    grid-template-rows: auto auto;
+    gap: 1.15rem;
+  }
+
+  .bento-tile {
+    position: relative;
+    background: linear-gradient(160deg, #132A4F 0%, #0D1F3C 100%);
+    border: 1.5px solid rgba(229, 175, 55, 0.35);
+    border-radius: 22px;
+    padding: 1.6rem;
+    color: #F5EFE2;
+    overflow: hidden;
+  }
+
+  .bento-tile--main {
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 2.25rem;
+  }
+
+  .bento-badge {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(229, 175, 55, 0.5);
+    color: #E5AF37;
+    font-size: 0.78rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .bento-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 800;
+    font-size: clamp(2.65rem, 4.4vw, 4rem);
+    line-height: 1.02;
+    color: #F5EFE2;
+  }
+
+  .bento-desc {
+    margin-top: 0.9rem;
+    font-size: 1.02rem;
+    color: #B8C9DE;
+    max-width: 44ch;
+  }
+
+  .bento-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 1.4rem;
+  }
+
+  .bento-price {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #E5AF37;
+    margin-right: 0.35rem;
+  }
+
+  .bento-box {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  }
+
+  .bento-tile--board {
+    grid-column: 2 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .bento-board-img {
+    height: 175px;
+    width: auto;
+    border-radius: 10px;
+    transform: rotate(4deg);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .bento-mini-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .bento-mini-head strong {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.65rem;
+    color: #F5EFE2;
+  }
+
+  .bento-mini-head span {
+    font-size: 0.85rem;
+    color: #B8C9DE;
+    font-weight: 700;
+  }
+
+  .bento-tile--word {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 180ms ease, transform 180ms ease;
+  }
+
+  .bento-tile--word:hover {
+    border-color: #E5AF37;
+    transform: translateY(-3px);
+  }
+
+  .bento-word-img {
+    width: 82px;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .bento-word-meta {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bento-word-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #E5AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .bento-word-meta strong {
+    font-size: 1.25rem;
+    color: #F5EFE2;
+  }
+
+  .bento-word-meta span:last-child {
+    font-size: 0.82rem;
+    color: #B8C9DE;
+  }
+
+  .bento-tile--coins {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .bento-coins-art {
+    display: flex;
+    align-items: center;
+  }
+
+  .bento-coins-art img {
+    width: 68px;
+    height: 68px;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+  }
+
+  .bento-coins-art img:last-child {
+    margin-left: -18px;
+    transform: translateY(10px);
+  }
+
+  @media (max-width: 980px) {
+    .bento-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .bento-tile--main {
+      grid-column: 1 / 3;
+      grid-row: auto;
+    }
+    .bento-tile--board {
+      grid-column: 1 / 3;
+    }
+  }
+</style>
+

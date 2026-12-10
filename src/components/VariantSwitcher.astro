@@ -1,0 +1,87 @@
+---
+interface Props {
+  activeVariant: string;
+}
+
+const { activeVariant } = Astro.props;
+
+const variants = [
+  { id: 'v1', label: '1. Royal Full', href: '/v1' },
+  { id: 'v2', label: '2. Playable Deck', href: '/v2' },
+  { id: 'v3', label: '3. 50/50 Split', href: '/v3' },
+  { id: 'v4', label: '4. Storybook Sky', href: '/v4' },
+  { id: 'v5', label: '5. Boss Level', href: '/v5' },
+  { id: 'v6', label: '6. Dark Bento', href: '/v6' },
+];
+---
+
+<nav class="variant-switcher" aria-label="Switch visual design variant">
+  <span class="variant-switcher__label">Variant</span>
+  <div class="variant-switcher__pills">
+    {variants.map((v) => (
+      <a
+        href={v.href}
+        class:list={['variant-pill', { 'is-active': activeVariant === v.id }]}
+        aria-current={activeVariant === v.id ? 'page' : undefined}
+      >
+        {v.label}
+      </a>
+    ))}
+  </div>
+</nav>
+
+<style>
+  .variant-switcher {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 55;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.55rem 0.4rem 0.85rem;
+    background-color: rgba(11, 27, 51, 0.94);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(246, 239, 225, 0.25);
+    border-radius: 999px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    max-width: calc(100vw - 20px);
+    overflow-x: auto;
+  }
+
+  .variant-switcher__label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: rgba(246, 239, 225, 0.65);
+    white-space: nowrap;
+  }
+
+  .variant-switcher__pills {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .variant-pill {
+    padding: 0.35rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #F6EFE1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .variant-pill:hover {
+    background-color: rgba(246, 239, 225, 0.14);
+    color: #FFFDF7;
+  }
+
+  .variant-pill.is-active {
+    background-color: #D92D20;
+    color: #FFFDF7;
+  }
+</style>
+

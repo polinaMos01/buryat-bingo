@@ -1,0 +1,194 @@
+---
+/**
+ * Real Buryat Bingo picture card component.
+ * Uses the authentic print-production card artwork extracted from ALL DOCUMENTS PDF,
+ * framed as a tactile die-cut card with a tap-to-hear Buryat audio control.
+ */
+interface Props {
+  id: string;
+  buryat: string;
+  english: string;
+  phonetic?: string;
+  image?: string;
+  active?: boolean;
+  interactive?: boolean;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const {
+  id,
+  buryat,
+  english,
+  phonetic,
+  image = `/images/cards/${id}.png`,
+  active = false,
+  interactive = true,
+  size = 'md',
+} = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['picture-card', `picture-card--${size}`, { 'is-active': active, 'is-static': !interactive }]}
+  data-card-id={id}
+  data-buryat={buryat}
+  data-english={english}
+  aria-pressed={active ? 'true' : 'false'}
+  aria-label={interactive ? `Hear Buryat word: ${buryat} (${english})` : `${buryat} — ${english}`}
+>
+  <span class="picture-card__art">
+    <img src={image} alt={`${buryat} — ${english} picture card`} loading="lazy" decoding="async" />
+  </span>
+
+  <span class="picture-card__meta">
+    <span class="picture-card__words">
+      <strong class="picture-card__buryat">{buryat}</strong>
+      <span class="picture-card__english">{english}</span>
+      {phonetic && <span class="picture-card__phonetic">/{phonetic}/</span>}
+    </span>
+
+    {interactive && (
+      <span class="picture-card__audio" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+      </span>
+    )}
+  </span>
+</button>
+
+<style>
+  .picture-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    width: 100%;
+    padding: 0.55rem 0.55rem 0.7rem;
+    background-color: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+  }
+
+  .picture-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--sky);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .picture-card.is-active {
+    border-color: var(--accent-red);
+    box-shadow: 0 0 0 3px var(--accent-red-soft), var(--shadow-card);
+  }
+
+  .picture-card.is-static {
+    cursor: default;
+  }
+
+  .picture-card.is-static:hover {
+    transform: none;
+    border-color: var(--border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .picture-card__art {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 7;
+    overflow: hidden;
+    border-radius: 9px;
+    background-color: var(--bg-card);
+    border: 1px solid rgba(23, 42, 64, 0.08);
+  }
+
+  .picture-card__art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .picture-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-inline: 0.2rem;
+  }
+
+  .picture-card__words {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+    min-width: 0;
+  }
+
+  .picture-card__buryat {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .picture-card__english {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-muted);
+    line-height: 1.25;
+  }
+
+  .picture-card__phonetic {
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+  }
+
+  .picture-card__audio {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-parchment);
+    color: var(--ink);
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+
+  .picture-card:hover .picture-card__audio {
+    background-color: var(--sky-soft);
+    color: var(--sky);
+  }
+
+  .picture-card.is-active .picture-card__audio {
+    background-color: var(--accent-red);
+    color: #FFFDF8;
+  }
+
+  .picture-card--sm {
+    padding: 0.45rem 0.45rem 0.55rem;
+    gap: 0.45rem;
+  }
+
+  .picture-card--sm .picture-card__buryat {
+    font-size: 0.9375rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .picture-card,
+    .picture-card__audio {
+      transition: none;
+    }
+    .picture-card:hover {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+interface StatItem {
+  id: string;
+  label: string;
+  detail: string;
+}
+
+interface Props {
+  stats: StatItem[];
+}
+
+const { stats } = Astro.props;
+
+const marqueeItems = [
+  ...stats.map((s) => s.label),
+  '64 Buryat words',
+  '12 Bingo boards',
+  '100 Soyombo tokens',
+];
+---
+
+<section class="marquee-wrap" aria-label="Game quick facts">
+  <div class="marquee-band">
+    <div class="marquee-track">
+      {[0, 1, 2].map((dup) => (
+        <ul class="marquee-group" aria-hidden={dup > 0 ? 'true' : undefined}>
+          {marqueeItems.map((text, idx) => (
+            <li class:list={['marquee-item', `marquee-item--c${idx % 3}`]}>
+              <span>{text}</span>
+              <span class="marquee-gem" aria-hidden="true">◆</span>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .marquee-wrap {
+    position: relative;
+    z-index: 6;
+    margin-block: -1.35rem;
+    overflow: hidden;
+    padding-block: 1.4rem;
+    pointer-events: none;
+  }
+
+  .marquee-band {
+    background-color: #102447;
+    border-top: 3px solid #09162E;
+    border-bottom: 3px solid #09162E;
+    transform: rotate(-1.35deg) scale(1.04);
+    box-shadow: 0 12px 28px rgba(10, 22, 46, 0.25);
+    padding-block: 0.95rem;
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 28s linear infinite;
+  }
+
+  .marquee-group {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0 1.5rem 0 0;
+    list-style: none;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .marquee-item--c0 {
+    color: #FFF9EC;
+  }
+
+  .marquee-item--c1 {
+    color: #F7C744;
+  }
+
+  .marquee-item--c2 {
+    color: #79C4FF;
+  }
+
+  .marquee-gem {
+    font-size: 0.78rem;
+    color: #E03529;
+  }
+
+  @keyframes marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-33.3333%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+</style>

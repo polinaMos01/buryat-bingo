@@ -1,0 +1,252 @@
+---
+/**
+ * CONCEPT 4: PATHLY STEPPE STORYBOOK HERO
+ * Inspired directly by the user's Pathly reference:
+ * Lush sunlit steppe sky gradient, warm Fraunces editorial typography with italic accent,
+ * sunlit rolling hills at the bottom, and 4 floating stepped journey cards rising into the sky!
+ */
+interface Props {
+  priceFormatted: string;
+  boxImage: string;
+  boxAlt: string;
+}
+
+const { priceFormatted, boxImage, boxAlt } = Astro.props;
+---
+
+<section class="hero-story" aria-labelledby="story-heading">
+  <!-- Sun + soft clouds + rolling Buryat steppe hills -->
+  <div class="story-sun" aria-hidden="true"></div>
+  <svg class="story-hills" viewBox="0 0 1440 260" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0 150C240 60 520 80 780 135C1040 190 1280 95 1440 115V260H0V150Z" fill="#5D9A43" />
+    <path d="M0 185C310 110 640 140 960 180C1180 205 1340 165 1440 155V260H0V185Z" fill="#77B84E" />
+  </svg>
+
+  <div class="container hero-story__grid">
+    <div class="story-copy">
+      <p class="story-kicker">SMALL WORDS. BRIGHTER FAMILY NIGHTS.</p>
+      <h1 id="story-heading" class="story-title">
+        A kinder way to share <em>Buryat.</em>
+      </h1>
+      <p class="story-desc">
+        Buryat Bingo turns everyday words into laughter around the table — 64 warm picture cards,
+        12 boards, and 5 ways to play for ages 3 and up.
+      </p>
+
+      <div class="story-actions">
+        <a href="#get-the-game" class="story-btn-dark">Get the game · {priceFormatted} →</a>
+        <a href="#inside-the-box" class="story-btn-light">Unbox in 3D ↓</a>
+      </div>
+    </div>
+
+    <!-- Pathly-style rising stepped journey path + real box -->
+    <div class="story-scene">
+      <div class="story-path">
+        <div class="path-card path-card--1">
+          <span class="path-dot">1</span>
+          <span>Open the box</span>
+        </div>
+        <div class="path-card path-card--2">
+          <span class="path-dot">2</span>
+          <span>Flip a picture card</span>
+        </div>
+        <div class="path-card path-card--3">
+          <span class="path-dot">3</span>
+          <span>Say it in Buryat</span>
+        </div>
+        <div class="path-card path-card--4">
+          <span class="path-dot path-dot--red">4</span>
+          <span>Call “Bingo!”</span>
+        </div>
+      </div>
+
+      <img src={boxImage} alt={boxAlt} class="story-box" width="1292" height="856" loading="eager" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-story {
+    position: relative;
+    min-height: calc(100svh - 70px);
+    display: flex;
+    align-items: center;
+    background: linear-gradient(180deg, #2774E0 0%, #58A4F5 54%, #B4DBFB 100%);
+    color: #FFFFFF;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(5rem, 9vw, 8rem);
+    overflow: hidden;
+  }
+
+  .story-sun {
+    position: absolute;
+    right: 9%;
+    top: 10%;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFE07A 0%, #F7B733 70%, rgba(247, 183, 51, 0) 100%);
+    box-shadow: 0 0 60px 18px rgba(255, 224, 122, 0.45);
+    pointer-events: none;
+  }
+
+  .story-hills {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 210px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-story__grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .story-kicker {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 1rem;
+  }
+
+  .story-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 800;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    font-size: clamp(3rem, 5.6vw, 4.85rem);
+    line-height: 1.02;
+    color: #FFFFFF;
+  }
+
+  .story-title em {
+    font-style: italic;
+    color: #FFF2B8;
+  }
+
+  .story-desc {
+    margin-top: 1.25rem;
+    font-size: 1.12rem;
+    line-height: 1.6;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 44ch;
+  }
+
+  .story-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .story-btn-dark {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0.85rem 1.65rem;
+    background-color: #102447;
+    color: #FFFFFF;
+    border-radius: 999px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 12px 26px rgba(16, 36, 71, 0.3);
+    transition: transform 180ms ease;
+  }
+
+  .story-btn-dark:hover {
+    color: #FFFFFF;
+    transform: translateY(-2px);
+  }
+
+  .story-btn-light {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0.85rem 1.5rem;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #102447;
+    border-radius: 999px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .story-scene {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .story-path {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 460px;
+  }
+
+  .path-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: fit-content;
+    padding: 0.7rem 1.15rem;
+    background-color: rgba(255, 253, 247, 0.95);
+    color: #102447;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 0.96rem;
+    box-shadow: 0 14px 28px rgba(16, 36, 71, 0.16);
+  }
+
+  .path-card--1 { margin-left: 0; }
+  .path-card--2 { margin-left: 2.5rem; }
+  .path-card--3 { margin-left: 5rem; }
+  .path-card--4 { margin-left: 7.5rem; }
+
+  .path-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #2E7BB8;
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 900;
+  }
+
+  .path-dot--red {
+    background-color: #D43125;
+  }
+
+  .story-box {
+    width: 82%;
+    max-width: 430px;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 28px 54px -12px rgba(16, 36, 71, 0.45);
+    transform: rotate(-3deg);
+  }
+
+  @media (max-width: 960px) {
+    .hero-story__grid {
+      grid-template-columns: 1fr;
+    }
+    .path-card--2, .path-card--3, .path-card--4 {
+      margin-left: 0;
+    }
+  }
+</style>
+

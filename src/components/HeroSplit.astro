@@ -1,0 +1,214 @@
+---
+/**
+ * CONCEPT 3: 50/50 ARCHITECTURAL VERMILION & CREAM SPLIT-SCREEN
+ * Modern New York Indie Tabletop Studio (Wavelength / Monikers energy):
+ * Left half = full-bleed Ornament Vermilion poster typography;
+ * Right half = crisp Felt Cream museum display with box, 4x4 board, and Soyombo coins.
+ */
+interface Props {
+  priceFormatted: string;
+  boxImage: string;
+  boxAlt: string;
+}
+
+const { priceFormatted, boxImage, boxAlt } = Astro.props;
+---
+
+<section class="hero-split" aria-labelledby="split-heading">
+  <div class="split-left">
+    <div class="split-left__inner">
+      <p class="split-meta">01 · BURYAT &amp; ENGLISH EDITION</p>
+      <h1 id="split-heading" class="split-title">Little words.<br />Big moments.</h1>
+      <p class="split-desc">
+        64 illustrated picture cards, 12 unique 4×4 boards, and 100 Soyombo tokens. Built for
+        kitchen tables, classrooms, and family game nights — no Buryat knowledge required.
+      </p>
+
+      <div class="split-buy">
+        <span class="split-price">{priceFormatted}</span>
+        <a href="#get-the-game" class="split-btn-main">Get the game →</a>
+        <a href="#inside-the-box" class="split-btn-ghost">Unbox in 3D ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="split-right">
+    <div class="split-gallery">
+      <img src="./images/boards/board-01.png" alt="4×4 Buryat Bingo board" class="split-board" loading="eager" />
+      <img src={boxImage} alt={boxAlt} class="split-box" width="1292" height="856" loading="eager" />
+      <img src="./images/tokens/token-soyombo.png" alt="" aria-hidden="true" class="split-coin split-coin--1" />
+      <img src="./images/tokens/token-soyombo.png" alt="" aria-hidden="true" class="split-coin split-coin--2" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100svh - 70px);
+    border-bottom: 2px solid #0D1E38;
+  }
+
+  .split-left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    background-color: #C82E22;
+    color: #FFFDF7;
+    padding: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .split-left__inner {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .split-meta {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: rgba(255, 253, 247, 0.8);
+    margin-bottom: 1.25rem;
+  }
+
+  .split-title {
+    font-family: 'Syne', system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 5.2vw, 4.75rem);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    color: #FFFDF7;
+  }
+
+  .split-desc {
+    margin-top: 1.5rem;
+    font-size: 1.08rem;
+    line-height: 1.6;
+    font-weight: 600;
+    color: rgba(255, 253, 247, 0.9);
+    max-width: 44ch;
+  }
+
+  .split-buy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.25rem;
+  }
+
+  .split-price {
+    font-family: 'Syne', system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: #FFFDF7;
+    margin-right: 0.4rem;
+  }
+
+  .split-btn-main {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0.8rem 1.6rem;
+    background-color: #0D1E38;
+    color: #FFFDF7;
+    border-radius: 6px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform 160ms ease, background-color 160ms ease;
+  }
+
+  .split-btn-main:hover {
+    background-color: #FFFDF7;
+    color: #0D1E38;
+    transform: translateY(-2px);
+  }
+
+  .split-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0.8rem 1.3rem;
+    border: 2px solid rgba(255, 253, 247, 0.65);
+    color: #FFFDF7;
+    border-radius: 6px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .split-btn-ghost:hover {
+    background-color: rgba(255, 253, 247, 0.14);
+    color: #FFFDF7;
+  }
+
+  .split-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F6EFE1;
+    padding: clamp(2.5rem, 5vw, 4.5rem);
+    overflow: hidden;
+  }
+
+  .split-gallery {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    padding-top: 4rem;
+  }
+
+  .split-board {
+    position: absolute;
+    top: -12px;
+    right: 12px;
+    width: 210px;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #0D1E38;
+    transform: rotate(9deg);
+    box-shadow: 0 18px 36px -12px rgba(13, 30, 56, 0.25);
+    z-index: 1;
+  }
+
+  .split-box {
+    position: relative;
+    z-index: 2;
+    width: 92%;
+    height: auto;
+    border-radius: 12px;
+    border: 2px solid #0D1E38;
+    box-shadow: 0 28px 54px -16px rgba(13, 30, 56, 0.35);
+  }
+
+  .split-coin {
+    position: absolute;
+    z-index: 3;
+    filter: drop-shadow(0 10px 16px rgba(13, 30, 56, 0.3));
+  }
+
+  .split-coin--1 {
+    width: 68px;
+    left: -18px;
+    bottom: -18px;
+  }
+
+  .split-coin--2 {
+    width: 54px;
+    left: 42px;
+    bottom: -26px;
+  }
+
+  @media (max-width: 960px) {
+    .hero-split {
+      grid-template-columns: 1fr;
+    }
+    .split-left {
+      justify-content: flex-start;
+    }
+    .split-board {
+      width: 135px;
+    }
+  }
+</style>
+

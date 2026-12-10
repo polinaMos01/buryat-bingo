@@ -1,0 +1,64 @@
+:root {
+  /* Clean Light White Theme with Buryat Bingo Brand Accents (Royal Blue, Honey Gold, Vermilion Red) */
+  --bg-white: #ffffff;
+  --bg-surface: #f7f9fc;
+  --bg-warm-tint: #fbfaf6;
+  --bg-ice-tint: #f1f6fb;
+
+  --bg-royal: #173c91;
+  --bg-royal-glow: #4171c6;
+  --bg-royal-deep: #0e2a6b;
+  --bg-navy: #102b66;
+  --bg-footer: #f7f9fc;
+
+  --bg-gold: #ffcb55;
+  --bg-gold-soft: #fff6dc;
+  --bg-gold-halo: #ffebc0;
+  --bg-gold-shadow: #cd8f24;
+
+  --bg-sage: #f8f9f4;
+  --bg-ice: #f3f7fc;
+  --bg-cream: #fff9e9;
+  --bg-card: #ffffff;
+
+  --accent-red: #b33a25;
+  --accent-red-hover: #972e1c;
+  --gold: #ffcb55;
+
+  --ink: #102a51;
+  --ink-muted: #4b5a70;
+  --ink-subtle: #64748b;
+  --ink-on-dark: #fff9e9;
+  --ink-on-dark-body: #edf0f6;
+  --ink-on-dark-muted: #c8d5ee;
+  --ink-eyebrow-dark: #173c91;
+
+  --border-light: rgba(16, 42, 81, 0.1);
+  --border-strong: rgba(16, 42, 81, 0.22);
+  --border-dark: rgba(16, 42, 81, 0.14);
+  --border-header: rgba(16, 42, 81, 0.08);
+
+  /* Typography */
+  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --text-hero: clamp(3.3rem, 6.7vw, 6.75rem);
+  --text-h2: clamp(3rem, 5.4vw, 5.15rem);
+  --text-h3: clamp(1.35rem, 2vw, 1.65rem);
+  --text-lead: clamp(1rem, 1.15vw, 1.125rem);
+  --text-body: 0.96rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.78rem;
+
+  --container-max: 1380px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-py: clamp(4.75rem, 7vw, 6.75rem);
+
+  --radius-btn: 6px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+}

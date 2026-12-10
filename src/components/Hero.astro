@@ -1,0 +1,338 @@
+---
+interface Props {
+  edition: string;
+  headline: string;
+  description: string;
+  priceFormatted: string;
+  primaryCta: string;
+  boxImage: string;
+  boxAlt: string;
+}
+
+const {
+  edition,
+  headline,
+  description,
+  priceFormatted,
+  primaryCta,
+  boxImage,
+  boxAlt,
+} = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero__split">
+    <!-- Left Column (48%): Generous editorial typography, price, CTAs & 4-fact metadata hairline -->
+    <div class="hero__left">
+      <div class="hero__left-inner">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow">{edition}</p>
+          <h1 id="hero-heading" class="hero__headline">{headline}</h1>
+          <p class="hero__desc">{description}</p>
+
+          <div class="hero__purchase-bar">
+            <span class="hero__price" aria-label={`Price ${priceFormatted}`}>{priceFormatted}</span>
+            <a href="#get-the-game" class="btn btn-primary">{primaryCta}</a>
+            <a href="#inside-the-box" class="hero__quiet-link">Unbox in 3D ↓</a>
+          </div>
+        </div>
+
+        <ul class="hero__meta" aria-label="Game details">
+          <li>2–12 players</li>
+          <li aria-hidden="true" class="hero__meta-dot">·</li>
+          <li>Ages 3+</li>
+          <li aria-hidden="true" class="hero__meta-dot">·</li>
+          <li>10–20 min</li>
+          <li aria-hidden="true" class="hero__meta-dot">·</li>
+          <li>5 ways to play</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right Column (52%): Full-bleed editorial lifestyle photograph + floating studio box inset -->
+    <div class="hero__right">
+      <div class="hero__media">
+        <img
+          src="./images/lifestyle/family-game-night.jpg"
+          alt="A family gathered around a warm wooden table playing Buryat Bingo together"
+          width="1440"
+          height="1080"
+          loading="eager"
+          fetchpriority="high"
+          class="hero__photo"
+        />
+
+        <figure class="hero__box-inset">
+          <img
+            src={boxImage}
+            alt={boxAlt}
+            width="1292"
+            height="856"
+            loading="eager"
+            fetchpriority="high"
+            class="hero__box-img"
+          />
+          <figcaption class="hero__box-caption">
+            <span>Linen-finish keepsake box</span>
+            <strong>64 cards · 12 boards</strong>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    background-color: var(--bg-cream);
+  }
+
+  .hero__split {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    min-height: clamp(620px, calc(100svh - 72px), 880px);
+    max-height: 920px;
+  }
+
+  /* Left editorial column aligns neatly with the site container left edge */
+  .hero__left {
+    display: flex;
+    justify-content: flex-end;
+    padding-left: var(--gutter);
+    padding-right: clamp(2rem, 4.5vw, 4.5rem);
+  }
+
+  .hero__left-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    max-width: calc((var(--container-max) * 0.48) - var(--gutter));
+    padding-top: clamp(2.5rem, 6vh, 4.75rem);
+    padding-bottom: clamp(1.75rem, 3.5vh, 2.75rem);
+    gap: 2.5rem;
+  }
+
+  .hero__copy {
+    margin-block: auto;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 1.25rem;
+  }
+
+  .hero__headline {
+    max-width: 11ch;
+    color: var(--ink);
+  }
+
+  .hero__desc {
+    margin-top: 1.35rem;
+    font-size: clamp(1.04rem, 1.2vw, 1.15rem);
+    line-height: 1.62;
+    font-weight: 500;
+    color: var(--ink-muted);
+    max-width: 42ch;
+  }
+
+  .hero__purchase-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.1rem 1.35rem;
+    margin-top: 2.1rem;
+  }
+
+  .hero__price {
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 2.2vw, 2rem);
+    font-weight: 600;
+    font-variation-settings: 'opsz' 48, 'SOFT' 30;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .hero__quiet-link {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--border-strong);
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .hero__quiet-link:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  /* Crisp hairline 4-fact metadata row anchored to the bottom of screen 1 */
+  .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin: 0;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--border);
+    list-style: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .hero__meta-dot {
+    color: var(--ink-subtle);
+    opacity: 0.6;
+  }
+
+  /* Right column: Full-bleed edge-to-edge editorial photograph */
+  .hero__right {
+    position: relative;
+    padding-top: 1.15rem;
+    padding-bottom: 1.15rem;
+    display: flex;
+  }
+
+  .hero__media {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 540px;
+    border-radius: 26px 0 0 26px;
+    overflow: hidden;
+    background-color: var(--bg-parchment);
+  }
+
+  .hero__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+  }
+
+  /* Subtle warm vignette at bottom-left so the studio box inset reads cleanly */
+  .hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      20deg,
+      rgba(16, 34, 58, 0.28) 0%,
+      rgba(16, 34, 58, 0.04) 42%,
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+
+  /* Floating studio inset of the real box at bottom-left of the photo */
+  .hero__box-inset {
+    position: absolute;
+    left: clamp(1rem, 2.2vw, 1.75rem);
+    bottom: clamp(1rem, 2.2vw, 1.75rem);
+    z-index: 2;
+    margin: 0;
+    width: clamp(188px, 18vw, 248px);
+    padding: 0.65rem;
+    background-color: rgba(255, 253, 249, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 253, 249, 0.75);
+    border-radius: 16px;
+    box-shadow: var(--shadow-float);
+  }
+
+  .hero__box-img {
+    width: 100%;
+    height: auto;
+    border-radius: 9px;
+    box-shadow: 0 8px 18px -8px rgba(16, 34, 58, 0.35);
+  }
+
+  .hero__box-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin-top: 0.55rem;
+    padding-inline: 0.15rem;
+    line-height: 1.25;
+  }
+
+  .hero__box-caption span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-subtle);
+  }
+
+  .hero__box-caption strong {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  @media (max-width: 1024px) {
+    .hero__split {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: auto;
+      max-height: none;
+    }
+
+    .hero__left {
+      justify-content: flex-start;
+      padding-inline: var(--gutter);
+    }
+
+    .hero__left-inner {
+      max-width: none;
+      padding-top: clamp(2.25rem, 5vw, 3.25rem);
+      padding-bottom: 2rem;
+      gap: 2rem;
+    }
+
+    .hero__headline {
+      max-width: 14ch;
+    }
+
+    .hero__right {
+      padding: 0 var(--gutter) 2.5rem;
+    }
+
+    .hero__media {
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+      border-radius: 20px;
+    }
+
+    .hero__box-inset {
+      width: clamp(148px, 38vw, 200px);
+      padding: 0.5rem;
+      border-radius: 14px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .hero__purchase-bar {
+      gap: 0.85rem 1rem;
+    }
+
+    .hero__media {
+      min-height: 0;
+      aspect-ratio: 5 / 4;
+    }
+
+    .hero__box-caption {
+      display: none;
+    }
+
+    .hero__box-inset {
+      width: 132px;
+      padding: 0.4rem;
+      border-radius: 12px;
+    }
+  }
+</style>

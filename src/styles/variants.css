@@ -1,0 +1,480 @@
+/* ============================================================================
+   6 DISTINCT AMERICAN TABLETOP VISUAL VARIANTS (v1 – v6)
+   Each variant defines its own display typeface, color mood, hero framing,
+   button geometry, and tactile surface language.
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   V1: AMERICAN ARCADE TOYBOX (UNO / Mattel sunlit joyful energy)
+   ---------------------------------------------------------------------------- */
+body[data-variant='v1'] {
+  --bg-cream: #FFF9EC;
+  --bg-parchment: #F6ECD4;
+  --bg-card: #FFFFFF;
+  --bg-navy: #102B5C;
+  --bg-navy-elevated: #173C7E;
+  --sky: #1B75BC;
+  --sky-soft: #D6EEFF;
+  --accent-red: #E02B27;
+  --accent-red-hover: #BF1F1C;
+  --ink: #102B5C;
+  --ink-muted: #3A5075;
+  --border: #102B5C;
+  --font-display: 'Fredoka', system-ui, sans-serif;
+  --radius-btn: 999px;
+  --radius-card: 22px;
+  --radius-panel: 28px;
+  --shadow-hard: 0 5px 0 #102B5C;
+  --shadow-hard-sm: 0 3px 0 #102B5C;
+  --shadow-hard-lg: 0 8px 0 #102B5C;
+}
+
+body[data-variant='v1'] h1,
+body[data-variant='v1'] h2,
+body[data-variant='v1'] h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+body[data-variant='v1'] .site-header {
+  background-color: rgba(22, 60, 140, 0.94);
+  border-bottom-color: rgba(255, 249, 232, 0.14);
+}
+
+body[data-variant='v1'] .site-header .brand__name,
+body[data-variant='v1'] .site-header .site-nav__link,
+body[data-variant='v1'] .site-header .mobile-nav a {
+  color: #FFF9E8;
+}
+
+body[data-variant='v1'] .site-header .site-nav__link:hover {
+  color: #F7C744;
+}
+
+body[data-variant='v1'] .site-header .cart-trigger {
+  background-color: #F7C744;
+  color: #102447;
+  border-color: #102447;
+}
+
+body[data-variant='v1'] .hero {
+  background: linear-gradient(112deg, #1B75BC 0%, #1B75BC 54%, #135A99 54.2%, #0F477E 100%);
+  color: #FFFFFF;
+}
+
+body[data-variant='v1'] .orbit-disc {
+  background-color: rgba(247, 199, 68, 0.92);
+  border: 3px solid #102B5C;
+}
+
+body[data-variant='v1'] .orbit-ring {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+body[data-variant='v1'] .hero h1 {
+  color: #FFFFFF;
+  text-shadow: 0 4px 0 #102B5C;
+}
+
+body[data-variant='v1'] .hero .lead {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+body[data-variant='v1'] .hero__price-row {
+  background-color: #FFF2C2;
+  border-color: #102B5C;
+}
+
+body[data-variant='v1'] .hero .btn-primary {
+  background-color: #E02B27;
+  box-shadow: 0 5px 0 #8F1512;
+  border-color: #FFFFFF;
+}
+
+body[data-variant='v1'] .hero .btn-secondary {
+  background-color: #FFFFFF;
+  color: #102B5C;
+  box-shadow: 0 5px 0 #102B5C;
+}
+
+body[data-variant='v1'] .stats-ribbon {
+  background-color: #F5B82E;
+  color: #102B5C;
+}
+
+body[data-variant='v1'] .stats-ribbon .stat-item__label,
+body[data-variant='v1'] .stats-ribbon .stat-item__detail,
+body[data-variant='v1'] .stats-ribbon .stat-sep {
+  color: #102B5C;
+}
+
+body[data-variant='v1'] .purchase-section,
+body[data-variant='v5'] .purchase-section {
+  background-color: #F7C744;
+}
+
+body[data-variant='v1'] .purchase-desc,
+body[data-variant='v1'] .purchase-edition,
+body[data-variant='v1'] .purchase-age,
+body[data-variant='v5'] .purchase-desc,
+body[data-variant='v5'] .purchase-edition,
+body[data-variant='v5'] .purchase-age {
+  color: #102B5C;
+}
+
+body[data-variant='v6'] .world-section {
+  background-color: #102442;
+}
+
+body[data-variant='v6'] .purchase-section {
+  background-color: #142D52;
+}
+
+/* ----------------------------------------------------------------------------
+   V2: CLASSIC AMERICAN BOARD GAME POSTER (Vintage Cooper / Parker Bros Craft)
+   (Uses the default tokens.css Calistoga + Felt Cream + hard print shadows!)
+   ---------------------------------------------------------------------------- */
+body[data-variant='v2'] {
+  --font-display: 'Calistoga', Georgia, serif;
+}
+
+/* ----------------------------------------------------------------------------
+   V3: MODERN AMERICAN INDIE TABLETOP (Wavelength / Monikers Studio)
+   ---------------------------------------------------------------------------- */
+body[data-variant='v3'] {
+  --bg-cream: #F7F4EC;
+  --bg-parchment: #ECE7DA;
+  --bg-card: #FFFDF8;
+  --bg-navy: #0D1E38;
+  --bg-navy-elevated: #142B4F;
+  --sky: #1D54B5;
+  --sky-soft: #DCE7FA;
+  --accent-red: #D63324;
+  --accent-red-hover: #B52417;
+  --ink: #0D1E38;
+  --ink-muted: #42526B;
+  --border: #0D1E38;
+  --font-display: 'Syne', system-ui, sans-serif;
+  --radius-btn: 6px;
+  --radius-card: 10px;
+  --radius-panel: 14px;
+  --shadow-hard: 0 0 0 transparent;
+  --shadow-hard-sm: 0 0 0 transparent;
+  --shadow-hard-lg: 0 20px 44px -18px rgba(13, 30, 56, 0.22);
+}
+
+body[data-variant='v3'] h1,
+body[data-variant='v3'] h2,
+body[data-variant='v3'] h3 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+body[data-variant='v3'] .hero__grid {
+  grid-template-columns: 1fr;
+  text-align: center;
+  gap: 2.5rem;
+}
+
+body[data-variant='v3'] .hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+body[data-variant='v3'] .hero__desc {
+  max-width: 56ch;
+}
+
+body[data-variant='v3'] .box-stage {
+  max-width: 680px;
+}
+
+body[data-variant='v3'] .box-physical {
+  transform: none;
+  box-shadow: 0 28px 60px -20px rgba(13, 30, 56, 0.34);
+}
+
+body[data-variant='v3'] .btn {
+  border-width: 2px;
+}
+
+body[data-variant='v3'] .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -8px rgba(13, 30, 56, 0.3);
+}
+
+body[data-variant='v3'] .stats-ribbon {
+  background-color: #0D1E38;
+}
+
+/* ----------------------------------------------------------------------------
+   V4: BURYAT STEPPE STORYBOOK (Warm Heirloom Family Gift)
+   ---------------------------------------------------------------------------- */
+body[data-variant='v4'] {
+  --bg-cream: #F5ECE0;
+  --bg-parchment: #E9DEC9;
+  --bg-card: #FFFBF4;
+  --bg-navy: #142742;
+  --bg-navy-elevated: #1D375C;
+  --sky: #2B5F8F;
+  --sky-soft: #DCEAF4;
+  --accent-red: #B92E24;
+  --accent-red-hover: #962119;
+  --ink: #142742;
+  --ink-muted: #4D5A6B;
+  --border: rgba(20, 39, 66, 0.28);
+  --font-display: 'Fraunces', Georgia, serif;
+  --radius-btn: 999px;
+  --radius-card: 20px;
+  --radius-panel: 28px;
+  --shadow-hard: 0 10px 24px -10px rgba(20, 39, 66, 0.18);
+  --shadow-hard-sm: 0 6px 16px -6px rgba(20, 39, 66, 0.14);
+  --shadow-hard-lg: 0 22px 44px -16px rgba(20, 39, 66, 0.22);
+}
+
+body[data-variant='v4'] h1,
+body[data-variant='v4'] h2,
+body[data-variant='v4'] h3 {
+  font-weight: 800;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  letter-spacing: -0.02em;
+}
+
+body[data-variant='v4'] .hero {
+  background: linear-gradient(180deg, #EFE5D3 0%, #F5ECE0 100%);
+}
+
+body[data-variant='v4'] .box-stage {
+  padding: 1.5rem;
+  background-color: #FFFBF4;
+  border: 2px solid rgba(217, 155, 38, 0.45);
+  border-radius: 260px 260px 28px 28px;
+  box-shadow: 0 24px 48px -20px rgba(20, 39, 66, 0.22);
+}
+
+body[data-variant='v4'] .box-physical {
+  border-color: rgba(20, 39, 66, 0.2);
+  box-shadow: 0 18px 36px -14px rgba(20, 39, 66, 0.28);
+}
+
+body[data-variant='v4'] .stats-ribbon {
+  background-color: #2B5F8F;
+  border-color: rgba(20, 39, 66, 0.2);
+}
+
+/* ----------------------------------------------------------------------------
+   V5: BOLD POP-CULTURE CARD GAME (Exploding Kittens / Retail Energy)
+   ---------------------------------------------------------------------------- */
+body[data-variant='v5'] {
+  --bg-cream: #FAF3E3;
+  --bg-parchment: #F0E3C7;
+  --bg-card: #FFFDF7;
+  --bg-navy: #122E63;
+  --bg-navy-elevated: #1A3F85;
+  --sky: #1C5CC2;
+  --sky-soft: #DAE8FF;
+  --accent-red: #D92D20;
+  --accent-red-hover: #B42015;
+  --ink: #122E63;
+  --ink-muted: #3A4E73;
+  --border: #122E63;
+  --font-display: 'Lilita One', system-ui, sans-serif;
+  --radius-btn: 14px;
+  --radius-card: 18px;
+  --radius-panel: 24px;
+  --shadow-hard: 5px 5px 0 #122E63;
+  --shadow-hard-sm: 3px 3px 0 #122E63;
+  --shadow-hard-lg: 8px 8px 0 #122E63;
+}
+
+body[data-variant='v5'] h1 {
+  letter-spacing: 0.005em;
+  line-height: 0.95;
+}
+
+body[data-variant='v5'] .hero {
+  background-color: #164085;
+  color: #FFFDF7;
+  border-bottom: 3px solid #0B1F42;
+}
+
+body[data-variant='v5'] .hero h1 {
+  color: #FFFDF7;
+  text-shadow: 4px 5px 0 #D92D20;
+}
+
+body[data-variant='v5'] .hero .lead {
+  color: #DCE8FA;
+}
+
+body[data-variant='v5'] .hero__price-row {
+  background-color: #F4BE2C;
+  border-color: #0B1F42;
+  transform: rotate(-2.5deg);
+}
+
+body[data-variant='v5'] .hero__price {
+  color: #122E63;
+}
+
+body[data-variant='v5'] .hero .btn-primary {
+  box-shadow: 5px 5px 0 #0B1F42;
+}
+
+body[data-variant='v5'] .hero .btn-secondary {
+  background-color: #FFFDF7;
+  color: #122E63;
+  box-shadow: 5px 5px 0 #0B1F42;
+}
+
+body[data-variant='v5'] .stats-ribbon {
+  background-color: #D92D20;
+  color: #FFFDF7;
+}
+
+/* ----------------------------------------------------------------------------
+   V6: BAIKAL NIGHT & GOLD COLLECTOR'S EDITION (Dark Luxury Tabletop)
+   ---------------------------------------------------------------------------- */
+body[data-variant='v6'] {
+  --bg-cream: #0B1B33;
+  --bg-parchment: #102442;
+  --bg-card: #142D52;
+  --bg-navy: #071224;
+  --bg-navy-elevated: #0F2342;
+  --sky: #569CD6;
+  --sky-soft: rgba(86, 156, 214, 0.22);
+  --accent-red: #D63628;
+  --accent-red-hover: #B8291C;
+  --ink: #F5EFE2;
+  --ink-muted: #B8C9DE;
+  --ink-subtle: #8FA7C4;
+  --border: rgba(229, 175, 55, 0.45);
+  --border-soft: rgba(229, 175, 55, 0.22);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --radius-btn: 10px;
+  --radius-card: 16px;
+  --radius-panel: 22px;
+  --shadow-hard: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
+  --shadow-hard-sm: 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+  --shadow-hard-lg: 0 24px 56px -16px rgba(0, 0, 0, 0.65);
+}
+
+body[data-variant='v6'] h1,
+body[data-variant='v6'] h2,
+body[data-variant='v6'] h3 {
+  font-weight: 800;
+  color: #F5EFE2;
+}
+
+body[data-variant='v6'] .site-header {
+  background-color: rgba(11, 27, 51, 0.94);
+}
+
+body[data-variant='v6'] .hero {
+  background: radial-gradient(circle at 72% 48%, rgba(45, 111, 168, 0.35) 0%, #0B1B33 65%);
+}
+
+body[data-variant='v6'] .hero__price {
+  color: #E5AF37;
+}
+
+body[data-variant='v6'] .purchase-price {
+  color: #E5AF37;
+}
+
+body[data-variant='v6'] .stats-ribbon {
+  background-color: #142D52;
+  border-color: rgba(229, 175, 55, 0.35);
+}
+
+body[data-variant='v6'] .mode-card__tag {
+  color: #F5EFE2;
+}
+
+body[data-variant='v6'] .cart-drawer {
+  background-color: #102442;
+}
+
+body[data-variant='v6'] .site-footer {
+  background-color: #071224;
+}
+
+/* ----------------------------------------------------------------------------
+   V7: ROYAL CLASSIC (Prototype First Screen + Gold Stats Bar + Warm Cream Body)
+   ---------------------------------------------------------------------------- */
+body[data-variant='v7'] {
+  --bg-cream: #F6EFE1;
+  --bg-parchment: #ECE2CE;
+  --bg-card: #FFFDF7;
+  --bg-navy: #102447;
+  --bg-navy-elevated: #173566;
+  --box-royal: #163C8C;
+  --sky: #2D6FA8;
+  --sky-soft: #CEE0F0;
+  --accent-red: #C82E22;
+  --accent-red-hover: #A82319;
+  --ink: #102447;
+  --ink-muted: #42546E;
+  --border: #102447;
+  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+}
+
+body[data-variant='v7'] .site-header {
+  background-color: rgba(22, 60, 140, 0.94);
+  border-bottom-color: rgba(255, 249, 232, 0.14);
+}
+
+body[data-variant='v7'] .site-header .brand__name,
+body[data-variant='v7'] .site-header .site-nav__link,
+body[data-variant='v7'] .site-header .mobile-nav a {
+  color: #FFF9E8;
+}
+
+body[data-variant='v7'] .site-header .site-nav__link:hover {
+  color: #F7C744;
+}
+
+body[data-variant='v7'] .site-header .cart-trigger {
+  background-color: #F7C744;
+  color: #102447;
+  border-color: #102447;
+}
+
+body[data-variant='v7'] h2,
+body[data-variant='v7'] h3 {
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+body[data-variant='v7'] .marquee-wrap {
+  margin-block: 0;
+  padding-block: 0;
+}
+
+body[data-variant='v7'] .marquee-band {
+  background-color: #F7C744;
+  border-top: 2px solid #102447;
+  border-bottom: 2px solid #102447;
+  transform: none;
+  box-shadow: none;
+}
+
+body[data-variant='v7'] .marquee-item {
+  color: #102447;
+}
+
+body[data-variant='v7'] .marquee-gem {
+  color: #C82E22;
+}
+
+body[data-variant='v7'] .purchase-section {
+  background-color: #F7C744;
+}
+
+body[data-variant='v7'] .purchase-desc,
+body[data-variant='v7'] .purchase-edition,
+body[data-variant='v7'] .purchase-age {
+  color: #102447;
+}
+

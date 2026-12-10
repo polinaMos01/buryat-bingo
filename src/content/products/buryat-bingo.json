@@ -1,0 +1,144 @@
+{
+  "slug": "buryat-bingo",
+  "name": "Buryat Bingo",
+  "edition": "Buryat & English Edition",
+  "eyebrow": "BURYAT & ENGLISH PICTURE BINGO",
+  "price": 29.0,
+  "currency": "USD",
+  "priceFormatted": "$29.00",
+  "priceTodo": "TODO: Confirm final retail price with client before launch",
+  "amazonUrl": "https://www.amazon.com/s?k=Buryat+Bingo+AltanWay",
+  "amazonTodo": "TODO: Replace with the client's direct Amazon product listing URL",
+  "meta": {
+    "title": "Buryat Bingo — Buryat & English Picture Bingo",
+    "description": "Little words. Big moments. A tactile Buryat & English picture bingo game for families, kids, and language learners. 64 picture cards, 12 boards, 100 tokens, and 5 ways to play.",
+    "ogImage": "./images/box/lid-front.png"
+  },
+  "hero": {
+    "headline": "Little words. Big moments.",
+    "description": "Discover a land of endless steppes, ancient traditions, and a language passed down through generations. No Buryat knowledge needed — every card pairs a picture with Buryat and English.",
+    "primaryCta": "Get the game →",
+    "secondaryCta": "Unbox it ↓",
+    "boxImage": "./images/box/lid-front.png",
+    "boxAlt": "Buryat Bingo board game box — Buryat & English Edition"
+  },
+  "stats": [
+    { "id": "players", "label": "2–12 players", "detail": "Family table or classroom" },
+    { "id": "ages", "label": "Ages 3+", "detail": "Pictures make it easy to join" },
+    { "id": "time", "label": "10–20 minutes", "detail": "Quick rounds, easy replay" },
+    { "id": "modes", "label": "5 ways to play", "detail": "Classic to advanced Buryat" }
+  ],
+  "unbox": {
+    "headline": "Lift the lid. Let's play.",
+    "description": "Everything sits neatly inside one sturdy keepsake box — built for kitchen tables, family gatherings, and weekend trips.",
+    "scrollPrompt": "↓ Scroll to unbox",
+    "stages": ["Turn", "Open", "Explore"],
+    "contents": [
+      { "count": "64", "label": "picture cards", "detail": "Everyday words in Buryat & English" },
+      { "count": "12", "label": "bingo boards", "detail": "Unique 4×4 illustrated game boards" },
+      { "count": "100", "label": "tokens", "detail": "Red & gold Buryat Soyombo chips" },
+      { "count": "5", "label": "game instructions", "detail": "Five game modes from beginner to fluent" }
+    ]
+  },
+  "howToPlay": {
+    "headline": "Four in a row. That's Bingo.",
+    "description": "Each picture card pairs clear artwork with the Buryat word and English translation. Tap any card below to hear the Buryat pronunciation, or try a demo turn on the board.",
+    "steps": [
+      {
+        "number": "1",
+        "title": "Flip a picture card",
+        "detail": "Draw from the 64-card deck and show the illustration to the table."
+      },
+      {
+        "number": "2",
+        "title": "Say the Buryat word",
+        "detail": "Read it aloud together and place a Soyombo token on the matching picture."
+      },
+      {
+        "number": "3",
+        "title": "Call \"Bingo!\"",
+        "detail": "Complete four in a row — across, down, or diagonally — to win the round."
+      }
+    ],
+    "tryTurnLabel": "Try a turn →",
+    "audioHint": "Tap any card to hear the Buryat word (placeholder audio ready for native-speaker MP3s)",
+    "cards": [
+      { "id": "morin", "buryat": "Морин", "english": "Horse", "phonetic": "mo-rin", "image": "./images/cards/morin.png", "audio": "./audio/morin.mp3" },
+      { "id": "ger", "buryat": "Гэр", "english": "Home", "phonetic": "ger", "image": "./images/cards/ger.png", "audio": "./audio/ger.mp3" },
+      { "id": "khada", "buryat": "Хада / Уула", "english": "Mount / Hill", "phonetic": "kha-da", "image": "./images/cards/khada.png", "audio": "./audio/khada.mp3" },
+      { "id": "modon", "buryat": "Модон", "english": "Tree / Wood", "phonetic": "mo-don", "image": "./images/cards/modon.png", "audio": "./audio/modon.mp3" },
+      { "id": "ezhy", "buryat": "Эжы", "english": "Mother", "phonetic": "e-zhy", "image": "./images/cards/ezhy.png", "audio": "./audio/ezhy.mp3" },
+      { "id": "aba", "buryat": "Аба", "english": "Father", "phonetic": "a-ba", "image": "./images/cards/aba.png", "audio": "./audio/aba.mp3" },
+      { "id": "naran", "buryat": "Наран", "english": "Sun", "phonetic": "na-ran", "image": "./images/cards/naran.png", "audio": "./audio/naran.mp3" },
+      { "id": "hara", "buryat": "Һара", "english": "Moon", "phonetic": "ha-ra", "image": "./images/cards/hara.png", "audio": "./audio/hara.mp3" },
+      { "id": "dalai", "buryat": "Далай", "english": "Sea", "phonetic": "da-lai", "image": "./images/cards/dalai.png", "audio": "./audio/dalai.mp3" },
+      { "id": "nokhoi", "buryat": "Нохой", "english": "Dog", "phonetic": "no-khoi", "image": "./images/cards/nokhoi.png", "audio": "./audio/nokhoi.mp3" },
+      { "id": "sagaan", "buryat": "Сагаан эдеэн", "english": "White food", "phonetic": "sa-gaan e-deen", "image": "./images/cards/sagaan.png", "audio": "./audio/sagaan.mp3" },
+      { "id": "zurkhen", "buryat": "Зүрхэн", "english": "Heart", "phonetic": "zur-khen", "image": "./images/cards/zurkhen.png", "audio": "./audio/zurkhen.mp3" },
+      { "id": "zhargal", "buryat": "Жаргал", "english": "Happiness", "phonetic": "zhar-gal", "image": "./images/cards/zhargal.png", "audio": "./audio/zhargal.mp3" },
+      { "id": "khusetei", "buryat": "Хүсэтэй", "english": "Strong", "phonetic": "khu-se-tei", "image": "./images/cards/khusetei.png", "audio": "./audio/khusetei.mp3" },
+      { "id": "gal", "buryat": "Гал", "english": "Fire", "phonetic": "gal", "image": "./images/cards/gal.png", "audio": "./audio/gal.mp3" },
+      { "id": "bule", "buryat": "Бүлэ / Айл", "english": "Family", "phonetic": "bu-le", "image": "./images/cards/bule.png", "audio": "./audio/bule.mp3" }
+    ]
+  },
+  "gameModes": {
+    "headline": "Five ways to play — from first words to fast rounds.",
+    "description": "Start with simple picture matching for little kids, then level up to memory, listening, and rapid-fire Buryat speaking challenges.",
+    "modes": [
+      {
+        "number": "1",
+        "name": "Classic Bingo",
+        "tag": "Ages 3+ · Easiest",
+        "detail": "Host shows the picture card and says the word in Buryat. First player to cover four in a row — across, down, or diagonally — calls Bingo!"
+      },
+      {
+        "number": "2",
+        "name": "Super Game (Blackout)",
+        "tag": "Full board",
+        "detail": "Keep playing past the first line until someone covers all 16 pictures on their board to claim the grand prize."
+      },
+      {
+        "number": "3",
+        "name": "Learning Buryat",
+        "tag": "Active recall",
+        "detail": "Host shows the card and says the word only in English. Players remember the Buryat word, shout it out loud, and place their Soyombo token."
+      },
+      {
+        "number": "4",
+        "name": "Advanced Level",
+        "tag": "Listening only",
+        "detail": "Host calls the Buryat word aloud without showing the picture. Players recognize the word by ear and find it on their board."
+      },
+      {
+        "number": "5",
+        "name": "Tornado",
+        "tag": "Fast party mode",
+        "detail": "Put the boards away! Host describes a card without naming it — first player to shout the Buryat word wins the card."
+      }
+    ]
+  },
+  "mission": {
+    "headline": "Made to keep a living language at the family table.",
+    "body": "No knowledge of Buryat needed. Every picture card pairs warm original artwork with words in Buryat and English — making it easy for beginners to join in and for grandparents, parents, and kids to share stories across generations.",
+    "quote": "Амжалта хүсэнэбди! — We wish you luck!",
+    "author": "Vlad Balburov · Creator of Buryat Bingo"
+  },
+  "purchase": {
+    "headline": "Bring Buryat to your table.",
+    "description": "Complete game set in a sturdy linen-finish box: 64 illustrated Buryat & English picture cards, 12 four-by-four bingo boards, 100 Soyombo tokens, and a 5-mode rulebook.",
+    "addToCartLabel": "Add to cart",
+    "amazonLabel": "Find on Amazon ↗",
+    "ageWarning": "Ages 3+. Contains small parts.",
+    "highlights": [
+      "64 illustrated Buryat & English picture cards",
+      "12 unique 4×4 bingo boards for 2–12 players",
+      "100 red & gold Buryat Soyombo tokens",
+      "5 game modes included in English & Russian"
+    ]
+  },
+  "footer": {
+    "credits": "Created by Vlad Balburov · Published by AltanWay LLC",
+    "backToTopLabel": "Back to top ↑"
+  }
+}
+

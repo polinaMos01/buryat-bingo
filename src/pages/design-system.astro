@@ -1,0 +1,829 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BuryatOrnament from '../components/BuryatOrnament.astro';
+import PictureCard from '../components/PictureCard.astro';
+
+const swatches = [
+  {
+    name: 'Felt Cream',
+    token: '--bg-cream',
+    hex: '#F5EFE3',
+    role: 'Primary page background, inspired by natural yurt wool felt',
+    darkText: true,
+  },
+  {
+    name: 'Warm Felt',
+    token: '--bg-parchment',
+    hex: '#EBE3D2',
+    role: 'Secondary surfaces, card backs, hover fills',
+    darkText: true,
+  },
+  {
+    name: 'Cardstock White',
+    token: '--bg-card',
+    hex: '#FFFDF8',
+    role: 'Playing cards, bingo boards, cart drawer',
+    darkText: true,
+  },
+  {
+    name: 'Steppe Sky',
+    token: '--sky',
+    hex: '#3A76A6',
+    role: 'Calm Baikal sky blue for links, illustrations, focus states',
+    darkText: false,
+  },
+  {
+    name: 'Deep Baikal Navy',
+    token: '--bg-navy',
+    hex: '#172A40',
+    role: 'Primary ink and contrasting "Inside the box" 3D stage',
+    darkText: false,
+  },
+  {
+    name: 'Ornament Vermilion',
+    token: '--accent-red',
+    hex: '#B83227',
+    role: 'The single accent color — primary CTA, active audio, Ulzy knot',
+    darkText: false,
+  },
+];
+---
+
+<BaseLayout
+  title="Design System — Buryat Bingo"
+  description="Visual design system for Buryat Bingo: palette, typography, buttons, SVG picture cards, and Buryat ornament dividers."
+>
+  <header class="ds-header">
+    <div class="container ds-header__inner">
+      <div class="ds-brand">
+        <span class="ds-brand__mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="14" fill="#172A40" />
+            <path d="M32 14L40 22L32 30L24 22L32 14Z" stroke="#B83227" stroke-width="3.5" />
+            <path d="M32 34L40 42L32 50L24 42L32 34Z" stroke="#B83227" stroke-width="3.5" />
+            <path d="M20 24L28 32L20 40L12 32L20 24Z" stroke="#F5EFE3" stroke-width="3" />
+            <path d="M44 24L52 32L44 40L36 32L44 24Z" stroke="#F5EFE3" stroke-width="3" />
+          </svg>
+        </span>
+        <span class="ds-brand__name">Buryat Bingo</span>
+        <span class="badge badge-sky">Design System v1</span>
+      </div>
+
+      <nav class="ds-nav" aria-label="Design system sections">
+        <a href="#colours">Colours</a>
+        <a href="#typography">Typography</a>
+        <a href="#buttons">Buttons</a>
+        <a href="#cards">Cards &amp; Tokens</a>
+        <a href="#ornament">Ornament</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ds-main">
+    <!-- Intro + harmony with real box art -->
+    <section class="ds-intro">
+      <div class="container ds-intro__grid">
+        <div class="ds-intro__copy">
+          <p class="ds-eyebrow">BURYAT &amp; ENGLISH PICTURE BINGO</p>
+          <h1>Warm, tactile, and grounded in the box.</h1>
+          <p class="lead">
+            A calm redesign built around felt cream, steppe sky blue, deep Baikal navy, and a single
+            Buryat ornament red. Sentence-case display type pairs with a soft Cyrillic-ready text face
+            and clean SVG illustrations.
+          </p>
+        </div>
+
+        <figure class="ds-box-ref">
+          <img
+            src="./images/box/box-front.webp"
+            alt="Real Buryat Bingo box cover art"
+            width="900"
+            height="618"
+            loading="eager"
+          />
+          <figcaption>Real box cover art — palette &amp; ornament source of truth</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="container">
+      <BuryatOrnament />
+    </div>
+
+    <!-- 1. Colours -->
+    <section id="colours" class="ds-section">
+      <div class="container">
+        <div class="ds-section__head">
+          <h2>Colours</h2>
+          <p class="lead">
+            Six restrained tokens. Red is reserved strictly as the single accent so the real box art
+            and picture cards stay the visual centerpiece.
+          </p>
+        </div>
+
+        <div class="swatch-grid">
+          {swatches.map((s) => (
+            <article class="swatch">
+              <div
+                class:list={['swatch__chip', { 'swatch__chip--bordered': s.hex === '#FFFDF8' || s.hex === '#F5EFE3' }]}
+                style={`background-color: ${s.hex}; color: ${s.darkText ? '#172A40' : '#F5EFE3'};`}
+              >
+                <span class="swatch__hex">{s.hex}</span>
+              </div>
+              <div class="swatch__body">
+                <div class="swatch__title">
+                  <strong>{s.name}</strong>
+                  <code>{s.token}</code>
+                </div>
+                <p class="swatch__role">{s.role}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <BuryatOrnament />
+    </div>
+
+    <!-- 2. Typography -->
+    <section id="typography" class="ds-section">
+      <div class="container">
+        <div class="ds-section__head">
+          <h2>Typography</h2>
+          <p class="lead">
+            <strong>Bricolage Grotesque</strong> in sentence case for characterful headlines;
+            <strong>Nunito</strong> for soft, legible body copy and full Buryat Cyrillic-Extended
+            letters (Ү ү, Ө ө, Һ һ).
+          </p>
+        </div>
+
+        <div class="type-specimens">
+          <div class="type-row">
+            <div class="type-row__meta">
+              <span class="type-label">Hero H1</span>
+              <code>Bricolage Grotesque 600 · 40–64px</code>
+            </div>
+            <div class="type-row__sample">
+              <p class="sample-h1">Little words. Big moments.</p>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-row__meta">
+              <span class="type-label">Section H2</span>
+              <code>Bricolage Grotesque 600 · 30–44px</code>
+            </div>
+            <div class="type-row__sample">
+              <p class="sample-h2">Four in a row. That's Bingo.</p>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-row__meta">
+              <span class="type-label">Card / Subhead H3</span>
+              <code>Bricolage Grotesque 600 · 20–24px</code>
+            </div>
+            <div class="type-row__sample">
+              <p class="sample-h3">Flip a picture card, say the Buryat word, call Bingo.</p>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-row__meta">
+              <span class="type-label">Lead paragraph</span>
+              <code>Nunito 500 · 17–19px / 1.6</code>
+            </div>
+            <div class="type-row__sample">
+              <p class="lead">
+                Learn everyday Buryat words around the kitchen table with 64 illustrated picture
+                cards, 12 durable boards, and 5 ways to play for ages 3 and up.
+              </p>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-row__meta">
+              <span class="type-label">Buryat Cyrillic check</span>
+              <code>Nunito 700 · Cyrillic-Ext</code>
+            </div>
+            <div class="type-row__sample">
+              <p class="sample-cyrillic">
+                Морин · Хада / Уула · Хүсэтэй · Сагаан эдеэн · Өргөө · Һара · Жаргал · Модон
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <BuryatOrnament />
+    </div>
+
+    <!-- 3. Buttons & Interactive Controls -->
+    <section id="buttons" class="ds-section">
+      <div class="container">
+        <div class="ds-section__head">
+          <h2>Buttons &amp; controls</h2>
+          <p class="lead">
+            Tactile 48px touch targets with subtle cardstock depth. Red is used only for the main
+            purchase action.
+          </p>
+        </div>
+
+        <div class="surface-pair">
+          <div class="surface-box surface-box--cream">
+            <h3>On Felt Cream</h3>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary">Get the game →</button>
+              <button type="button" class="btn btn-secondary">Unbox it ↓</button>
+              <button type="button" class="btn btn-ghost">Try a turn →</button>
+              <button type="button" class="btn btn-secondary btn-sm">
+                Cart <span class="cart-pill">2</span>
+              </button>
+              <button type="button" class="btn btn-primary" disabled>Out of stock</button>
+            </div>
+          </div>
+
+          <div class="surface-box surface-box--navy">
+            <h3>On Deep Baikal Navy</h3>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary">Add to cart — $29.00</button>
+              <button type="button" class="btn btn-on-navy">Explore contents ↓</button>
+              <span class="stage-pill">Turn · Open · Explore</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <BuryatOrnament />
+    </div>
+
+    <!-- 4. Picture Cards, Board & Real Soyombo Tokens -->
+    <section id="cards" class="ds-section">
+      <div class="container">
+        <div class="ds-section__head">
+          <h2>Real cards, board &amp; tokens</h2>
+          <p class="lead">
+            Authentic print-production assets extracted from your PDF—zero AI photos. Tap any
+            picture card below to preview the active Buryat audio state.
+          </p>
+        </div>
+
+        <div class="cards-showcase" id="ds-cards-grid">
+          <PictureCard id="morin" buryat="Морин" english="Horse" phonetic="mo-rin" active={true} />
+          <PictureCard id="ger" buryat="Гэр" english="Home" phonetic="ger" />
+          <PictureCard id="khada" buryat="Хада / Уула" english="Mount / Hill" phonetic="kha-da" />
+          <PictureCard id="modon" buryat="Модон" english="Tree / Wood" phonetic="mo-don" />
+        </div>
+
+        <div class="real-pieces-row">
+          <div class="token-bar">
+            <div class="token-bar__items" aria-label="Real Buryat Bingo Soyombo game tokens">
+              <img src="./images/tokens/token-soyombo.png" alt="Soyombo game token" width="48" height="48" class="real-token" />
+              <img src="./images/tokens/token-soyombo.png" alt="" width="48" height="48" class="real-token" />
+              <img src="./images/tokens/token-soyombo.png" alt="" width="48" height="48" class="real-token" />
+            </div>
+            <p class="token-bar__caption">
+              <strong>Real Soyombo game tokens</strong> (100 included) — used on the interactive
+              4×4 board and in the Three.js unboxing animation.
+            </p>
+          </div>
+
+          <div class="pieces-preview">
+            <figure class="piece-thumb">
+              <img src="./images/boards/board-01.png" alt="Real 4×4 Buryat Bingo board" width="120" height="185" />
+              <figcaption>4×4 Bingo board</figcaption>
+            </figure>
+            <figure class="piece-thumb">
+              <img src="./images/cards/card-back.png" alt="Real Buryat Bingo card back" width="120" height="168" />
+              <figcaption>Card back</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <BuryatOrnament />
+    </div>
+
+    <!-- 5. Buryat Ornament Divider -->
+    <section id="ornament" class="ds-section">
+      <div class="container">
+        <div class="ds-section__head">
+          <h2>Buryat ornament divider</h2>
+          <p class="lead">
+            A hairline fretwork &amp; endless knot (Улзы) rule inspired by the real box border.
+            Used cleanly between sections on both cream and deep navy surfaces.
+          </p>
+        </div>
+
+        <div class="ornament-showcase">
+          <div class="ornament-box ornament-box--cream">
+            <span class="ornament-box__label">On Felt Cream · Ornament Vermilion accent</span>
+            <BuryatOrnament tone="cream" accent="red" />
+          </div>
+
+          <div class="ornament-box ornament-box--cream">
+            <span class="ornament-box__label">On Felt Cream · Steppe Sky accent</span>
+            <BuryatOrnament tone="cream" accent="sky" />
+          </div>
+
+          <div class="ornament-box ornament-box--navy">
+            <span class="ornament-box__label">On Deep Baikal Navy · Inside the box stage</span>
+            <BuryatOrnament tone="navy" accent="red" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ds-footer">
+    <div class="container ds-footer__inner">
+      <p>Buryat Bingo Design System · Ready for review before building the landing page sections.</p>
+    </div>
+  </footer>
+</BaseLayout>
+
+<script>
+  // Interactive card selection demo on the design-system page
+  const grid = document.getElementById('ds-cards-grid');
+  if (grid) {
+    const cards = grid.querySelectorAll<HTMLButtonElement>('.picture-card');
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        cards.forEach((c) => {
+          c.classList.remove('is-active');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        card.classList.add('is-active');
+        card.setAttribute('aria-pressed', 'true');
+      });
+    });
+  }
+</script>
+
+<style>
+  .ds-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: rgba(245, 239, 227, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ds-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 68px;
+  }
+
+  .ds-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .ds-brand__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+  }
+
+  .ds-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .ds-nav a {
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+
+  .ds-nav a:hover {
+    color: var(--ink);
+  }
+
+  .ds-intro {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .ds-intro__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+  }
+
+  .ds-eyebrow {
+    margin-bottom: 0.85rem;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--sky);
+  }
+
+  .ds-intro__copy .lead {
+    margin-top: 1.15rem;
+  }
+
+  .ds-box-ref {
+    margin: 0;
+    padding: 0.75rem;
+    background-color: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-card);
+  }
+
+  .ds-box-ref img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  .ds-box-ref figcaption {
+    margin-top: 0.6rem;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--ink-subtle);
+    text-align: center;
+  }
+
+  .ds-section {
+    padding-block: clamp(2.75rem, 5vw, 4.25rem);
+  }
+
+  .ds-section__head {
+    max-width: 640px;
+    margin-bottom: 2rem;
+  }
+
+  .ds-section__head .lead {
+    margin-top: 0.6rem;
+  }
+
+  /* Swatches */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .swatch {
+    background-color: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .swatch__chip {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    height: 108px;
+    padding: 0.75rem 0.9rem;
+  }
+
+  .swatch__chip--bordered {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .swatch__hex {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    opacity: 0.9;
+  }
+
+  .swatch__body {
+    padding: 0.95rem 1rem 1.05rem;
+  }
+
+  .swatch__title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .swatch__title strong {
+    font-size: 1rem;
+  }
+
+  .swatch__title code {
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+  }
+
+  .swatch__role {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  /* Typography */
+  .type-specimens {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+  }
+
+  .type-row {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: baseline;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .type-row__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .type-label {
+    font-size: var(--text-sm);
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .type-row__meta code {
+    font-size: var(--text-xs);
+    color: var(--ink-subtle);
+  }
+
+  .sample-h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    max-width: none;
+  }
+
+  .sample-h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    max-width: none;
+  }
+
+  .sample-h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    max-width: none;
+  }
+
+  .sample-cyrillic {
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+    max-width: none;
+  }
+
+  /* Buttons */
+  .surface-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .surface-box {
+    padding: 1.75rem;
+    border-radius: var(--radius-panel);
+    border: 1.5px solid var(--border);
+  }
+
+  .surface-box h3 {
+    margin-bottom: 1.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .surface-box--cream {
+    background-color: var(--bg-card);
+  }
+
+  .surface-box--navy {
+    background-color: var(--bg-navy);
+    border-color: var(--bg-navy);
+    color: var(--ink-on-navy);
+  }
+
+  .surface-box--navy h3 {
+    color: var(--ink-on-navy);
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .cart-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding-inline: 6px;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent-red);
+    color: #FFFDF8;
+    font-size: var(--text-xs);
+    font-weight: 800;
+  }
+
+  .stage-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-navy-elevated);
+    border: 1px solid var(--border-on-navy);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink-on-navy-muted);
+  }
+
+  /* Cards */
+  .cards-showcase {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .real-pieces-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    align-items: stretch;
+  }
+
+  .token-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 1.4rem;
+    background-color: var(--bg-parchment);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-card);
+  }
+
+  .real-token {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    filter: drop-shadow(0 2px 3px rgba(23, 42, 64, 0.25));
+  }
+
+  .pieces-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 1rem 1.25rem;
+    background-color: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-card);
+  }
+
+  .piece-thumb {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .piece-thumb img {
+    height: 112px;
+    width: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    box-shadow: 0 3px 8px rgba(23, 42, 64, 0.12);
+  }
+
+  .piece-thumb figcaption {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .token-bar__items {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .token-bar__caption {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    max-width: none;
+  }
+
+  /* Ornament showcase */
+  .ornament-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .ornament-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radius-card);
+    border: 1.5px solid var(--border);
+  }
+
+  .ornament-box--cream {
+    background-color: var(--bg-cream);
+  }
+
+  .ornament-box--navy {
+    background-color: var(--bg-navy);
+    border-color: var(--bg-navy);
+  }
+
+  .ornament-box__label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--ink-subtle);
+  }
+
+  .ornament-box--navy .ornament-box__label {
+    color: var(--ink-on-navy-muted);
+  }
+
+  .ds-footer {
+    border-top: 1px solid var(--border);
+    padding-block: 1.75rem;
+    font-size: var(--text-sm);
+    color: var(--ink-subtle);
+  }
+
+  @media (max-width: 960px) {
+    .ds-intro__grid,
+    .surface-pair,
+    .real-pieces-row {
+      grid-template-columns: 1fr;
+    }
+
+    .swatch-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cards-showcase {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .type-row {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ds-nav {
+      display: none;
+    }
+
+    .swatch-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .token-bar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+

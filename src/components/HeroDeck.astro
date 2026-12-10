@@ -1,0 +1,249 @@
+---
+/**
+ * CONCEPT 2: PLAYABLE DECK HERO
+ * Full-width Warm Felt Cream studio tabletop: giant centered headline on top,
+ * an interactive fanned deck of 5 real Buryat cards + box right in the Hero
+ * (tap any card to hear the Buryat word immediately!), and a clean buy bar below.
+ */
+interface Props {
+  priceFormatted: string;
+  boxImage: string;
+  boxAlt: string;
+}
+
+const { priceFormatted, boxImage, boxAlt } = Astro.props;
+
+const heroCards = [
+  { id: 'morin', buryat: 'Морин', english: 'Horse', img: './images/cards/morin.png', audio: './audio/morin.mp3' },
+  { id: 'ger', buryat: 'Гэр', english: 'Home', img: './images/cards/ger.png', audio: './audio/ger.mp3' },
+  { id: 'khada', buryat: 'Хада / Уула', english: 'Mountain', img: './images/cards/khada.png', audio: './audio/khada.mp3' },
+  { id: 'nokhoi', buryat: 'Нохой', english: 'Dog', img: './images/cards/nokhoi.png', audio: './audio/nokhoi.mp3' },
+  { id: 'zhargal', buryat: 'Жаргал', english: 'Happiness', img: './images/cards/zhargal.png', audio: './audio/zhargal.mp3' },
+];
+---
+
+<section class="hero-deck" aria-labelledby="deck-heading">
+  <div class="container hero-deck__inner">
+    <h1 id="deck-heading" class="hero-deck__title">Little words. Big moments.</h1>
+    <p class="hero-deck__sub">
+      Tap any card on the table to hear Buryat — 64 illustrated words, 12 boards, and 100 Soyombo
+      tokens in one heirloom box.
+    </p>
+
+    <!-- Centerpiece: Real box + 5 interactive tappable cards fanning out -->
+    <div class="deck-stage" id="hero-deck-stage">
+      <div class="deck-fan">
+        {heroCards.map((c, idx) => (
+          <button
+            type="button"
+            class:list={['deck-card', `deck-card--${idx + 1}`]}
+            data-deck-id={c.id}
+            data-deck-buryat={c.buryat}
+            data-deck-english={c.english}
+            data-deck-audio={c.audio}
+            aria-label={`Hear Buryat word ${c.buryat} (${c.english})`}
+          >
+            <img src={c.img} alt={`${c.buryat} — ${c.english}`} />
+          </button>
+        ))}
+      </div>
+
+      <img src={boxImage} alt={boxAlt} class="deck-box" width="1292" height="856" loading="eager" />
+    </div>
+
+    <!-- Live spoken word pill + clean horizontal buy bar -->
+    <div class="deck-bar">
+      <div class="deck-now-playing" id="deck-now-playing" aria-live="polite">
+        <span class="deck-dot" aria-hidden="true"></span>
+        <strong id="deck-word-b">Морин</strong>
+        <span>—</span>
+        <span id="deck-word-e">Horse</span>
+      </div>
+
+      <div class="deck-actions">
+        <span class="deck-price">{priceFormatted}</span>
+        <a href="#get-the-game" class="btn btn-primary">Get the game →</a>
+        <a href="#inside-the-box" class="btn btn-secondary">Unbox in 3D ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { playBuryatWord } from '../scripts/audio';
+
+  const stage = document.getElementById('hero-deck-stage');
+  const bEl = document.getElementById('deck-word-b');
+  const eEl = document.getElementById('deck-word-e');
+  if (stage) {
+    const cards = Array.from(stage.querySelectorAll<HTMLButtonElement>('.deck-card'));
+    cards.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cards.forEach((c) => c.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+        if (bEl) bEl.textContent = btn.dataset.deckBuryat ?? '';
+        if (eEl) eEl.textContent = btn.dataset.deckEnglish ?? '';
+        void playBuryatWord(btn.dataset.deckAudio ?? '', btn.dataset.deckId ?? '');
+      });
+    });
+  }
+</script>
+
+<style>
+  .hero-deck {
+    min-height: calc(100svh - 70px);
+    display: flex;
+    align-items: center;
+    background-color: #F6EFE1;
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-deck__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-deck__title {
+    font-family: 'Calistoga', Georgia, serif;
+    font-size: clamp(3rem, 6.4vw, 5.5rem);
+    line-height: 0.96;
+    color: #11294E;
+  }
+
+  .hero-deck__sub {
+    margin-top: 0.9rem;
+    font-size: clamp(1rem, 1.3vw, 1.18rem);
+    font-weight: 700;
+    color: #465975;
+    max-width: 56ch;
+  }
+
+  .deck-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 960px;
+    height: 330px;
+    margin-top: 1.5rem;
+  }
+
+  .deck-fan {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .deck-card {
+    position: absolute;
+    width: 148px;
+    padding: 0;
+    border: 2.5px solid #11294E;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #FFFDF7;
+    box-shadow: 0 18px 34px -10px rgba(17, 41, 78, 0.3);
+    cursor: pointer;
+    transition: transform 280ms var(--ease-out), box-shadow 280ms var(--ease-out), z-index 0s;
+  }
+
+  .deck-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .deck-card--1 { transform: translate(-290px, 22px) rotate(-18deg); z-index: 2; }
+  .deck-card--2 { transform: translate(-155px, -16px) rotate(-9deg); z-index: 3; }
+  .deck-card--3 { transform: translate(0px, -28px) rotate(0deg); z-index: 4; }
+  .deck-card--4 { transform: translate(155px, -16px) rotate(9deg); z-index: 3; }
+  .deck-card--5 { transform: translate(290px, 22px) rotate(18deg); z-index: 2; }
+
+  .deck-card:hover,
+  .deck-card.is-selected {
+    z-index: 10;
+    border-color: #C82E22;
+    box-shadow: 0 24px 44px -10px rgba(200, 46, 34, 0.35);
+    transform: translateY(-48px) scale(1.12);
+  }
+
+  .deck-card--1:hover, .deck-card--1.is-selected { transform: translate(-290px, -28px) rotate(-10deg) scale(1.1); }
+  .deck-card--2:hover, .deck-card--2.is-selected { transform: translate(-155px, -54px) rotate(-4deg) scale(1.1); }
+  .deck-card--4:hover, .deck-card--4.is-selected { transform: translate(155px, -54px) rotate(4deg) scale(1.1); }
+  .deck-card--5:hover, .deck-card--5.is-selected { transform: translate(290px, -28px) rotate(10deg) scale(1.1); }
+
+  .deck-box {
+    position: absolute;
+    bottom: -18px;
+    width: 310px;
+    height: auto;
+    border-radius: 12px;
+    border: 2.5px solid #11294E;
+    box-shadow: 0 22px 44px -12px rgba(17, 41, 78, 0.42);
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  .deck-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    width: 100%;
+    max-width: 880px;
+    margin-top: 2.25rem;
+    padding: 0.9rem 1.25rem;
+    background-color: #FFFDF7;
+    border: 2.5px solid #11294E;
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 #11294E;
+  }
+
+  .deck-now-playing {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.05rem;
+    color: #11294E;
+  }
+
+  .deck-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #C82E22;
+  }
+
+  .deck-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .deck-price {
+    font-family: 'Calistoga', Georgia, serif;
+    font-size: 1.65rem;
+    color: #C82E22;
+    margin-right: 0.25rem;
+  }
+
+  @media (max-width: 860px) {
+    .deck-card { width: 96px; }
+    .deck-card--1 { transform: translate(-120px, 12px) rotate(-14deg); }
+    .deck-card--2 { transform: translate(-60px, -10px) rotate(-7deg); }
+    .deck-card--4 { transform: translate(60px, -10px) rotate(7deg); }
+    .deck-card--5 { transform: translate(120px, 12px) rotate(14deg); }
+    .deck-box { width: 220px; }
+    .deck-bar { justify-content: center; }
+  }
+</style>
+

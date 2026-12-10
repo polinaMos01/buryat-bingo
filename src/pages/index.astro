@@ -1,0 +1,9 @@
+---
+import { getEntry } from 'astro:content';
+import ProductLanding from '../components/ProductLanding.astro';
+
+const entry = await getEntry('products', 'buryat-bingo');
+if (!entry) throw new Error('Missing buryat-bingo product');
+---
+
+<ProductLanding product={entry.data} />
