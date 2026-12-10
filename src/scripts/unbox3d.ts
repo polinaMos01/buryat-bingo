@@ -167,6 +167,7 @@ export function initUnbox3D(): void {
   const canvasWrap = document.getElementById('unbox-canvas-wrap');
   const fallback = document.getElementById('unbox-static-fallback');
   const progressBar = document.getElementById('unbox-progress-fill');
+  const heroCopyBlock = document.getElementById('hero-copy-block');
   const stageButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-unbox-stage]'));
 
   if (!section || !canvasWrap) return;
@@ -808,11 +809,41 @@ export function initUnbox3D(): void {
     }
   }
 
+  // Responsive framing state (interpolated smoothly during scroll on desktop: right-aligned Hero -> big centered showcase!)
+  let isDesktopView = window.innerWidth > 960;
+  let desktopStartOrbitX = 1.95;
+  let desktopStartCamZ = 12.2;
+  let desktopEndCamZ = 9.4;
+
   function applyProgress(p: number, tSec: number): void {
     // Strictly sequenced 3-stage windows: Turn (0..0.34) -> Open (0.32..0.64) -> Explore (0.60..1.0)
     const turnT = easeInOutCubic(clamp01(p / 0.34));
     const openT = easeOutCubic(clamp01((p - 0.32) / 0.32));
     const exploreT = easeOutCubic(clamp01((p - 0.6) / 0.4));
+    // Smooth hero-to-centerstage choreography (starts moving to center & zooming in as soon as scroll begins)
+    const centerT = easeInOutCubic(clamp01((p - 0.04) / 0.42));
+
+    if (isDesktopView) {
+      // Glide the whole 3D set from right-hand Hero position to dead-center & zoom in large for the open reveal!
+      // Slight negative end X (-0.52) balances the open lid on the right so the entire open composition sits dead-center.
+      orbitGroup.position.x = THREE.MathUtils.lerp(desktopStartOrbitX, -0.52, centerT);
+      orbitGroup.position.y = THREE.MathUtils.lerp(-0.78, -0.62, centerT);
+      camera.position.z = THREE.MathUtils.lerp(desktopStartCamZ, desktopEndCamZ, centerT);
+      camera.position.y = THREE.MathUtils.lerp(3.25, 2.85, centerT);
+      camera.lookAt(THREE.MathUtils.lerp(0.68, 0, centerT), THREE.MathUtils.lerp(0.36, 0.56, centerT), 0);
+
+      // Softly fade & glide the left Hero text out of the way so the centered 3D unboxing owns the full viewport
+      if (heroCopyBlock) {
+        const copyFade = 1 - easeOutCubic(clamp01((p - 0.02) / 0.26));
+        heroCopyBlock.style.opacity = copyFade.toFixed(3);
+        heroCopyBlock.style.transform = `translate3d(${(-44 * (1 - copyFade)).toFixed(1)}px, 0, 0)`;
+        heroCopyBlock.style.pointerEvents = copyFade > 0.15 ? 'auto' : 'none';
+      }
+    } else if (heroCopyBlock) {
+      heroCopyBlock.style.opacity = '1';
+      heroCopyBlock.style.transform = 'none';
+      heroCopyBlock.style.pointerEvents = 'auto';
+    }
 
     const idleFloat = prefersReducedMotion ? 0 : Math.sin(tSec * 1.25) * 0.04;
     const idleSway = prefersReducedMotion ? 0 : Math.cos(tSec * 0.8) * 0.02;
@@ -908,14 +939,12 @@ export function initUnbox3D(): void {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
 
-    const isDesktop = window.innerWidth > 960;
-    if (isDesktop) {
-      // Aspect-aware framing: zero overlap with left copy AND generous right margin for open lid
+    isDesktopView = window.innerWidth > 960;
+    if (isDesktopView) {
       const narrowFactor = clamp01((1.65 - camera.aspect) / 0.45);
-      const camZ = 12.2 + narrowFactor * 1.45;
-      orbitGroup.position.set(1.85 - narrowFactor * 0.15, -0.88, 0);
-      camera.position.set(0, 3.35, camZ);
-      camera.lookAt(0.72, 0.44, 0);
+      desktopStartOrbitX = 1.95 - narrowFactor * 0.18;
+      desktopStartCamZ = 11.8 + narrowFactor * 1.4;
+      desktopEndCamZ = 9.4 + narrowFactor * 1.3;
     } else {
       // Canvas uses 4:3 / landscape ratio so box stays large with zero wasted top/bottom space & zero side clipping
       const mobileCamZ = camera.aspect >= 1.55 ? 9.8 : 11.4 / Math.max(camera.aspect / 1.33, 0.9);
