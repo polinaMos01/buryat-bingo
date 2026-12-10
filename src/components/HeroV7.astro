@@ -54,25 +54,12 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
         </a>
       </div>
 
-      <div class="hero-stage" aria-label="Buryat Bingo box, cards, and Soyombo token above a miniature Buryat steppe landscape">
-        <div class="stage-ring" aria-hidden="true"></div>
+      <!-- Clean interactive 3D closed box (auto-rotates gently, drag 360° to inspect cover, sides & bottom) -->
+      <div class="hero-stage" aria-label="Interactive 3D Buryat Bingo box — drag to spin 360 degrees">
+        <div class="hero-3d-canvas" id="hero-box-3d"></div>
 
-        <img
-          src="./images/hero/steppe-island.png"
-          alt=""
-          aria-hidden="true"
-          width="941"
-          height="627"
-          class="stage-island"
-          loading="eager"
-        />
-
-        <div class="stage-bur-eng" aria-hidden="true">
-          <span class="lang-bur">BUR</span>
-          <span class="lang-eng">ENG</span>
-        </div>
-
-        <div class="stage-box-wrap">
+        <!-- Static fallback if WebGL is unavailable -->
+        <div class="hero-3d-fallback" id="hero-box-fallback" hidden>
           <img
             src={boxImage}
             alt={boxAlt}
@@ -83,32 +70,13 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
           />
         </div>
 
-        <img
-          src="./images/cards/nokhoi.png"
-          alt="Нохой — Dog picture card"
-          width="140"
-          height="196"
-          class="stage-card stage-card-left"
-          loading="eager"
-        />
-
-        <img
-          src="./images/cards/modon.png"
-          alt="Модон — Tree picture card"
-          width="140"
-          height="196"
-          class="stage-card stage-card-right"
-          loading="eager"
-        />
-
-        <img
-          src="./images/tokens/token-soyombo.png"
-          alt="Red and gold Buryat Soyombo game token"
-          width="76"
-          height="76"
-          class="stage-token"
-          loading="eager"
-        />
+        <div class="hero-3d-hint" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+            <path d="M21 3v5h-5" />
+          </svg>
+          <span>Drag to spin 360&deg;</span>
+        </div>
       </div>
     </div>
   </section>
@@ -158,8 +126,18 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
   </section>
 </div>
 
+<script>
+  import { initHeroBox3D } from '../scripts/heroBox3d';
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeroBox3D, { once: true });
+  } else {
+    initHeroBox3D();
+  }
+</script>
+
 <style>
-  /* Full adaptive viewport first screen on crisp white: Header (76px) + Hero + Gold Glance Bar = 100svh (capped for ultra-tall displays) */
+  /* Full adaptive viewport first screen on crisp white: Header (76px) + Hero + Gold Glance Bar = 100svh */
   .hero-screen {
     display: flex;
     flex-direction: column;
@@ -182,9 +160,9 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
     position: absolute;
     inset: 0;
     background: radial-gradient(
-      ellipse 50% 68% at 72% 46%,
-      rgba(255, 203, 85, 0.14) 0%,
-      rgba(214, 230, 242, 0.22) 38%,
+      ellipse 48% 64% at 72% 48%,
+      rgba(214, 230, 242, 0.34) 0%,
+      rgba(255, 203, 85, 0.08) 42%,
       rgba(255, 255, 255, 0) 70%
     );
     pointer-events: none;
@@ -194,9 +172,9 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.12fr);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
     align-items: center;
-    gap: clamp(1.5rem, 3.5vw, 3.5rem);
+    gap: clamp(1.5rem, 3.5vw, 3rem);
   }
 
   .hero-copy {
@@ -299,134 +277,61 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
     color: var(--ink-muted);
   }
 
-  /* Right product stage */
+  /* Right interactive 3D closed box stage (clean white studio, zero ground clutter) */
   .hero-stage {
     position: relative;
-    display: grid;
-    place-items: center;
-    width: 100%;
-    aspect-ratio: 765 / 620;
-    max-height: calc(100svh - 210px);
-  }
-
-  .stage-ring {
-    position: absolute;
-    width: 78%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    border: 1px solid rgba(23, 60, 145, 0.08);
-    background: radial-gradient(
-      circle at 46% 36%,
-      rgba(255, 203, 85, 0.16) 0%,
-      rgba(214, 230, 242, 0.28) 56%,
-      rgba(241, 246, 251, 0.1) 78%,
-      transparent 100%
-    );
-    pointer-events: none;
-  }
-
-  .stage-island {
-    position: absolute;
-    z-index: 1;
-    width: 102%;
-    max-width: none;
-    height: auto;
-    bottom: -2%;
-    left: 50%;
-    transform: translateX(-50%);
-    pointer-events: none;
-    user-select: none;
-    filter: drop-shadow(0 16px 26px rgba(16, 42, 81, 0.16));
-  }
-
-  .stage-box-wrap {
-    position: relative;
-    z-index: 2;
-    width: 70%;
-    transform: translateY(-6%) rotate(0.9deg);
-    filter: drop-shadow(0 24px 36px rgba(16, 42, 81, 0.28));
-    transition: transform 0.5s var(--ease-out);
-  }
-
-  .hero-stage:hover .stage-box-wrap {
-    transform: translateY(-7.5%) rotate(0deg);
-  }
-
-  .stage-box {
-    width: 100%;
-    height: auto;
-    border-radius: 5px;
-  }
-
-  .stage-card {
-    position: absolute;
-    z-index: 3;
-    width: 16%;
-    height: auto;
-    border-radius: 6px;
-    border: 2.5px solid #ffffff;
-    box-shadow: 0 14px 24px rgba(16, 42, 81, 0.22);
-    transition: transform 0.45s var(--ease-out);
-  }
-
-  .stage-card-left {
-    left: 1%;
-    bottom: 24%;
-    transform: rotate(-16deg);
-  }
-
-  .stage-card-right {
-    right: 2%;
-    top: 24%;
-    transform: rotate(15deg);
-  }
-
-  .hero-stage:hover .stage-card-left {
-    transform: rotate(-19deg) translate(-4px, -5px);
-  }
-
-  .hero-stage:hover .stage-card-right {
-    transform: rotate(18deg) translate(4px, -5px);
-  }
-
-  .stage-token {
-    position: absolute;
-    z-index: 4;
-    right: 12%;
-    bottom: 14%;
-    width: 10.5%;
-    height: auto;
-    filter: drop-shadow(0 8px 14px rgba(16, 42, 81, 0.26));
-    transform: rotate(-10deg);
-  }
-
-  .stage-bur-eng {
-    position: absolute;
-    z-index: 4;
-    top: 4%;
-    right: 6%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 0.6rem 0.95rem;
-    border-radius: 6px;
-    background: var(--gold);
-    box-shadow: 0 4px 0 #bd8a26, 0 12px 22px rgba(16, 42, 81, 0.16);
-    transform: rotate(11deg);
-    font-family: var(--font-display);
-    font-size: 1.38rem;
-    font-weight: 800;
-    line-height: 0.92;
-    letter-spacing: 0.01em;
+    width: 100%;
+    height: clamp(380px, 60svh, 580px);
   }
 
-  .lang-bur {
-    color: var(--bg-navy);
+  .hero-3d-canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
   }
 
-  .lang-eng {
-    color: var(--accent-red);
+  .hero-3d-canvas :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-3d-fallback {
+    display: grid;
+    place-items: center;
+    width: 100%;
+  }
+
+  .hero-3d-fallback[hidden] {
+    display: none;
+  }
+
+  .stage-box {
+    width: min(100%, 480px);
+    height: auto;
+    border-radius: 8px;
+    filter: drop-shadow(0 24px 36px rgba(16, 42, 81, 0.25));
+  }
+
+  .hero-3d-hint {
+    position: absolute;
+    bottom: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(16, 42, 81, 0.12);
+    color: var(--ink-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    pointer-events: none;
+    backdrop-filter: blur(6px);
   }
 
   /* Section 2 — Signature Honey Gold Game at a Glance bar */
@@ -470,12 +375,12 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
     }
 
     .hero-figma {
-      padding-block: 2.5rem 3rem;
+      padding-block: 2.25rem 2.5rem;
     }
 
     .hero-grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: 2.25rem;
+      gap: 1.5rem;
     }
 
     .line-primary,
@@ -496,29 +401,7 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
     }
 
     .hero-stage {
-      max-height: none;
-      max-width: 480px;
-      margin-inline: auto;
-      overflow: visible;
-    }
-
-    .stage-island {
-      width: 98%;
-    }
-
-    .stage-box-wrap {
-      width: 70%;
-    }
-
-    .stage-card {
-      width: 18%;
-    }
-
-    .stage-bur-eng {
-      top: 4%;
-      right: 4%;
-      padding: 0.45rem 0.7rem;
-      font-size: 1.08rem;
+      height: clamp(290px, 42svh, 380px);
     }
 
     .glance-grid {
@@ -541,8 +424,6 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .stage-box-wrap,
-    .stage-card,
     .hero-table-note {
       transition: none;
     }
