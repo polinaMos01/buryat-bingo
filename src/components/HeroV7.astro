@@ -10,149 +10,136 @@ interface Props {
 const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
 ---
 
-<div class="hero-screen">
-  <section class="hero-figma" aria-labelledby="hero-heading">
-    <div class="hero-bg-glow" aria-hidden="true"></div>
+<section id="hero-unbox-section" class="hero-figma" aria-labelledby="hero-heading">
+  <div class="hero-bg-glow" aria-hidden="true"></div>
 
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow">{eyebrow}</p>
+  <!-- Full-bleed frameless 3D WebGL stage spanning 100% of Hero so the box, open lid, boards & cards never clip -->
+  <div class="unbox-canvas-layer" id="unbox-canvas-wrap" aria-label="Interactive 3D Buryat Bingo box — auto-rotates, drag 360 degrees, scroll to unbox"></div>
 
-        <h1 id="hero-heading" class="hero-title">
-          <span class="line-primary">Little words.</span>
-          <span class="line-accent">Big moments.</span>
-        </h1>
+  <div class="container hero-content-layer">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow">{eyebrow}</p>
 
-        <p class="hero-desc">
-          A picture, a word, a little friendly competition. Discover Buryatia, one
-          family game night at a time.
-        </p>
+      <h1 id="hero-heading" class="hero-title">
+        <span class="line-primary">Little words.</span>
+        <span class="line-accent">Big moments.</span>
+      </h1>
 
-        <div class="hero-actions">
-          <a href="#get-the-game" class="btn btn-royal hero-cta">
-            Get the game
-          </a>
-          <a href="#inside-the-box" class="btn-link-royal hero-secondary">
-            Watch it unfold
-          </a>
-          <span class="hero-price-tag" aria-label={`Price ${priceFormatted}`}>
-            {priceFormatted}
-          </span>
-        </div>
+      <p class="hero-desc">
+        A picture, a word, a little friendly competition. Discover Buryatia, one
+        family game night at a time.
+      </p>
 
-        <a href="#full-table" class="hero-table-note">
-          <span class="hero-thumb-frame">
-            <img
-              src="./images/lifestyle/family-game-night.jpg"
-              alt="Buryat family playing Buryat Bingo together around a warm table"
-              width="107"
-              height="68"
-              loading="eager"
-            />
-          </span>
-          <span class="hero-thumb-caption">For everyone<br />at the table.</span>
+      <div class="hero-actions">
+        <a href="#get-the-game" class="btn btn-royal hero-cta">
+          Get the game
         </a>
+        <a href="#inside-the-box" id="hero-unfold-trigger" class="btn-link-royal hero-secondary">
+          Watch it unfold
+        </a>
+        <span class="hero-price-tag" aria-label={`Price ${priceFormatted}`}>
+          {priceFormatted}
+        </span>
       </div>
 
-      <!-- Clean interactive 3D closed box (auto-rotates gently, drag 360° to inspect cover, sides & bottom) -->
-      <div class="hero-stage" aria-label="Interactive 3D Buryat Bingo box — drag to spin 360 degrees">
-        <div class="hero-3d-canvas" id="hero-box-3d"></div>
+      <div class="hero-unbox-meta">
+        <div class="unbox-progress-track" aria-hidden="true">
+          <div class="unbox-progress-fill" id="unbox-progress-fill"></div>
+        </div>
+        <p class="hero-3d-caption">Scroll to open the box &middot; Drag 360&deg; to inspect</p>
+      </div>
 
-        <!-- Static fallback if WebGL is unavailable -->
-        <div class="hero-3d-fallback" id="hero-box-fallback" hidden>
+      <a href="#full-table" class="hero-table-note">
+        <span class="hero-thumb-frame">
           <img
-            src={boxImage}
-            alt={boxAlt}
-            width="660"
-            height="460"
-            class="stage-box"
+            src="./images/lifestyle/family-game-night.jpg"
+            alt="Buryat family playing Buryat Bingo together around a warm table"
+            width="107"
+            height="68"
             loading="eager"
           />
-        </div>
+        </span>
+        <span class="hero-thumb-caption">For everyone<br />at the table.</span>
+      </a>
+    </div>
 
-        <div class="hero-3d-hint" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-            <path d="M21 3v5h-5" />
-          </svg>
-          <span>Drag to spin 360&deg;</span>
-        </div>
+    <!-- Static fallback if WebGL is unavailable or prefers-reduced-motion -->
+    <div class="unbox-fallback" id="unbox-static-fallback" hidden>
+      <img src={boxImage} alt={boxAlt} class="unbox-fallback__box" />
+      <div class="unbox-fallback__pieces">
+        <img src="./images/boards/board-01.png" alt="4×4 bingo board" />
+        <img src="./images/cards/morin.png" alt="Морин — Horse card" />
+        <img src="./images/cards/ger.png" alt="Гэр — Home card" />
+        <img src="./images/tokens/token-soyombo.png" alt="Soyombo token" class="unbox-fallback__token" />
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="glance-bar" aria-label="Game at a glance">
-    <div class="container glance-grid">
-      <div class="glance-item">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-          <circle cx="9" cy="7" r="4" />
-          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-        </svg>
-        <span><strong>2–12</strong> players</span>
-      </div>
-
-      <div class="glance-item">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2" />
-          <path d="M12 20v2" />
-          <path d="m4.93 4.93 1.41 1.41" />
-          <path d="m17.66 17.66 1.41 1.41" />
-          <path d="M2 12h2" />
-          <path d="M20 12h2" />
-          <path d="m6.34 17.66-1.41 1.41" />
-          <path d="m19.07 4.93-1.41 1.41" />
-        </svg>
-        <span><strong>Ages 3+</strong></span>
-      </div>
-
-      <div class="glance-item">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" />
-          <polyline points="12 6 12 12 16 14" />
-        </svg>
-        <span><strong>10–20</strong> minutes</span>
-      </div>
-
-      <div class="glance-item">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
-        </svg>
-        <span><strong>5</strong> ways to play</span>
-      </div>
+<section class="glance-bar" aria-label="Game at a glance">
+  <div class="container glance-grid">
+    <div class="glance-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </svg>
+      <span><strong>2–12</strong> players</span>
     </div>
-  </section>
-</div>
+
+    <div class="glance-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+        <path d="m4.93 4.93 1.41 1.41" />
+        <path d="m17.66 17.66 1.41 1.41" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="m6.34 17.66-1.41 1.41" />
+        <path d="m19.07 4.93-1.41 1.41" />
+      </svg>
+      <span><strong>Ages 3+</strong></span>
+    </div>
+
+    <div class="glance-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </svg>
+      <span><strong>10–20</strong> minutes</span>
+    </div>
+
+    <div class="glance-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+      </svg>
+      <span><strong>5</strong> ways to play</span>
+    </div>
+  </div>
+</section>
 
 <script>
-  import { initHeroBox3D } from '../scripts/heroBox3d';
+  import { initUnbox3D } from '../scripts/unbox3d';
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHeroBox3D, { once: true });
+    document.addEventListener('DOMContentLoaded', initUnbox3D, { once: true });
   } else {
-    initHeroBox3D();
+    initUnbox3D();
   }
 </script>
 
 <style>
-  /* Full adaptive viewport first screen on crisp white: Header (76px) + Hero + Gold Glance Bar = 100svh */
-  .hero-screen {
-    display: flex;
-    flex-direction: column;
-    min-height: min(calc(100svh - 76px), 960px);
-    background: var(--bg-white);
-  }
-
+  /* Full-screen interactive 3D unboxing Hero on crisp white */
   .hero-figma {
     position: relative;
-    flex: 1 0 auto;
+    min-height: min(calc(100svh - 76px), 920px);
     display: flex;
     align-items: center;
     background: var(--bg-white);
     color: var(--ink);
-    padding-block: clamp(1.75rem, 3.8vh, 3.5rem);
+    padding-block: clamp(2rem, 4vh, 3.75rem);
     overflow: hidden;
   }
 
@@ -160,24 +147,45 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
     position: absolute;
     inset: 0;
     background: radial-gradient(
-      ellipse 48% 64% at 72% 48%,
-      rgba(214, 230, 242, 0.34) 0%,
-      rgba(255, 203, 85, 0.08) 42%,
+      ellipse 52% 66% at 70% 50%,
+      rgba(214, 230, 242, 0.36) 0%,
+      rgba(255, 203, 85, 0.08) 44%,
       rgba(255, 255, 255, 0) 70%
     );
     pointer-events: none;
+    z-index: 0;
   }
 
-  .hero-grid {
-    position: relative;
+  /* Frameless full-bleed 3D canvas across 100% of Hero so lid, boards & cards never clip */
+  .unbox-canvas-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     z-index: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
+  }
+
+  .unbox-canvas-layer :global(canvas) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+  }
+
+  .hero-content-layer {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+    display: flex;
     align-items: center;
-    gap: clamp(1.5rem, 3.5vw, 3rem);
+    justify-content: space-between;
   }
 
   .hero-copy {
+    width: min(490px, 44%);
+    pointer-events: auto;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -185,16 +193,16 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
 
   .hero-eyebrow {
     color: var(--bg-royal);
-    margin-bottom: clamp(0.75rem, 1.6vh, 1.25rem);
+    margin-bottom: clamp(0.7rem, 1.5vh, 1.15rem);
   }
 
   .hero-title {
     display: flex;
     flex-direction: column;
-    font-size: clamp(3.4rem, min(7.4vw, 13.5vh), 8.2rem);
+    font-size: clamp(3.3rem, min(6.8vw, 12.2vh), 7.4rem);
     line-height: 0.86;
     letter-spacing: -0.022em;
-    margin-bottom: clamp(1rem, 2.2vh, 1.6rem);
+    margin-bottom: clamp(0.95rem, 2vh, 1.45rem);
   }
 
   .line-primary {
@@ -209,24 +217,24 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
 
   .hero-desc {
     color: var(--ink-muted);
-    font-size: clamp(0.98rem, 1.15vw, 1.14rem);
+    font-size: clamp(0.96rem, 1.1vw, 1.1rem);
     line-height: 1.56;
     max-width: 37ch;
-    margin-bottom: clamp(1.25rem, 2.6vh, 1.9rem);
+    margin-bottom: clamp(1.15rem, 2.3vh, 1.7rem);
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1.45rem;
-    margin-bottom: clamp(1.4rem, 3.2vh, 2.35rem);
+    gap: 1.25rem;
+    margin-bottom: clamp(1.1rem, 2.2vh, 1.5rem);
   }
 
   .hero-cta {
-    min-height: 52px;
-    padding-inline: 1.65rem;
-    font-size: 0.98rem;
+    min-height: 50px;
+    padding-inline: 1.6rem;
+    font-size: 0.96rem;
   }
 
   .hero-price-tag {
@@ -240,12 +248,40 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
     border: 1px solid rgba(205, 143, 36, 0.35);
   }
 
+  .hero-unbox-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    width: min(290px, 100%);
+    margin-bottom: clamp(1.25rem, 2.6vh, 1.9rem);
+  }
+
+  .unbox-progress-track {
+    width: 100%;
+    height: 3px;
+    border-radius: 999px;
+    background-color: rgba(16, 42, 81, 0.12);
+    overflow: hidden;
+  }
+
+  .unbox-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--bg-royal) 0%, var(--accent-red) 100%);
+    border-radius: 999px;
+  }
+
+  .hero-3d-caption {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-subtle);
+  }
+
   .hero-table-note {
     display: inline-flex;
     align-items: center;
     gap: 0.9rem;
     text-decoration: none;
-    margin-left: clamp(0rem, 8vw, 7.5rem);
     transition: transform var(--duration-fast) var(--ease-out);
   }
 
@@ -254,8 +290,8 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
   }
 
   .hero-thumb-frame {
-    width: 102px;
-    height: 66px;
+    width: 96px;
+    height: 62px;
     border-radius: 5px;
     overflow: hidden;
     border: 3px solid #ffffff;
@@ -271,72 +307,53 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
   }
 
   .hero-thumb-caption {
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     font-weight: 600;
     line-height: 1.38;
     color: var(--ink-muted);
   }
 
-  /* Right interactive 3D closed box stage (clean white studio, zero ground clutter) */
-  .hero-stage {
-    position: relative;
+  .unbox-fallback {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    gap: 1rem;
     width: 100%;
-    height: clamp(380px, 60svh, 580px);
+    max-width: 420px;
+    pointer-events: auto;
   }
 
-  .hero-3d-canvas {
-    position: relative;
-    width: 100%;
-    height: 100%;
-  }
-
-  .hero-3d-canvas :global(canvas) {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .hero-3d-fallback {
-    display: grid;
-    place-items: center;
-    width: 100%;
-  }
-
-  .hero-3d-fallback[hidden] {
+  .unbox-fallback[hidden] {
     display: none;
   }
 
-  .stage-box {
-    width: min(100%, 480px);
+  .unbox-fallback__box {
+    width: 100%;
     height: auto;
-    border-radius: 8px;
-    filter: drop-shadow(0 24px 36px rgba(16, 42, 81, 0.25));
+    max-width: 380px;
+    border-radius: 10px;
   }
 
-  .hero-3d-hint {
-    position: absolute;
-    bottom: 6px;
-    display: inline-flex;
+  .unbox-fallback__pieces {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.35rem 0.85rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.86);
-    border: 1px solid rgba(16, 42, 81, 0.12);
-    color: var(--ink-muted);
-    font-size: 0.78rem;
-    font-weight: 600;
-    pointer-events: none;
-    backdrop-filter: blur(6px);
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .unbox-fallback__pieces img {
+    height: 84px;
+    width: auto;
+    border-radius: 6px;
+  }
+
+  .unbox-fallback__token {
+    height: 48px !important;
   }
 
   /* Section 2 — Signature Honey Gold Game at a Glance bar */
   .glance-bar {
-    flex-shrink: 0;
     background: var(--bg-gold);
     border-top: 1px solid rgba(205, 143, 36, 0.22);
     border-bottom: 1px solid rgba(205, 143, 36, 0.25);
@@ -370,26 +387,40 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
   }
 
   @media (max-width: 960px) {
-    .hero-screen {
-      min-height: auto;
-    }
-
     .hero-figma {
-      padding-block: 2.25rem 2.5rem;
+      min-height: auto;
+      flex-direction: column;
+      padding-block: 2.25rem 2rem;
     }
 
-    .hero-grid {
-      grid-template-columns: minmax(0, 1fr);
+    .hero-content-layer {
+      order: 1;
+      flex-direction: column;
       gap: 1.5rem;
+      width: 100%;
+    }
+
+    .hero-copy {
+      width: 100%;
+    }
+
+    .unbox-canvas-layer {
+      order: 2;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      height: auto;
+      max-height: 440px;
+      margin-top: 0.5rem;
+    }
+
+    .unbox-canvas-layer:empty {
+      display: none;
     }
 
     .line-primary,
     .line-accent {
       white-space: normal;
-    }
-
-    .hero-table-note {
-      margin-left: 0;
     }
 
     .hero-actions {
@@ -398,10 +429,6 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
 
     .hero-cta {
       width: 100%;
-    }
-
-    .hero-stage {
-      height: clamp(290px, 42svh, 380px);
     }
 
     .glance-grid {

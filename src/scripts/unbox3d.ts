@@ -163,7 +163,7 @@ function createRoundedCardstock(
 }
 
 export function initUnbox3D(): void {
-  const section = document.getElementById('inside-the-box');
+  const section = document.getElementById('hero-unbox-section') || document.getElementById('inside-the-box');
   const canvasWrap = document.getElementById('unbox-canvas-wrap');
   const fallback = document.getElementById('unbox-static-fallback');
   const progressBar = document.getElementById('unbox-progress-fill');
@@ -781,6 +781,8 @@ export function initUnbox3D(): void {
   let targetDragRotX = 0;
   let dragRotY = 0;
   let dragRotX = 0;
+  let autoSpinY = 0;
+  let resumeAutoAt = 0;
   let targetHoverY = 0;
   let targetHoverX = 0;
   let smoothHoverY = 0;
@@ -815,11 +817,11 @@ export function initUnbox3D(): void {
     const idleFloat = prefersReducedMotion ? 0 : Math.sin(tSec * 1.25) * 0.04;
     const idleSway = prefersReducedMotion ? 0 : Math.cos(tSec * 0.8) * 0.02;
 
-    // Stage 1 (TURN): Full 360° (2π) showcase spin landing cleanly facing the viewer (-0.22 rad)
+    // Stage 1 (TURN): Gentle auto-spin when closed at top of page, smoothly transitioning into full 360° scroll turn
     const spinY = -0.22 + turnT * (Math.PI * 2);
-    const tiltX = 0.22 + Math.sin(turnT * Math.PI) * 0.26 + openT * 0.12 - exploreT * 0.04;
+    const tiltX = 0.42 + Math.sin(turnT * Math.PI) * 0.22 + openT * 0.04 - exploreT * 0.14;
 
-    const totalRotY = spinY + dragRotY + smoothHoverY + idleSway;
+    const totalRotY = spinY + autoSpinY * (1 - openT) + dragRotY + smoothHoverY + idleSway;
     boxGroup.rotation.y = totalRotY;
     boxGroup.rotation.x = tiltX + dragRotX + smoothHoverX;
     boxGroup.position.y = -openT * 0.22 - exploreT * 0.12 + idleFloat;
@@ -883,6 +885,11 @@ export function initUnbox3D(): void {
 
     const scrollDamp = 1 - Math.exp(-7.2 * dt);
     const orbitDamp = 1 - Math.exp(-11.5 * dt);
+
+    // Gentle automatic rotation while closed at the top of Hero (pauses when dragging)
+    if (!prefersReducedMotion && !isDragging && now >= resumeAutoAt && state.smoothProgress < 0.12) {
+      autoSpinY += dt * 0.24;
+    }
 
     state.smoothProgress += (state.targetProgress - state.smoothProgress) * scrollDamp;
     smoothHoverY += (targetHoverY - smoothHoverY) * scrollDamp;
@@ -958,6 +965,9 @@ export function initUnbox3D(): void {
     }
   });
   const endDrag = () => {
+    if (isDragging) {
+      resumeAutoAt = performance.now() + 2400;
+    }
     isDragging = false;
     dom.style.cursor = 'grab';
   };
@@ -973,7 +983,7 @@ export function initUnbox3D(): void {
     st = ScrollTrigger.create({
       trigger: section,
       start: 'top top',
-      end: '+=2100',
+      end: '+=1900',
       pin: true,
       scrub: true,
       anticipatePin: 1,
@@ -986,6 +996,16 @@ export function initUnbox3D(): void {
     state.smoothProgress = 1;
     renderFrame();
   }
+
+  // "Watch it unfold" CTA smoothly scrolls into the open state right inside Hero
+  const unfoldTrigger = document.getElementById('hero-unfold-trigger');
+  unfoldTrigger?.addEventListener('click', (e) => {
+    if (st && !prefersReducedMotion) {
+      e.preventDefault();
+      const scrollY = st.start + (st.end - st.start) * 0.92;
+      window.dispatchEvent(new CustomEvent('buryat:scrollTo', { detail: { top: scrollY } }));
+    }
+  });
 
   const stageTargets = [0.16, 0.52, 0.96];
   stageButtons.forEach((btn, idx) => {
