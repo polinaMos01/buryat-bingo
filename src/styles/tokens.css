@@ -38,9 +38,9 @@
   --border-dark: rgba(16, 42, 81, 0.14);
   --border-header: rgba(16, 42, 81, 0.08);
 
-  /* Typography — Manrope everywhere (display + body) */
-  --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Typography — Montserrat everywhere (display 900 + body) */
+  --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --text-hero: clamp(3.1rem, 5.8vw, 6.2rem);
   --text-h2: clamp(2.85rem, 4.9vw, 4.75rem);
