@@ -43,16 +43,11 @@ const {
       </div>
     </div>
 
-    <!-- Right: Exact Figma "BRING BINGO HOME." -->
+    <!-- Right: Clean ORDER NOW block per client markup -->
     <div class="purchase-info">
-      <p class="eyebrow purchase-kicker">{edition}</p>
       <h2 id="purchase-heading" class="purchase-title">
-        <span class="purchase-title__top">Bring</span>
-        <span class="purchase-title__bottom">Bingo home.</span>
+        Order now
       </h2>
-      <p class="purchase-desc">
-        One box. Twelve boards. Sixty-four little discoveries. Your next game night is ready.
-      </p>
 
       <div class="purchase-price-row">
         <span class="purchase-price">{priceFormatted}</span>
@@ -60,25 +55,23 @@ const {
       </div>
 
       <div class="purchase-actions">
-        <button type="button" class="btn btn-royal" data-add-to-cart>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-            <path d="M3 6h18" />
-            <path d="M16 10a4 4 0 0 1-8 0" />
-          </svg>
-          {addToCartLabel}
-        </button>
+        <a
+          href={amazonUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-royal"
+        >
+          {amazonLabel}
+        </a>
         <a
           href={amazonUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-outline-dark"
         >
-          {amazonLabel}
+          Make a gift
         </a>
       </div>
-
-      <p class="purchase-age">Ages 3+. Contains small parts.</p>
     </div>
   </div>
 </section>

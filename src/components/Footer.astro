@@ -28,10 +28,10 @@ const { brandName, credits, backToTopLabel } = Astro.props;
 
 <style>
   .site-footer {
-    background-color: var(--bg-footer);
-    color: var(--ink);
+    background-color: var(--bg-navy);
+    color: #ffffff;
     padding-block: 1.75rem;
-    border-top: 1px solid var(--border-light);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
 
   .footer-inner {
@@ -62,7 +62,7 @@ const { brandName, credits, backToTopLabel } = Astro.props;
 
   .footer-credits {
     font-size: 0.875rem;
-    color: var(--ink-muted);
+    color: rgba(255, 255, 255, 0.82);
     text-align: center;
   }
 
@@ -70,14 +70,14 @@ const { brandName, credits, backToTopLabel } = Astro.props;
     justify-self: end;
     font-size: 0.875rem;
     font-weight: 700;
-    color: var(--bg-royal);
+    color: #ffffff;
     text-decoration: underline;
     text-underline-offset: 4px;
     transition: color var(--duration-fast) var(--ease-out);
   }
 
   .footer-top-link:hover {
-    color: var(--accent-red);
+    color: var(--gold);
   }
 
   @media (max-width: 820px) {
