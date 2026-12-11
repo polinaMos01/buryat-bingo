@@ -11,19 +11,13 @@ const { brandName, credits, backToTopLabel } = Astro.props;
 <footer class="site-footer">
   <div class="container footer-inner">
     <a class="footer-brand" href="#top" aria-label={`${brandName} — back to top`}>
-      <span class="footer-mark" aria-hidden="true">
-        <img
-          src="./images/tokens/token-soyombo.png"
-          alt=""
-          width="32"
-          height="32"
-          class="footer-token"
-        />
-      </span>
-      <span class="footer-wordmark">
-        <span class="brand-buryat">Buryat</span>
-        <span class="brand-bingo">Bingo</span>
-      </span>
+      <img
+        src="./images/logo-05.png"
+        alt={brandName}
+        width="136"
+        height="54"
+        class="footer-logo"
+      />
     </a>
 
     <p class="footer-credits">{credits}</p>
@@ -55,37 +49,15 @@ const { brandName, credits, backToTopLabel } = Astro.props;
     justify-self: start;
   }
 
-  .footer-mark {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
+  .footer-logo {
+    height: 40px;
+    width: auto;
+    display: block;
+    transition: transform 220ms var(--ease-out);
   }
 
-  .footer-token {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    filter: drop-shadow(0 3px 6px rgba(16, 42, 81, 0.2));
-  }
-
-  .footer-wordmark {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.2rem;
-    font-family: var(--font-display);
-    font-size: 1.7rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
-  .brand-buryat {
-    color: var(--ink);
-  }
-
-  .brand-bingo {
-    color: var(--accent-red);
+  .footer-brand:hover .footer-logo {
+    transform: scale(1.05);
   }
 
   .footer-credits {

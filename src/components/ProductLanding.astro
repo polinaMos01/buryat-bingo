@@ -3,9 +3,6 @@ import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import HeroV7 from './HeroV7.astro';
-import FullTableSplit from './FullTableSplit.astro';
-import LookSayConnect from './LookSayConnect.astro';
-import InsideTheBox from './InsideTheBox.astro';
 import WorldInOneBox from './WorldInOneBox.astro';
 import HowToPlay from './HowToPlay.astro';
 import GetTheGame from './GetTheGame.astro';
@@ -24,7 +21,7 @@ const { product } = Astro.props;
   <Header brandName={product.name} />
 
   <main>
-    <!-- 1 & 2. Hero + Gold Game at a Glance bar -->
+    <!-- 1 & 2. Hero with full interactive 3D scroll-unboxing + Gold Game at a Glance bar -->
     <HeroV7
       eyebrow={product.eyebrow}
       priceFormatted={product.priceFormatted}
@@ -33,25 +30,12 @@ const { product } = Astro.props;
       stats={product.stats}
     />
 
-    <!-- 3. Full-bleed family feature split -->
-    <FullTableSplit />
+    <!-- Temporarily hidden per client request: FullTableSplit, LookSayConnect, InsideTheBox -->
 
-    <!-- 4. Look. Say. Connect. -->
-    <LookSayConnect />
-
-    <!-- 5. Interactive 3D Unboxing (Three.js + GSAP ScrollTrigger) -->
-    <InsideTheBox
-      headline={product.unbox.headline}
-      description={product.unbox.description}
-      scrollPrompt={product.unbox.scrollPrompt}
-      stages={product.unbox.stages}
-      contents={product.unbox.contents}
-    />
-
-    <!-- 6. A Whole World. In One Box. -->
+    <!-- 3. Inside the Box (64 picture cards, 12 bingo boards, 100 tokens) -->
     <WorldInOneBox />
 
-    <!-- 7. How to Play — Interactive 4x4 board with Buryat audio + Try a turn -->
+    <!-- 4. How to Play — Interactive 4x4 board + BINGO! win badge + Official Rules modal -->
     <HowToPlay
       headline={product.howToPlay.headline}
       description={product.howToPlay.description}
@@ -61,7 +45,7 @@ const { product } = Astro.props;
       cards={product.howToPlay.cards}
     />
 
-    <!-- 8. Bring Bingo Home (Purchase CTA) -->
+    <!-- 5. Bring Bingo Home (Purchase CTA) -->
     <GetTheGame
       name={product.name}
       edition={product.edition}
@@ -75,7 +59,7 @@ const { product } = Astro.props;
       boxImage={product.hero.boxImage}
     />
 
-    <!-- 9. One More Round? Closing CTA -->
+    <!-- 6. One More Round? Closing CTA -->
     <OneMoreRound ctaHref="#get-the-game" ctaLabel="Get the game" />
   </main>
 

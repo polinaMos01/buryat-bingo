@@ -9,19 +9,14 @@ const { brandName } = Astro.props;
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a class="brand" href="#top" aria-label={`${brandName} — home`}>
-      <span class="brand-mark" aria-hidden="true">
-        <img
-          src="./images/tokens/token-soyombo.png"
-          alt=""
-          width="34"
-          height="34"
-          class="brand-token"
-        />
-      </span>
-      <span class="brand-wordmark">
-        <span class="brand-buryat">Buryat</span>
-        <span class="brand-bingo">Bingo</span>
-      </span>
+      <img
+        src="./images/logo-05.png"
+        alt={brandName}
+        width="148"
+        height="58"
+        class="brand-logo"
+        loading="eager"
+      />
     </a>
 
     <nav class="site-nav" aria-label="Primary">
@@ -54,7 +49,7 @@ const { brandName } = Astro.props;
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border-header);
@@ -71,47 +66,35 @@ const { brandName } = Astro.props;
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
     text-decoration: none;
     justify-self: start;
+    padding-block: 0.25rem;
   }
 
-  .brand-mark {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
+  .brand-logo {
+    height: 46px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 2px 5px rgba(16, 42, 81, 0.12));
+    transition: transform 220ms var(--ease-out);
   }
 
-  .brand-token {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    filter: drop-shadow(0 3px 6px rgba(16, 42, 81, 0.2));
-    transition: transform 240ms var(--ease-out);
+  .brand:hover .brand-logo {
+    animation: logo-gentle-pulse 0.85s ease-in-out infinite;
   }
 
-  .brand:hover .brand-token {
-    transform: rotate(-10deg) scale(1.06);
+  .brand:active .brand-logo {
+    animation: none;
+    transform: scale(0.94);
   }
 
-  .brand-wordmark {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.22rem;
-    font-family: var(--font-display);
-    font-size: 1.85rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
-  .brand-buryat {
-    color: var(--ink);
-  }
-
-  .brand-bingo {
-    color: var(--accent-red);
+  @keyframes logo-gentle-pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.06);
+    }
   }
 
   .site-nav {
@@ -183,8 +166,18 @@ const { brandName } = Astro.props;
       min-height: 64px;
     }
 
+    .brand-logo {
+      height: 40px;
+    }
+
     .site-nav {
       display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand:hover .brand-logo {
+      animation: none;
     }
   }
 </style>

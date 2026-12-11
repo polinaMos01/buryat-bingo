@@ -424,8 +424,19 @@ export function initUnbox3D(): void {
   wallRight.position.x = -wallLeft.position.x;
   baseGroup.add(wallFront, wallBack, wallLeft, wallRight);
 
-  // Two-compartment royal-blue insert tray
+  // Two-compartment royal-blue insert tray with crisp recessed inner niche walls
   const trayY = baseH - 0.12;
+  const wellWallH = 0.44;
+  const wellWallY = baseH / 2 - 0.05;
+  const wellWallT = 0.032;
+  const trayInnerWallMat = new THREE.MeshStandardMaterial({
+    color: 0x134b7d,
+    roughness: 0.84,
+    metalness: 0.0,
+    bumpMap: grainTex,
+    bumpScale: 0.012,
+  });
+
   const topStripFront = new THREE.Mesh(new RoundedBoxGeometry(innerW - wallT * 1.8, 0.05, 0.34, 2, 0.012), trayTopMat);
   topStripFront.position.set(0, trayY, innerD / 2 - wallT - 0.17);
   const topStripBack = topStripFront.clone();
@@ -439,7 +450,37 @@ export function initUnbox3D(): void {
   const centerBridge = new THREE.Mesh(new RoundedBoxGeometry(0.34, 0.46, innerD - wallT * 1.8, 2, 0.015), trayTopMat);
   centerBridge.position.set(0.05, baseH / 2 - 0.04, 0);
 
-  baseGroup.add(topStripFront, topStripBack, leftEdgeStrip, rightEdgeStrip, centerBridge);
+  // Inner vertical niche walls framing both the left token well and right card deck well
+  const wellInnerZ = innerD / 2 - wallT - 0.34;
+  const wellOuterX = innerW / 2 - wallT - 0.36;
+  const nicheFrontWall = new THREE.Mesh(new THREE.BoxGeometry(wellOuterX * 2, wellWallH, wellWallT), trayInnerWallMat);
+  nicheFrontWall.position.set(0, wellWallY, wellInnerZ);
+  const nicheBackWall = nicheFrontWall.clone();
+  nicheBackWall.position.z = -wellInnerZ;
+
+  const nicheLeftWall = new THREE.Mesh(new THREE.BoxGeometry(wellWallT, wellWallH, wellInnerZ * 2), trayInnerWallMat);
+  nicheLeftWall.position.set(-wellOuterX, wellWallY, 0);
+  const nicheRightWall = nicheLeftWall.clone();
+  nicheRightWall.position.x = wellOuterX;
+
+  const nicheMidLeft = new THREE.Mesh(new THREE.BoxGeometry(wellWallT, wellWallH, wellInnerZ * 2), trayInnerWallMat);
+  nicheMidLeft.position.set(0.05 - 0.17, wellWallY, 0);
+  const nicheMidRight = new THREE.Mesh(new THREE.BoxGeometry(wellWallT, wellWallH, wellInnerZ * 2), trayInnerWallMat);
+  nicheMidRight.position.set(0.05 + 0.17, wellWallY, 0);
+
+  baseGroup.add(
+    topStripFront,
+    topStripBack,
+    leftEdgeStrip,
+    rightEdgeStrip,
+    centerBridge,
+    nicheFrontWall,
+    nicheBackWall,
+    nicheLeftWall,
+    nicheRightWall,
+    nicheMidLeft,
+    nicheMidRight
+  );
 
   // Punchboard Soyombo tokens (layered chipboard rim + matte-satin printed red/gold face)
   const tokenTex = loadTex('/images/tokens/token-soyombo.png');
@@ -498,8 +539,12 @@ export function initUnbox3D(): void {
     bumpScale: 0.008,
   });
 
+  // Exact card dimensions shared 1:1 between the deck stack in the niche and the flying cards
+  const cardW = 0.82;
+  const cardH = 1.14;
+
   const deckStack = new THREE.Mesh(
-    new RoundedBoxGeometry(0.92, 0.32, 1.28, 3, 0.03),
+    new RoundedBoxGeometry(cardW, 0.32, cardH, 3, 0.03),
     [chipboardEdgeMat, chipboardEdgeMat, cardBackMat, chipboardEdgeMat, chipboardEdgeMat, chipboardEdgeMat]
   );
   deckStack.position.set(0.76, 0.22, 0);
@@ -710,14 +755,14 @@ export function initUnbox3D(): void {
     });
   });
 
-  // QUADRANT 2 (FRONT-RIGHT): Five rounded-corner matte-satin Picture Cards.
+  // QUADRANT 2 (FRONT-RIGHT): Five rounded-corner Picture Cards matching the exact deck size (0.82 x 1.14).
   // Begin lifting ONLY after boards have cleared the box footprint (startDelay >= 0.42).
   const cardDefs = [
-    { url: '/images/cards/gal.png', endPos: new THREE.Vector3(0.4, 1.4, 0.62), endRot: new THREE.Euler(-0.08, 0.04, 0.1) },
-    { url: '/images/cards/bule.png', endPos: new THREE.Vector3(1.02, 1.5, 0.68), endRot: new THREE.Euler(-0.08, -0.06, -0.02) },
-    { url: '/images/cards/beleg.png', endPos: new THREE.Vector3(1.62, 1.34, 0.58), endRot: new THREE.Euler(-0.1, -0.16, -0.12) },
-    { url: '/images/cards/ezhy.png', endPos: new THREE.Vector3(2.12, 1.04, 0.4), endRot: new THREE.Euler(-0.12, -0.26, -0.22) },
-    { url: '/images/cards/aba.png', endPos: new THREE.Vector3(-0.18, 1.18, 0.88), endRot: new THREE.Euler(-0.06, 0.14, 0.14) },
+    { url: '/images/cards/gal.png', endPos: new THREE.Vector3(0.38, 1.4, 0.62), endRot: new THREE.Euler(-0.08, 0.04, 0.1) },
+    { url: '/images/cards/bule.png', endPos: new THREE.Vector3(1.06, 1.5, 0.68), endRot: new THREE.Euler(-0.08, -0.06, -0.02) },
+    { url: '/images/cards/morin.png', endPos: new THREE.Vector3(1.72, 1.34, 0.58), endRot: new THREE.Euler(-0.1, -0.16, -0.12) },
+    { url: '/images/cards/ezhy.png', endPos: new THREE.Vector3(2.26, 1.04, 0.4), endRot: new THREE.Euler(-0.12, -0.26, -0.22) },
+    { url: '/images/cards/aba.png', endPos: new THREE.Vector3(-0.24, 1.18, 0.88), endRot: new THREE.Euler(-0.06, 0.14, 0.14) },
   ];
 
   cardDefs.forEach((c, idx) => {
@@ -730,7 +775,7 @@ export function initUnbox3D(): void {
       bumpMap: grainTex,
       bumpScale: 0.012,
     });
-    const cardObj = createRoundedCardstock(0.68, 0.95, 0.006, 0.06, frontMat, cardBackMat, chipboardEdgeMat);
+    const cardObj = createRoundedCardstock(cardW, cardH, 0.006, 0.06, frontMat, cardBackMat, chipboardEdgeMat);
     const startPos = new THREE.Vector3(0.76, 0.4 + idx * 0.01, 0);
     const startRot = new THREE.Euler(Math.PI / 2, 0, 0);
     cardObj.position.copy(startPos);
@@ -817,10 +862,10 @@ export function initUnbox3D(): void {
     }
   }
 
-  // Responsive framing state (interpolated smoothly during scroll on desktop: right-aligned Hero -> big centered showcase!)
+  // Responsive framing state (Hero: big & higher on the right -> Scroll: centered full unboxing showcase)
   let isDesktopView = window.innerWidth > 960;
-  let desktopStartOrbitX = 1.95;
-  let desktopStartCamZ = 12.2;
+  let desktopStartOrbitX = 1.48;
+  let desktopStartCamZ = 8.3;
   let desktopEndCamZ = 9.4;
 
   function applyProgress(p: number, tSec: number): void {
@@ -828,17 +873,16 @@ export function initUnbox3D(): void {
     const turnT = easeInOutCubic(clamp01(p / 0.34));
     const openT = easeOutCubic(clamp01((p - 0.32) / 0.32));
     const exploreT = easeOutCubic(clamp01((p - 0.6) / 0.4));
-    // Smooth hero-to-centerstage choreography (starts moving to center & zooming in as soon as scroll begins)
+    // Smooth hero-to-centerstage choreography
     const centerT = easeInOutCubic(clamp01((p - 0.04) / 0.42));
 
     if (isDesktopView) {
-      // Glide the whole 3D set from right-hand Hero position to dead-center & zoom in large for the open reveal!
-      // Slight negative end X (-0.52) balances the open lid on the right so the entire open composition sits dead-center.
+      // Start higher and 50% larger on the right; glide cleanly to center when opening
       orbitGroup.position.x = THREE.MathUtils.lerp(desktopStartOrbitX, -0.52, centerT);
-      orbitGroup.position.y = THREE.MathUtils.lerp(-0.78, -0.62, centerT);
+      orbitGroup.position.y = THREE.MathUtils.lerp(-0.12, -0.62, centerT);
       camera.position.z = THREE.MathUtils.lerp(desktopStartCamZ, desktopEndCamZ, centerT);
-      camera.position.y = THREE.MathUtils.lerp(3.25, 2.85, centerT);
-      camera.lookAt(THREE.MathUtils.lerp(0.68, 0, centerT), THREE.MathUtils.lerp(0.36, 0.56, centerT), 0);
+      camera.position.y = THREE.MathUtils.lerp(2.55, 2.85, centerT);
+      camera.lookAt(THREE.MathUtils.lerp(0.36, 0, centerT), THREE.MathUtils.lerp(0.24, 0.56, centerT), 0);
 
       // Softly fade & glide the left Hero text out of the way so the centered 3D unboxing owns the full viewport
       if (heroCopyBlock) {
@@ -854,13 +898,14 @@ export function initUnbox3D(): void {
     }
 
     const idleFloat = prefersReducedMotion ? 0 : Math.sin(tSec * 1.25) * 0.04;
-    const idleSway = prefersReducedMotion ? 0 : Math.cos(tSec * 0.8) * 0.02;
+    // Gentle pendulum sway around the vertical axis (no dizzying full spin!)
+    const gentleRockY = prefersReducedMotion || isDragging ? 0 : Math.sin(tSec * 1.05) * 0.24 * (1 - openT);
 
-    // Stage 1 (TURN): Gentle auto-spin when closed at top of page, smoothly transitioning into full 360° scroll turn
-    const spinY = -0.22 + turnT * (Math.PI * 2);
-    const tiltX = 0.42 + Math.sin(turnT * Math.PI) * 0.22 + openT * 0.04 - exploreT * 0.14;
+    // Calm, restrained scroll turn (just +0.22 rad — no wild 360° spin when opening)
+    const spinY = -0.18 + turnT * 0.22;
+    const tiltX = 0.52 - turnT * 0.08 + openT * 0.04 - exploreT * 0.12;
 
-    const totalRotY = spinY + autoSpinY * (1 - openT) + dragRotY + smoothHoverY + idleSway;
+    const totalRotY = spinY + gentleRockY + dragRotY + smoothHoverY;
     boxGroup.rotation.y = totalRotY;
     boxGroup.rotation.x = tiltX + dragRotX + smoothHoverX;
     boxGroup.position.y = -openT * 0.22 - exploreT * 0.12 + idleFloat;
@@ -925,11 +970,6 @@ export function initUnbox3D(): void {
     const scrollDamp = 1 - Math.exp(-7.2 * dt);
     const orbitDamp = 1 - Math.exp(-11.5 * dt);
 
-    // Gentle automatic rotation while closed at the top of Hero (pauses when dragging)
-    if (!prefersReducedMotion && !isDragging && now >= resumeAutoAt && state.smoothProgress < 0.12) {
-      autoSpinY += dt * 0.24;
-    }
-
     state.smoothProgress += (state.targetProgress - state.smoothProgress) * scrollDamp;
     smoothHoverY += (targetHoverY - smoothHoverY) * scrollDamp;
     smoothHoverX += (targetHoverX - smoothHoverX) * scrollDamp;
@@ -950,8 +990,8 @@ export function initUnbox3D(): void {
     isDesktopView = window.innerWidth > 960;
     if (isDesktopView) {
       const narrowFactor = clamp01((1.65 - camera.aspect) / 0.45);
-      desktopStartOrbitX = 1.95 - narrowFactor * 0.18;
-      desktopStartCamZ = 11.8 + narrowFactor * 1.4;
+      desktopStartOrbitX = 1.48 - narrowFactor * 0.14;
+      desktopStartCamZ = 8.3 + narrowFactor * 1.1;
       desktopEndCamZ = 9.4 + narrowFactor * 1.3;
     } else {
       // Canvas uses 4:3 / landscape ratio so box stays large with zero wasted top/bottom space & zero side clipping
