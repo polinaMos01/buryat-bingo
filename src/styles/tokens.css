@@ -42,8 +42,8 @@
   --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --text-hero: clamp(3.1rem, 5.8vw, 6.2rem);
-  --text-h2: clamp(2.85rem, 4.9vw, 4.75rem);
+  --text-hero: clamp(3.25rem, min(5.6vw, 9.4vh), 5.25rem);
+  --text-h2: clamp(2rem, 3.4vw, 3.25rem);
   --text-h3: clamp(1.35rem, 2vw, 1.65rem);
   --text-lead: clamp(1rem, 1.15vw, 1.125rem);
   --text-body: 0.96rem;
