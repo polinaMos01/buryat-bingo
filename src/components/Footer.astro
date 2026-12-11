@@ -20,7 +20,21 @@ const { brandName, credits, backToTopLabel } = Astro.props;
       />
     </a>
 
-    <p class="footer-credits">{credits}</p>
+    <p class="footer-credits">
+      {credits}
+      <span class="footer-sep" aria-hidden="true"> · </span>
+      <span class="footer-dev">
+        Site by{' '}
+        <a
+          href="https://tbd.su"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-credit-link"
+        >
+          tbd.su
+        </a>
+      </span>
+    </p>
 
     <a href="#top" class="footer-top-link">{backToTopLabel}</a>
   </div>
@@ -64,6 +78,18 @@ const { brandName, credits, backToTopLabel } = Astro.props;
     font-size: 0.875rem;
     color: rgba(255, 255, 255, 0.82);
     text-align: center;
+  }
+
+  .footer-credit-link {
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .footer-credit-link:hover {
+    color: var(--gold);
   }
 
   .footer-top-link {

@@ -161,7 +161,7 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
   }
 
   .hero-copy {
-    width: min(390px, 38%);
+    width: min(440px, 41%);
     pointer-events: auto;
     display: flex;
     flex-direction: column;
@@ -171,10 +171,10 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
   .hero-title {
     display: flex;
     flex-direction: column;
-    font-size: clamp(2.25rem, min(4vw, 7.6vh), 4.25rem);
-    line-height: 0.94;
-    letter-spacing: -0.04em;
-    margin-bottom: clamp(0.85rem, 1.8vh, 1.35rem);
+    font-size: clamp(3.15rem, min(5.4vw, 9.2vh), 5.15rem);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    margin-bottom: clamp(1rem, 2vh, 1.5rem);
   }
 
   .line-primary {
@@ -189,37 +189,42 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
 
   .hero-desc {
     color: var(--ink-muted);
-    font-size: clamp(0.96rem, 1.1vw, 1.1rem);
-    line-height: 1.56;
-    max-width: 37ch;
-    margin-bottom: clamp(1.15rem, 2.3vh, 1.7rem);
+    font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+    line-height: 1.55;
+    max-width: 34ch;
+    margin-bottom: clamp(1.35rem, 2.6vh, 1.9rem);
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: nowrap;
-    align-items: center;
-    gap: 1rem;
+    align-items: stretch;
+    gap: 0.75rem;
     margin-bottom: clamp(1rem, 2vh, 1.4rem);
   }
 
   .hero-cta {
     width: auto;
-    min-height: 48px;
-    padding-inline: 1.65rem;
-    font-size: 0.95rem;
+    min-height: 52px;
+    padding-inline: 1.85rem;
+    font-size: 1rem;
     white-space: nowrap;
   }
 
   .hero-price-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
     font-family: var(--font-body);
-    font-size: 0.92rem;
+    font-size: 1.05rem;
     font-weight: 700;
     color: var(--ink);
-    padding: 0.3rem 0.72rem;
-    border-radius: 5px;
+    padding: 0 1.25rem;
+    border-radius: var(--radius-btn);
     background: var(--bg-gold-soft);
-    border: 1px solid rgba(205, 143, 36, 0.35);
+    border: 1.5px solid rgba(205, 143, 36, 0.42);
+    white-space: nowrap;
   }
 
   .hero-unbox-meta {
