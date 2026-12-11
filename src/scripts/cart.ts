@@ -40,9 +40,9 @@ export function formatMoney(amount: number): string {
 export function initCart(product: CartProduct): void {
   const drawer = document.getElementById('cart-drawer');
   const backdrop = document.getElementById('cart-backdrop');
-  const openBtn = document.getElementById('cart-open-btn');
+  const openBtns = Array.from(document.querySelectorAll<HTMLElement>('[data-cart-open], #cart-open-btn'));
   const closeBtn = document.getElementById('cart-close-btn');
-  const headerCount = document.getElementById('header-cart-count');
+  const headerCounts = Array.from(document.querySelectorAll<HTMLElement>('[data-cart-count], #header-cart-count'));
 
   const viewEmpty = document.getElementById('cart-view-empty');
   const viewItems = document.getElementById('cart-view-items');
@@ -69,10 +69,10 @@ export function initCart(product: CartProduct): void {
     const qty = state.quantity;
     const subtotal = formatMoney(qty * product.price);
 
-    if (headerCount) {
-      headerCount.textContent = String(qty);
-      headerCount.classList.toggle('has-items', qty > 0);
-    }
+    headerCounts.forEach((el) => {
+      el.textContent = String(qty);
+      el.classList.toggle('has-items', qty > 0);
+    });
 
     if (qtyDisplay) qtyDisplay.textContent = String(qty);
     if (subtotalDisplay) subtotalDisplay.textContent = subtotal;
@@ -99,7 +99,7 @@ export function initCart(product: CartProduct): void {
     drawer?.classList.add('is-open');
     backdrop?.classList.add('is-open');
     drawer?.setAttribute('aria-hidden', 'false');
-    openBtn?.setAttribute('aria-expanded', 'true');
+    openBtns.forEach((b) => b.setAttribute('aria-expanded', 'true'));
     document.body.style.overflow = 'hidden';
     closeBtn?.focus();
   }
@@ -108,7 +108,7 @@ export function initCart(product: CartProduct): void {
     drawer?.classList.remove('is-open');
     backdrop?.classList.remove('is-open');
     drawer?.setAttribute('aria-hidden', 'true');
-    openBtn?.setAttribute('aria-expanded', 'false');
+    openBtns.forEach((b) => b.setAttribute('aria-expanded', 'false'));
     document.body.style.overflow = '';
   }
 
@@ -118,10 +118,12 @@ export function initCart(product: CartProduct): void {
     render();
   }
 
-  openBtn?.addEventListener('click', () => {
-    mode = 'cart';
-    render();
-    openDrawer();
+  openBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      mode = 'cart';
+      render();
+      openDrawer();
+    });
   });
 
   closeBtn?.addEventListener('click', closeDrawer);
