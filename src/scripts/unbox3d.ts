@@ -188,8 +188,9 @@ export function initUnbox3D(): void {
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.94;
+  // Khronos PBR Neutral preserves true print-artwork saturation & vivid colors (no ACES desaturation)
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -284,17 +285,17 @@ export function initUnbox3D(): void {
   const lidH = 0.54;
   const wallT = 0.085;
 
-  // PBR Gloss-Laminated Exterior Cardboard (smooth clearcoat varnish catching studio highlights without white washout)
+  // PBR Gloss-Laminated Exterior Cardboard (rich royal blue + crisp clearcoat varnish)
   const royalBlueMat = new THREE.MeshPhysicalMaterial({
-    color: 0x153a7c,
-    roughness: 0.32,
+    color: 0x1340a3,
+    roughness: 0.28,
     roughnessMap: grainTex,
     metalness: 0.0,
-    specularIntensity: 0.58,
-    clearcoat: 0.82,
-    clearcoatRoughness: 0.14,
+    specularIntensity: 0.62,
+    clearcoat: 0.88,
+    clearcoatRoughness: 0.12,
     bumpMap: grainTex,
-    bumpScale: 0.012,
+    bumpScale: 0.01,
   });
 
   const trayTopMat = new THREE.MeshPhysicalMaterial({
