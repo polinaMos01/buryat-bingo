@@ -39,8 +39,8 @@
   --border-header: rgba(16, 42, 81, 0.08);
 
   /* Typography */
-  --font-display: 'Barlow Condensed', system-ui, sans-serif;
-  --font-body: 'Instrument Sans', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Barlow Condensed', 'Manrope', system-ui, sans-serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --text-hero: clamp(3.3rem, 6.7vw, 6.75rem);
   --text-h2: clamp(3rem, 5.4vw, 5.15rem);
