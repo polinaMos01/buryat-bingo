@@ -83,27 +83,38 @@ function escapeHtml(str: string): string {
 
 export function initCmsPreview(): void {
   const params = new URLSearchParams(window.location.search);
-  if (params.get('preview') !== '1') return;
+  if (params.get('preview') === '1') {
+    try {
+      const raw = localStorage.getItem(CMS_DRAFT_STORAGE_KEY);
+      if (!raw) return;
+      const draft = JSON.parse(raw);
+      applyCmsData(draft);
 
-  try {
-    const raw = localStorage.getItem(CMS_DRAFT_STORAGE_KEY);
-    if (!raw) return;
-    const draft = JSON.parse(raw);
-    applyCmsData(draft);
-
-    // Floating preview banner
-    const bar = document.createElement('div');
-    bar.setAttribute('role', 'status');
-    bar.style.cssText =
-      'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9999;' +
-      'background:#102b66;color:#fff;padding:10px 18px;border-radius:999px;' +
-      'font-family:Montserrat,sans-serif;font-size:13px;font-weight:600;' +
-      'display:flex;align-items:center;gap:14px;box-shadow:0 12px 32px rgba(16,43,102,0.35);';
-    bar.innerHTML =
-      '<span>Режим предпросмотра из админки</span>' +
-      '<a href="./admin/" style="background:#ffcb55;color:#102b66;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:700;">Вернуться в админку</a>';
-    document.body.appendChild(bar);
-  } catch {
-    // Ignore malformed draft
+      // Floating preview banner
+      const bar = document.createElement('div');
+      bar.setAttribute('role', 'status');
+      bar.style.cssText =
+        'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9999;' +
+        'background:#102b66;color:#fff;padding:10px 18px;border-radius:999px;' +
+        'font-family:Montserrat,sans-serif;font-size:13px;font-weight:600;' +
+        'display:flex;align-items:center;gap:14px;box-shadow:0 12px 32px rgba(16,43,102,0.35);';
+      bar.innerHTML =
+        '<span>Режим предпросмотра из админки</span>' +
+        '<a href="./admin/" style="background:#ffcb55;color:#102b66;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:700;">Вернуться в админку</a>';
+      document.body.appendChild(bar);
+    } catch {
+      // Ignore malformed draft
+    }
+    return;
   }
+
+  // Live sync with server-side data/site-content.json so edits saved on custom hosting appear immediately
+  fetch('./data/site-content.json', { cache: 'no-cache' })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((liveData) => {
+      if (liveData) applyCmsData(liveData);
+    })
+    .catch(() => {
+      // Static SSR content remains intact
+    });
 }

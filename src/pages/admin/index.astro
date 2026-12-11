@@ -23,7 +23,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <a href="../" class="adm-btn adm-btn--ghost" target="_blank" rel="noopener">Открыть сайт ↗</a>
           <button type="button" id="btn-preview" class="adm-btn adm-btn--outline">Предпросмотр</button>
           <button type="button" id="btn-download" class="adm-btn adm-btn--outline">Скачать JSON</button>
-          <button type="button" id="btn-publish" class="adm-btn adm-btn--primary">Опубликовать на сайт</button>
+          <button type="button" id="btn-publish" class="adm-btn adm-btn--primary">Сохранить на сайт</button>
         </div>
       </div>
     </header>
@@ -31,36 +31,32 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <main class="admin-main">
       <div id="admin-toast" class="admin-toast" role="status" hidden></div>
 
-      <!-- GitHub Publish Settings (collapsed by default once saved) -->
-      <details class="admin-card admin-card--github" id="github-settings">
+      <!-- Hosting Admin Password (works out-of-the-box on any hosting with PHP via api/save-content.php) -->
+      <details class="admin-card admin-card--auth" id="auth-settings">
         <summary class="admin-card__summary">
-          <span>⚙️ Настройки публикации на GitHub Pages (1 раз ввести токен)</span>
-          <span class="gh-badge" id="gh-status-badge">Токен не указан</span>
+          <span>🔒 Пароль администратора (для сохранения на вашем хостинге)</span>
+          <span class="gh-badge" id="auth-status-badge">Введите пароль</span>
         </summary>
         <div class="admin-card__body">
           <p class="admin-hint">
-            Чтобы кнопка <strong>«Опубликовать на сайт»</strong> сразу обновляла живой сайт без программиста,
-            вставьте GitHub Fine-Grained Token с правом <code>Contents: Read and write</code> для репозитория
-            <code>polinaMos01/buryat-bingo</code>. Токен хранится только локально в вашем браузере.
-            Без токена всегда работают <strong>«Предпросмотр»</strong> и <strong>«Скачать JSON»</strong>.
+            При нажатии <strong>«Сохранить на сайт»</strong> изменения мгновенно записываются в файл
+            <code>data/site-content.json</code> на вашем хостинге через встроенный скрипт
+            <code>api/save-content.php</code>. Пароль по умолчанию: <code>buryat2026</code> (поменяйте его в файле
+            <code>api/save-content.php</code> перед запуском).
           </p>
-          <div class="admin-grid admin-grid--3">
+          <div class="admin-grid admin-grid--2">
             <label class="field">
-              <span>Владелец / репозиторий</span>
-              <input type="text" id="gh-repo" value="polinaMos01/buryat-bingo" />
+              <span>Пароль администратора</span>
+              <input type="password" id="admin-password" placeholder="Введите пароль..." autocomplete="current-password" />
             </label>
             <label class="field">
-              <span>Ветка</span>
-              <input type="text" id="gh-branch" value="main" />
-            </label>
-            <label class="field">
-              <span>GitHub Personal Access Token</span>
-              <input type="password" id="gh-token" placeholder="github_pat_..." autocomplete="off" />
+              <span>URL обработчика сохранения (по умолчанию)</span>
+              <input type="text" id="admin-endpoint" value="../api/save-content.php" />
             </label>
           </div>
           <div class="admin-inline-actions">
-            <button type="button" id="btn-save-gh" class="adm-btn adm-btn--outline">Сохранить настройки GitHub</button>
-            <button type="button" id="btn-clear-gh" class="adm-btn adm-btn--ghost">Удалить токен</button>
+            <button type="button" id="btn-save-auth" class="adm-btn adm-btn--outline">Запомнить пароль в браузере</button>
+            <button type="button" id="btn-clear-auth" class="adm-btn adm-btn--ghost">Выйти / очистить пароль</button>
           </div>
         </div>
       </details>
@@ -372,14 +368,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 <script define:vars={{ initialContent: siteContent }}>
   const DRAFT_KEY = 'buryat_bingo_cms_draft_v1';
-  const GH_CONFIG_KEY = 'buryat_bingo_gh_config_v1';
+  const AUTH_CONFIG_KEY = 'buryat_bingo_admin_auth_v1';
 
   const form = document.getElementById('cms-form');
   const toast = document.getElementById('admin-toast');
-  const ghBadge = document.getElementById('gh-status-badge');
-  const ghRepoInput = document.getElementById('gh-repo');
-  const ghBranchInput = document.getElementById('gh-branch');
-  const ghTokenInput = document.getElementById('gh-token');
+  const authBadge = document.getElementById('auth-status-badge');
+  const passwordInput = document.getElementById('admin-password');
+  const endpointInput = document.getElementById('admin-endpoint');
 
   function showToast(message, type = 'info') {
     if (!toast) return;
@@ -389,7 +384,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     window.clearTimeout(showToast._t);
     showToast._t = window.setTimeout(() => {
       toast.hidden = true;
-    }, 6500);
+    }, 7500);
   }
 
   function getByPath(obj, path) {
@@ -439,46 +434,44 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     }
   });
 
-  // Load saved GitHub settings
-  function loadGhSettings() {
+  // Load saved admin auth
+  function loadAuthSettings() {
     try {
-      const saved = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || '{}');
-      if (saved.repo) ghRepoInput.value = saved.repo;
-      if (saved.branch) ghBranchInput.value = saved.branch;
-      if (saved.token) ghTokenInput.value = saved.token;
-      if (saved.token) {
-        ghBadge.textContent = 'Токен сохранён ✓';
-        ghBadge.classList.add('is-ready');
+      const saved = JSON.parse(localStorage.getItem(AUTH_CONFIG_KEY) || '{}');
+      if (saved.endpoint) endpointInput.value = saved.endpoint;
+      if (saved.password) passwordInput.value = saved.password;
+      if (saved.password) {
+        authBadge.textContent = 'Пароль сохранён ✓';
+        authBadge.classList.add('is-ready');
       } else {
-        ghBadge.textContent = 'Токен не указан';
-        ghBadge.classList.remove('is-ready');
+        authBadge.textContent = 'Введите пароль';
+        authBadge.classList.remove('is-ready');
       }
     } catch {
       // ignore
     }
   }
 
-  document.getElementById('btn-save-gh')?.addEventListener('click', () => {
+  document.getElementById('btn-save-auth')?.addEventListener('click', () => {
     const cfg = {
-      repo: ghRepoInput.value.trim() || 'polinaMos01/buryat-bingo',
-      branch: ghBranchInput.value.trim() || 'main',
-      token: ghTokenInput.value.trim(),
+      endpoint: endpointInput.value.trim() || '../api/save-content.php',
+      password: passwordInput.value.trim(),
     };
-    localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
-    loadGhSettings();
-    showToast('Настройки GitHub сохранены в вашем браузере.', 'success');
+    localStorage.setItem(AUTH_CONFIG_KEY, JSON.stringify(cfg));
+    loadAuthSettings();
+    showToast('Пароль сохранён в вашем браузере.', 'success');
   });
 
-  document.getElementById('btn-clear-gh')?.addEventListener('click', () => {
-    localStorage.removeItem(GH_CONFIG_KEY);
-    ghTokenInput.value = '';
-    loadGhSettings();
-    showToast('Токен удалён из браузера.', 'info');
+  document.getElementById('btn-clear-auth')?.addEventListener('click', () => {
+    localStorage.removeItem(AUTH_CONFIG_KEY);
+    passwordInput.value = '';
+    loadAuthSettings();
+    showToast('Пароль очищен.', 'info');
   });
 
   // Load draft or live JSON
   async function initData() {
-    loadGhSettings();
+    loadAuthSettings();
     try {
       const draftRaw = localStorage.getItem(DRAFT_KEY);
       if (draftRaw) {
@@ -522,7 +515,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     a.download = 'site-content.json';
     a.click();
     URL.revokeObjectURL(url);
-    showToast('Файл site-content.json скачан. Его можно загрузить в public/data/site-content.json.', 'success');
+    showToast('Файл site-content.json скачан. Его можно загрузить в папку data/ на хостинге.', 'success');
   });
 
   // Import JSON
@@ -552,81 +545,53 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     } catch {
       populateForm(initialContent);
     }
-    showToast('Черновик сброшен к текущей опубликованной версии сайта.', 'info');
+    showToast('Черновик сброшен к текущей версии сайта.', 'info');
   });
 
-  // Base64 UTF-8 helper for GitHub Contents API
-  function utf8ToBase64(str) {
-    const bytes = new TextEncoder().encode(str);
-    let binary = '';
-    bytes.forEach((b) => (binary += String.fromCharCode(b)));
-    return btoa(binary);
-  }
-
-  // Publish directly to GitHub Pages via Contents API
+  // Save directly to client's own hosting via api/save-content.php
   document.getElementById('btn-publish')?.addEventListener('click', async () => {
-    const cfg = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || '{}');
-    const token = (cfg.token || ghTokenInput.value || '').trim();
-    const repo = (cfg.repo || ghRepoInput.value || 'polinaMos01/buryat-bingo').trim();
-    const branch = (cfg.branch || ghBranchInput.value || 'main').trim();
+    const cfg = JSON.parse(localStorage.getItem(AUTH_CONFIG_KEY) || '{}');
+    const password = (passwordInput.value || cfg.password || '').trim();
+    const endpoint = (endpointInput.value || cfg.endpoint || '../api/save-content.php').trim();
 
-    if (!token) {
-      document.getElementById('github-settings').open = true;
-      ghTokenInput.focus();
-      showToast('Укажите GitHub Token в блоке настроек выше (или нажмите «Скачать JSON»).', 'error');
+    if (!password) {
+      document.getElementById('auth-settings').open = true;
+      passwordInput.focus();
+      showToast('Введите пароль администратора (по умолчанию buryat2026) или используйте «Предпросмотр» / «Скачать JSON».', 'error');
       return;
     }
 
     const publishBtn = document.getElementById('btn-publish');
     publishBtn.disabled = true;
-    publishBtn.textContent = 'Публикуем...';
+    publishBtn.textContent = 'Сохраняем...';
 
     try {
       const data = readFormData();
-      const filePath = 'public/data/site-content.json';
-      const apiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
-
-      // 1. Get current file SHA
-      const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: 'application/vnd.github+json',
-        },
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password, data }),
       });
-      if (!getRes.ok) {
-        throw new Error(`Ошибка доступа к GitHub (${getRes.status}). Проверьте токен и название репозитория.`);
+
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(
+          'Этот предпросмотр сейчас открыт на статическом сервере без PHP. После переноса на хостинг клиента сохранение заработает автоматически! Сейчас можно проверить правки через «Предпросмотр» или «Скачать JSON».'
+        );
       }
-      const existing = await getRes.json();
 
-      // 2. Commit updated JSON
-      const contentStr = JSON.stringify(data, null, 2) + '\n';
-      const putRes = await fetch(apiUrl, {
-        method: 'PUT',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: 'application/vnd.github+json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          message: 'Update site content via /admin/',
-          content: utf8ToBase64(contentStr),
-          sha: existing.sha,
-          branch,
-        }),
-      });
-
-      if (!putRes.ok) {
-        const errBody = await putRes.json().catch(() => ({}));
-        throw new Error(errBody.message || `Ошибка публикации (${putRes.status})`);
+      const result = await res.json();
+      if (!res.ok || !result.ok) {
+        throw new Error(result.error || `Ошибка сохранения (${res.status})`);
       }
 
       localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
-      showToast('Опубликовано! GitHub Pages автоматически обновит сайт через ~40 секунд.', 'success');
+      showToast(result.message || 'Изменения сохранены и сразу появились на сайте!', 'success');
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Ошибка публикации', 'error');
+      showToast(err instanceof Error ? err.message : 'Ошибка сохранения', 'error');
     } finally {
       publishBtn.disabled = false;
-      publishBtn.textContent = 'Опубликовать на сайт';
+      publishBtn.textContent = 'Сохранить на сайт';
     }
   });
 
@@ -787,7 +752,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     box-shadow: 0 2px 10px rgba(16, 42, 81, 0.03);
   }
 
-  .admin-card--github {
+  .admin-card--auth {
     margin-bottom: 1.25rem;
     padding: 0;
     overflow: hidden;
