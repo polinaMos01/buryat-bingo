@@ -1,10 +1,10 @@
 <?php
 /**
- * Buryat Bingo — Self-hosted Admin Save Endpoint
+ * Buryat Bingo — Self-hosted Admin Auth & Save Endpoint
  * Works out-of-the-box on any standard web hosting with PHP 7.4+ (Hostinger, GoDaddy, Bluehost, Beget, Reg.ru, Timeweb, VPS).
  *
- * SECURITY: Change the default password below (or set environment variable BURYAT_ADMIN_PASSWORD)
- * before launching on your production domain!
+ * SECURITY: Change the default login and password below (or set env vars
+ * BURYAT_ADMIN_LOGIN / BURYAT_ADMIN_PASSWORD) before launching on your production domain!
  */
 
 header('Content-Type: application/json; charset=utf-8');
@@ -20,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+$expectedLogin = getenv('BURYAT_ADMIN_LOGIN') ?: 'admin';
 $expectedPassword = getenv('BURYAT_ADMIN_PASSWORD') ?: 'buryat2026';
 
 $raw = file_get_contents('php://input');
@@ -31,10 +32,19 @@ if (!is_array($payload)) {
     exit;
 }
 
+$login = isset($payload['login']) ? trim((string)$payload['login']) : '';
 $password = isset($payload['password']) ? (string)$payload['password'] : '';
-if (!hash_equals($expectedPassword, $password)) {
+
+if (!hash_equals($expectedLogin, $login) || !hash_equals($expectedPassword, $password)) {
     http_response_code(401);
-    echo json_encode(['ok' => false, 'error' => 'Неверный пароль администратора']);
+    echo json_encode(['ok' => false, 'error' => 'Неверный логин или пароль']);
+    exit;
+}
+
+$action = isset($payload['action']) ? (string)$payload['action'] : 'save';
+
+if ($action === 'login') {
+    echo json_encode(['ok' => true, 'message' => 'Вход выполнен']);
     exit;
 }
 
