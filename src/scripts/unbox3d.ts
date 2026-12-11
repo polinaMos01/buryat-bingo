@@ -863,7 +863,7 @@ export function initUnbox3D(): void {
   }
 
   // Responsive framing state (Hero: big & higher on the right -> Scroll: centered full unboxing showcase)
-  let isDesktopView = window.innerWidth > 960;
+  let isDesktopView = window.innerWidth > 720;
   let desktopStartOrbitX = 1.48;
   let desktopStartCamZ = 8.3;
   let desktopEndCamZ = 9.4;
@@ -987,12 +987,12 @@ export function initUnbox3D(): void {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
 
-    isDesktopView = window.innerWidth > 960;
+    isDesktopView = window.innerWidth > 720;
     if (isDesktopView) {
-      const narrowFactor = clamp01((1.65 - camera.aspect) / 0.45);
-      desktopStartOrbitX = 1.48 - narrowFactor * 0.14;
-      desktopStartCamZ = 8.3 + narrowFactor * 1.1;
-      desktopEndCamZ = 9.4 + narrowFactor * 1.3;
+      const narrowFactor = clamp01((1.65 - camera.aspect) / 0.55);
+      desktopStartOrbitX = 1.48 - narrowFactor * 0.16;
+      desktopStartCamZ = 8.3 + narrowFactor * 1.4;
+      desktopEndCamZ = 9.4 + narrowFactor * 1.6;
     } else {
       // Canvas uses 4:3 / landscape ratio so box stays large with zero wasted top/bottom space & zero side clipping
       const mobileCamZ = camera.aspect >= 1.55 ? 9.8 : 11.4 / Math.max(camera.aspect / 1.33, 0.9);
