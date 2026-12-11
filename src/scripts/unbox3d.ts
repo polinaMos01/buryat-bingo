@@ -186,7 +186,7 @@ export function initUnbox3D(): void {
     return;
   }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   // Khronos PBR Neutral preserves true print-artwork saturation & vivid colors (no ACES desaturation)
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -250,7 +250,10 @@ export function initUnbox3D(): void {
   const loadTex = (url: string, rotation = 0): THREE.Texture => {
     const tex = loader.load(resolveAsset(url), () => renderFrame());
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.generateMipmaps = true;
     if (rotation !== 0) {
       tex.center.set(0.5, 0.5);
       tex.rotation = rotation;
