@@ -1,0 +1,26 @@
+# Search engines & AI crawlers welcome for main product landing page
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /buryat-bingo/admin/
+Disallow: /design-system/
+Disallow: /buryat-bingo/design-system/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /buryat-bingo/admin/
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://polinamos01.github.io/buryat-bingo/sitemap.xml

@@ -1,0 +1,86 @@
+{
+  "seo": {
+    "title": "Buryat Bingo — Buryat & English Family Picture Board Game",
+    "description": "Buryat Bingo is a tactile Buryat & English family picture board game for 2–12 players, ages 3+. Includes 64 illustrated cards, 12 bingo boards, 100 Soyombo tokens, and 5 ways to play.",
+    "siteUrl": "https://polinamos01.github.io/buryat-bingo/",
+    "ogImage": "images/box/lid-front.png",
+    "keywords": "Buryat Bingo, Buryat language board game, Buryat English picture bingo, family board game, AltanWay LLC, Vlad Balburov, Buryat culture gift, bilingual kids game"
+  },
+  "brand": {
+    "name": "Buryat Bingo",
+    "edition": "Buryat & English Edition",
+    "creator": "Vlad Balburov",
+    "publisher": "AltanWay LLC"
+  },
+  "pricing": {
+    "price": 29.0,
+    "priceFormatted": "$29.00",
+    "currency": "USD"
+  },
+  "links": {
+    "amazonUrl": "https://www.amazon.com/s?k=Buryat+Bingo+AltanWay",
+    "giftUrl": "https://www.amazon.com/s?k=Buryat+Bingo+AltanWay"
+  },
+  "contacts": {
+    "email": "",
+    "phone": "",
+    "instagram": "",
+    "telegram": "",
+    "website": "https://www.altanbingo.com/buryat"
+  },
+  "nav": {
+    "insideLabel": "Inside the box",
+    "howToPlayLabel": "How to play",
+    "getGameLabel": "Get the game"
+  },
+  "hero": {
+    "titleLine1": "Family",
+    "titleLine2": "Board",
+    "titleLine3": "Game",
+    "description": "A picture, a word, a little friendly competition. Discover Buryatia, one family game night at a time.",
+    "ctaLabel": "Get the game"
+  },
+  "glance": {
+    "playersStrong": "2–12",
+    "playersText": "players",
+    "agesStrong": "Ages 3+",
+    "agesText": "",
+    "timeStrong": "10–20",
+    "timeText": "minutes",
+    "modesStrong": "5",
+    "modesText": "ways to play"
+  },
+  "insideBox": {
+    "heading": "Inside the box",
+    "cardsNum": "64",
+    "cardsUnit": "picture cards",
+    "cardsNote": "A new word to discover on every card.",
+    "boardsNum": "12",
+    "boardsUnit": "bingo boards",
+    "boardsNote": "A place at the table for everyone.",
+    "tokensNum": "100",
+    "tokensUnit": "tokens",
+    "tokensNote": "Little red markers for every match.",
+    "footnote": "Includes instructions for all five game modes."
+  },
+  "howToPlay": {
+    "heading": "How to play",
+    "goal": "Be the first to complete a line — horizontally, vertically, or diagonally.",
+    "rulesButtonLabel": "Read the full game rules (EN / RU) →",
+    "tryTurnLabel": "Try a turn",
+    "resetLabel": "Reset board"
+  },
+  "order": {
+    "heading": "Order now",
+    "amazonLabel": "Find on Amazon ↗",
+    "giftLabel": "Make a gift"
+  },
+  "closing": {
+    "heading": "БАЯРЛАА!",
+    "mission": "This game was created with love to help preserve, celebrate and promote the Buryat language, traditions, and culture."
+  },
+  "footer": {
+    "credits": "Created by Vlad Balburov · Published by AltanWay LLC",
+    "backToTopLabel": "Back to top ↑"
+  }
+}

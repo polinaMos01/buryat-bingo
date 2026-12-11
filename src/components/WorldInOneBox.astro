@@ -1,11 +1,42 @@
 ---
 // Section: "INSIDE THE BOX" — rich multi-row fans of cards, enlarged multi-row boards, and dense cluster of half-size tokens
+interface Props {
+  content?: {
+    heading: string;
+    cardsNum: string;
+    cardsUnit: string;
+    cardsNote: string;
+    boardsNum: string;
+    boardsUnit: string;
+    boardsNote: string;
+    tokensNum: string;
+    tokensUnit: string;
+    tokensNote: string;
+    footnote: string;
+  };
+}
+
+const {
+  content = {
+    heading: 'Inside the box',
+    cardsNum: '64',
+    cardsUnit: 'picture cards',
+    cardsNote: 'A new word to discover on every card.',
+    boardsNum: '12',
+    boardsUnit: 'bingo boards',
+    boardsNote: 'A place at the table for everyone.',
+    tokensNum: '100',
+    tokensUnit: 'tokens',
+    tokensNote: 'Little red markers for every match.',
+    footnote: 'Includes instructions for all five game modes.',
+  },
+} = Astro.props;
 ---
 
 <section id="inside-the-box" class="world-section" aria-labelledby="world-heading">
   <div class="container world-inner">
     <header class="world-head">
-      <h2 id="world-heading" class="world-title">Inside the box</h2>
+      <h2 id="world-heading" class="world-title" data-cms="insideBox.heading">{content.heading}</h2>
     </header>
 
     <div class="world-clusters">
@@ -33,10 +64,10 @@
           </div>
         </div>
         <h3 class="cluster-stat">
-          <span class="cluster-num">64</span>
-          <span class="cluster-unit">picture cards</span>
+          <span class="cluster-num" data-cms="insideBox.cardsNum">{content.cardsNum}</span>
+          <span class="cluster-unit" data-cms="insideBox.cardsUnit">{content.cardsUnit}</span>
         </h3>
-        <p class="cluster-note">A new word to discover on every card.</p>
+        <p class="cluster-note" data-cms="insideBox.cardsNote">{content.cardsNote}</p>
       </article>
 
       <!-- Cluster 2: 12 bingo boards (enlarged proportionally to cards + 2 extra rows behind) -->
@@ -51,10 +82,10 @@
           </div>
         </div>
         <h3 class="cluster-stat">
-          <span class="cluster-num">12</span>
-          <span class="cluster-unit">bingo boards</span>
+          <span class="cluster-num" data-cms="insideBox.boardsNum">{content.boardsNum}</span>
+          <span class="cluster-unit" data-cms="insideBox.boardsUnit">{content.boardsUnit}</span>
         </h3>
-        <p class="cluster-note">A place at the table for everyone.</p>
+        <p class="cluster-note" data-cms="insideBox.boardsNote">{content.boardsNote}</p>
       </article>
 
       <!-- Cluster 3: 100 tokens (half-size tokens, much larger scatter count) -->
@@ -80,14 +111,14 @@
           </div>
         </div>
         <h3 class="cluster-stat">
-          <span class="cluster-num">100</span>
-          <span class="cluster-unit">tokens</span>
+          <span class="cluster-num" data-cms="insideBox.tokensNum">{content.tokensNum}</span>
+          <span class="cluster-unit" data-cms="insideBox.tokensUnit">{content.tokensUnit}</span>
         </h3>
-        <p class="cluster-note">Little red markers for every match.</p>
+        <p class="cluster-note" data-cms="insideBox.tokensNote">{content.tokensNote}</p>
       </article>
     </div>
 
-    <p class="world-footnote">Includes instructions for all five game modes.</p>
+    <p class="world-footnote" data-cms="insideBox.footnote">{content.footnote}</p>
   </div>
 </section>
 

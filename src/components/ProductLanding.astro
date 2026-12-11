@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import siteContent from '../../public/data/site-content.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import HeroV7 from './HeroV7.astro';
@@ -17,75 +18,98 @@ interface Props {
 const { product } = Astro.props;
 ---
 
-<BaseLayout title={product.meta.title} description={product.meta.description}>
-  <Header brandName={product.name} />
+<BaseLayout
+  title={siteContent.seo.title}
+  description={siteContent.seo.description}
+  siteContent={siteContent}
+>
+  <Header brandName={siteContent.brand.name} nav={siteContent.nav} />
 
   <main>
     <!-- 1 & 2. Hero with full interactive 3D scroll-unboxing + Gold Game at a Glance bar -->
     <HeroV7
       eyebrow={product.eyebrow}
-      priceFormatted={product.priceFormatted}
+      priceFormatted={siteContent.pricing.priceFormatted}
       boxImage={product.hero.boxImage}
       boxAlt={product.hero.boxAlt}
       stats={product.stats}
+      heroCopy={siteContent.hero}
+      glance={siteContent.glance}
     />
 
     <!-- Temporarily hidden per client request: FullTableSplit, LookSayConnect, InsideTheBox -->
 
     <!-- 3. Inside the Box (64 picture cards, 12 bingo boards, 100 tokens) -->
-    <WorldInOneBox />
+    <WorldInOneBox content={siteContent.insideBox} />
 
     <!-- 4. How to Play — Interactive 4x4 board + BINGO! win badge + Official Rules modal -->
     <HowToPlay
       headline={product.howToPlay.headline}
       description={product.howToPlay.description}
       steps={product.howToPlay.steps}
-      tryTurnLabel={product.howToPlay.tryTurnLabel}
+      tryTurnLabel={siteContent.howToPlay.tryTurnLabel}
       audioHint={product.howToPlay.audioHint}
       cards={product.howToPlay.cards}
+      copy={siteContent.howToPlay}
     />
 
-    <!-- 5. Bring Bingo Home (Purchase CTA) -->
+    <!-- 5. Order Now (Purchase CTA) -->
     <GetTheGame
-      name={product.name}
-      edition={product.edition}
-      priceFormatted={product.priceFormatted}
+      name={siteContent.brand.name}
+      edition={siteContent.brand.edition}
+      priceFormatted={siteContent.pricing.priceFormatted}
+      currency={siteContent.pricing.currency}
+      heading={siteContent.order.heading}
       description={product.purchase.description}
       addToCartLabel={product.purchase.addToCartLabel}
-      amazonLabel={product.purchase.amazonLabel}
-      amazonUrl={product.amazonUrl}
+      amazonLabel={siteContent.order.amazonLabel}
+      amazonUrl={siteContent.links.amazonUrl}
+      giftLabel={siteContent.order.giftLabel}
+      giftUrl={siteContent.links.giftUrl}
       ageWarning={product.purchase.ageWarning}
       highlights={product.purchase.highlights}
       boxImage={product.hero.boxImage}
     />
 
-    <!-- 6. One More Round? Closing CTA -->
-    <OneMoreRound ctaHref="#get-the-game" ctaLabel="Get the game" />
+    <!-- 6. Closing Mission (БАЯРЛАА!) -->
+    <OneMoreRound
+      ctaHref="#get-the-game"
+      ctaLabel={siteContent.hero.ctaLabel}
+      heading={siteContent.closing.heading}
+      mission={siteContent.closing.mission}
+    />
   </main>
 
   <Footer
-    brandName={product.name}
-    credits={product.footer.credits}
-    backToTopLabel={product.footer.backToTopLabel}
+    brandName={siteContent.brand.name}
+    credits={siteContent.footer.credits}
+    backToTopLabel={siteContent.footer.backToTopLabel}
+    contacts={siteContent.contacts}
   />
 
   <CartDrawer
-    productName={product.name}
-    edition={product.edition}
-    price={product.price}
-    priceFormatted={product.priceFormatted}
+    productName={siteContent.brand.name}
+    edition={siteContent.brand.edition}
+    price={siteContent.pricing.price}
+    priceFormatted={siteContent.pricing.priceFormatted}
     thumbnail={product.hero.boxImage}
-    amazonUrl={product.amazonUrl}
-    amazonLabel={product.purchase.amazonLabel}
+    amazonUrl={siteContent.links.amazonUrl}
+    amazonLabel={siteContent.order.amazonLabel}
   />
 </BaseLayout>
 
 <script>
   import { initSmoothMotion } from '../scripts/motion';
+  import { initCmsPreview } from '../scripts/cms-hydrate';
+
+  const boot = () => {
+    initCmsPreview();
+    initSmoothMotion();
+  };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initSmoothMotion, { once: true });
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
   } else {
-    initSmoothMotion();
+    boot();
   }
 </script>

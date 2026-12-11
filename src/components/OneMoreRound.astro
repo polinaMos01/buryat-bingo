@@ -2,7 +2,14 @@
 interface Props {
   ctaHref?: string;
   ctaLabel?: string;
+  heading?: string;
+  mission?: string;
 }
+
+const {
+  heading = 'БАЯРЛАА!',
+  mission = 'This game was created with love to help preserve, celebrate and promote the Buryat language, traditions, and culture.',
+} = Astro.props;
 ---
 
 <section class="closing-cta" aria-labelledby="closing-heading">
@@ -18,10 +25,9 @@ interface Props {
       />
 
       <div class="closing-copy">
-        <h2 id="closing-heading" class="closing-heading">БАЯРЛАА!</h2>
-        <p class="closing-mission">
-          This game was created with love to help preserve, celebrate and promote
-          the Buryat language, traditions, and culture.
+        <h2 id="closing-heading" class="closing-heading" data-cms="closing.heading">{heading}</h2>
+        <p class="closing-mission" data-cms="closing.mission">
+          {mission}
         </p>
       </div>
 

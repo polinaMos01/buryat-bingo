@@ -1,9 +1,21 @@
 ---
 interface Props {
   brandName: string;
+  nav?: {
+    insideLabel: string;
+    howToPlayLabel: string;
+    getGameLabel: string;
+  };
 }
 
-const { brandName } = Astro.props;
+const {
+  brandName,
+  nav = {
+    insideLabel: 'Inside the box',
+    howToPlayLabel: 'How to play',
+    getGameLabel: 'Get the game',
+  },
+} = Astro.props;
 ---
 
 <header class="site-header" id="top">
@@ -20,9 +32,9 @@ const { brandName } = Astro.props;
     </a>
 
     <nav class="site-nav" aria-label="Primary">
-      <a href="#inside-the-box">Inside the box</a>
-      <a href="#how-to-play">How to play</a>
-      <a href="#get-the-game">Get the game</a>
+      <a href="#inside-the-box" data-cms="nav.insideLabel">{nav.insideLabel}</a>
+      <a href="#how-to-play" data-cms="nav.howToPlayLabel">{nav.howToPlayLabel}</a>
+      <a href="#get-the-game" data-cms="nav.getGameLabel">{nav.getGameLabel}</a>
     </nav>
 
     <div class="header-actions" aria-hidden="true"></div>

@@ -3,10 +3,14 @@ interface Props {
   name: string;
   edition: string;
   priceFormatted: string;
+  currency?: string;
+  heading?: string;
   description: string;
   addToCartLabel: string;
   amazonLabel: string;
   amazonUrl: string;
+  giftLabel?: string;
+  giftUrl?: string;
   ageWarning: string;
   highlights: string[];
   boxImage: string;
@@ -16,9 +20,12 @@ const {
   name,
   edition,
   priceFormatted,
-  addToCartLabel,
+  currency = 'USD',
+  heading = 'Order now',
   amazonLabel,
   amazonUrl,
+  giftLabel = 'Make a gift',
+  giftUrl = amazonUrl,
   boxImage,
 } = Astro.props;
 ---
@@ -45,13 +52,13 @@ const {
 
     <!-- Right: Clean ORDER NOW block per client markup -->
     <div class="purchase-info">
-      <h2 id="purchase-heading" class="purchase-title">
-        Order now
+      <h2 id="purchase-heading" class="purchase-title" data-cms="order.heading">
+        {heading}
       </h2>
 
       <div class="purchase-price-row">
-        <span class="purchase-price">{priceFormatted}</span>
-        <span class="purchase-edition">USD</span>
+        <span class="purchase-price" data-cms="pricing.priceFormatted">{priceFormatted}</span>
+        <span class="purchase-edition" data-cms="pricing.currency">{currency}</span>
       </div>
 
       <div class="purchase-actions">
@@ -60,16 +67,20 @@ const {
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-royal"
+          data-cms="order.amazonLabel"
+          data-cms-href="links.amazonUrl"
         >
           {amazonLabel}
         </a>
         <a
-          href={amazonUrl}
+          href={giftUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-outline-dark"
+          data-cms="order.giftLabel"
+          data-cms-href="links.giftUrl"
         >
-          Make a gift
+          {giftLabel}
         </a>
       </div>
     </div>

@@ -5,9 +5,48 @@ interface Props {
   boxImage: string;
   boxAlt: string;
   stats: Array<{ value: string; label: string }>;
+  heroCopy?: {
+    titleLine1: string;
+    titleLine2: string;
+    titleLine3: string;
+    description: string;
+    ctaLabel: string;
+  };
+  glance?: {
+    playersStrong: string;
+    playersText: string;
+    agesStrong: string;
+    agesText: string;
+    timeStrong: string;
+    timeText: string;
+    modesStrong: string;
+    modesText: string;
+  };
 }
 
-const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
+const {
+  priceFormatted,
+  boxImage,
+  boxAlt,
+  heroCopy = {
+    titleLine1: 'Family',
+    titleLine2: 'Board',
+    titleLine3: 'Game',
+    description:
+      'A picture, a word, a little friendly competition. Discover Buryatia, one family game night at a time.',
+    ctaLabel: 'Get the game',
+  },
+  glance = {
+    playersStrong: '2–12',
+    playersText: 'players',
+    agesStrong: 'Ages 3+',
+    agesText: '',
+    timeStrong: '10–20',
+    timeText: 'minutes',
+    modesStrong: '5',
+    modesText: 'ways to play',
+  },
+} = Astro.props;
 ---
 
 <section id="hero-unbox-section" class="hero-figma" aria-labelledby="hero-heading">
@@ -19,21 +58,20 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
   <div class="container hero-content-layer">
     <div class="hero-copy" id="hero-copy-block">
       <h1 id="hero-heading" class="hero-title">
-        <span class="line-primary">Family</span>
-        <span class="line-primary">Board</span>
-        <span class="line-accent">Game</span>
+        <span class="line-primary" data-cms="hero.titleLine1">{heroCopy.titleLine1}</span>
+        <span class="line-primary" data-cms="hero.titleLine2">{heroCopy.titleLine2}</span>
+        <span class="line-accent" data-cms="hero.titleLine3">{heroCopy.titleLine3}</span>
       </h1>
 
-      <p class="hero-desc">
-        A picture, a word, a little friendly competition. Discover Buryatia, one
-        family game night at a time.
+      <p class="hero-desc" data-cms="hero.description">
+        {heroCopy.description}
       </p>
 
       <div class="hero-actions">
-        <a href="#get-the-game" class="btn btn-royal hero-cta">
-          Get the game
+        <a href="#get-the-game" class="btn btn-royal hero-cta" data-cms="hero.ctaLabel">
+          {heroCopy.ctaLabel}
         </a>
-        <span class="hero-price-tag" aria-label={`Price ${priceFormatted}`}>
+        <span class="hero-price-tag" data-cms="pricing.priceFormatted" aria-label={`Price ${priceFormatted}`}>
           {priceFormatted}
         </span>
       </div>
@@ -61,7 +99,7 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
         <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
         <path d="M16 3.13a4 4 0 0 1 0 7.75" />
       </svg>
-      <span><strong>2–12</strong> players</span>
+      <span><strong data-cms="glance.playersStrong">{glance.playersStrong}</strong> <span data-cms="glance.playersText">{glance.playersText}</span></span>
     </div>
 
     <div class="glance-item">
@@ -76,7 +114,7 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
         <path d="m6.34 17.66-1.41 1.41" />
         <path d="m19.07 4.93-1.41 1.41" />
       </svg>
-      <span><strong>Ages 3+</strong></span>
+      <span><strong data-cms="glance.agesStrong">{glance.agesStrong}</strong> <span data-cms="glance.agesText">{glance.agesText}</span></span>
     </div>
 
     <div class="glance-item">
@@ -84,14 +122,14 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
         <circle cx="12" cy="12" r="10" />
         <polyline points="12 6 12 12 16 14" />
       </svg>
-      <span><strong>10–20</strong> minutes</span>
+      <span><strong data-cms="glance.timeStrong">{glance.timeStrong}</strong> <span data-cms="glance.timeText">{glance.timeText}</span></span>
     </div>
 
     <div class="glance-item">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
       </svg>
-      <span><strong>5</strong> ways to play</span>
+      <span><strong data-cms="glance.modesStrong">{glance.modesStrong}</strong> <span data-cms="glance.modesText">{glance.modesText}</span></span>
     </div>
   </div>
 </section>

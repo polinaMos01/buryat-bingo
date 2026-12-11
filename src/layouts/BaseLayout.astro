@@ -1,13 +1,148 @@
 ---
+import defaultSiteContent from '../../public/data/site-content.json';
+
 interface Props {
   title?: string;
   description?: string;
+  noIndex?: boolean;
+  siteContent?: typeof defaultSiteContent;
 }
 
 const {
-  title = 'Buryat Bingo — Buryat & English Picture Bingo',
-  description = 'Little words. Big moments. A tactile Buryat & English picture bingo game for families, kids, and language learners. 64 picture cards, 12 boards, 100 tokens, and 5 ways to play.',
+  siteContent = defaultSiteContent,
+  title = siteContent.seo.title,
+  description = siteContent.seo.description,
+  noIndex = false,
 } = Astro.props;
+
+const canonicalBase = (siteContent.seo.siteUrl || 'https://polinamos01.github.io/buryat-bingo/').replace(/\/?$/, '/');
+const ogImagePath = (siteContent.seo.ogImage || 'images/box/lid-front.png').replace(/^\.?\//, '');
+const ogImageAbsolute = ogImagePath.startsWith('http') ? ogImagePath : `${canonicalBase}${ogImagePath}`;
+
+const sameAs: string[] = [];
+if (siteContent.contacts?.instagram?.trim()) {
+  const ig = siteContent.contacts.instagram.trim();
+  sameAs.push(ig.startsWith('http') ? ig : `https://instagram.com/${ig.replace(/^@/, '')}`);
+}
+if (siteContent.contacts?.telegram?.trim()) {
+  const tg = siteContent.contacts.telegram.trim();
+  sameAs.push(tg.startsWith('http') ? tg : `https://t.me/${tg.replace(/^@/, '')}`);
+}
+if (siteContent.contacts?.website?.trim()) {
+  sameAs.push(siteContent.contacts.website.trim());
+}
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${canonicalBase}#website`,
+      url: canonicalBase,
+      name: siteContent.brand.name,
+      description,
+      inLanguage: ['en', 'bua'],
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${canonicalBase}#organization`,
+      name: siteContent.brand.publisher,
+      url: siteContent.contacts?.website || canonicalBase,
+      logo: `${canonicalBase}images/logo-05.png`,
+      founder: {
+        '@type': 'Person',
+        name: siteContent.brand.creator,
+      },
+      ...(siteContent.contacts?.email ? { email: siteContent.contacts.email } : {}),
+      ...(siteContent.contacts?.phone ? { telephone: siteContent.contacts.phone } : {}),
+      ...(sameAs.length > 0 ? { sameAs } : {}),
+    },
+    {
+      '@type': 'Product',
+      '@id': `${canonicalBase}#product`,
+      name: `${siteContent.brand.name} — ${siteContent.brand.edition}`,
+      description,
+      image: [ogImageAbsolute, `${canonicalBase}images/boards/board-01.png`],
+      brand: {
+        '@type': 'Brand',
+        name: siteContent.brand.name,
+      },
+      manufacturer: {
+        '@id': `${canonicalBase}#organization`,
+      },
+      category: 'Toys & Games > Games > Board Games > Picture Bingo',
+      inLanguage: ['bua', 'en'],
+      audience: {
+        '@type': 'PeopleAudience',
+        suggestedMinAge: 3,
+      },
+      additionalProperty: [
+        { '@type': 'PropertyValue', name: 'Players', value: `${siteContent.glance.playersStrong} ${siteContent.glance.playersText}`.trim() },
+        { '@type': 'PropertyValue', name: 'Ages', value: `${siteContent.glance.agesStrong} ${siteContent.glance.agesText}`.trim() },
+        { '@type': 'PropertyValue', name: 'Play Time', value: `${siteContent.glance.timeStrong} ${siteContent.glance.timeText}`.trim() },
+        { '@type': 'PropertyValue', name: 'Game Modes', value: `${siteContent.glance.modesStrong} ${siteContent.glance.modesText}`.trim() },
+        { '@type': 'PropertyValue', name: 'Box Contents', value: `${siteContent.insideBox.cardsNum} ${siteContent.insideBox.cardsUnit}, ${siteContent.insideBox.boardsNum} ${siteContent.insideBox.boardsUnit}, ${siteContent.insideBox.tokensNum} ${siteContent.insideBox.tokensUnit}` },
+      ],
+      offers: {
+        '@type': 'Offer',
+        url: siteContent.links.amazonUrl,
+        priceCurrency: siteContent.pricing.currency || 'USD',
+        price: Number(siteContent.pricing.price).toFixed(2),
+        availability: 'https://schema.org/InStock',
+        itemCondition: 'https://schema.org/NewCondition',
+        seller: {
+          '@id': `${canonicalBase}#organization`,
+        },
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalBase}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What is Buryat Bingo?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `Buryat Bingo (${siteContent.brand.edition}) is a family picture board game created by ${siteContent.brand.creator} and published by ${siteContent.brand.publisher} to help preserve and celebrate the Buryat language, traditions, and culture.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do you need to know the Buryat language to play?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No prior Buryat knowledge is needed. Every picture card pairs an original illustration with both the Buryat word and its English translation, so children ages 3+ and adults can play right out of the box.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What is inside the Buryat Bingo box?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `Each box includes ${siteContent.insideBox.cardsNum} illustrated Buryat & English picture cards, ${siteContent.insideBox.boardsNum} unique 4×4 bingo boards, ${siteContent.insideBox.tokensNum} red and gold Soyombo tokens, and instructions in English and Russian for 5 game modes.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How many players and what ages is Buryat Bingo for?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `Buryat Bingo is designed for ${siteContent.glance.playersStrong} players, ${siteContent.glance.agesStrong}, with rounds lasting ${siteContent.glance.timeStrong} ${siteContent.glance.timeText}.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How much does Buryat Bingo cost and where can I buy it?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `Buryat Bingo retails for ${siteContent.pricing.priceFormatted} ${siteContent.pricing.currency} and can be ordered online via Amazon.`,
+          },
+        },
+      ],
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -17,10 +152,35 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
+    {siteContent.seo.keywords && <meta name="keywords" content={siteContent.seo.keywords} />}
+    <meta name="author" content={`${siteContent.brand.creator}, ${siteContent.brand.publisher}`} />
+    <meta name="theme-color" content="#173c91" />
+    <meta
+      name="robots"
+      content={noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
+    {!noIndex && <link rel="canonical" href={canonicalBase} />}
+
+    <!-- Open Graph (absolute URLs required for Telegram, WhatsApp, Facebook, iMessage) -->
+    <meta property="og:type" content="product" />
+    <meta property="og:site_name" content={siteContent.brand.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={canonicalBase} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="./images/box/lid-front.png" />
+    <meta property="og:image" content={ogImageAbsolute} />
+    <meta property="og:image:width" content="1292" />
+    <meta property="og:image:height" content="856" />
+    <meta property="og:image:alt" content={`${siteContent.brand.name} — ${siteContent.brand.edition} board game box`} />
+    <meta property="product:price:amount" content={Number(siteContent.pricing.price).toFixed(2)} />
+    <meta property="product:price:currency" content={siteContent.pricing.currency || 'USD'} />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageAbsolute} />
+
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,6 +188,10 @@ const {
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
+
+    {!noIndex && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )}
   </head>
   <body>
     <slot />

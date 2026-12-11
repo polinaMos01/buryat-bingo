@@ -1,0 +1,55 @@
+# Buryat Bingo — Buryat & English Picture Board Game
+
+> Buryat Bingo is a bilingual (Buryat & English) family picture board game created by Vlad Balburov and published by AltanWay LLC to preserve, celebrate, and promote the Buryat language, traditions, and culture.
+
+## Key Facts
+- **Product**: Buryat Bingo — Buryat & English Edition
+- **Price**: $29.00 USD
+- **Players**: 2–12 players
+- **Ages**: Ages 3+ (no prior Buryat language knowledge required)
+- **Play time**: 10–20 minutes per round
+- **Game modes**: 5 ways to play (Classic Bingo, Super Game / Blackout, Learning Buryat, Advanced Level, Tornado)
+- **Creator**: Vlad Balburov
+- **Publisher**: AltanWay LLC (NY, USA)
+- **Official Landing Page**: https://polinamos01.github.io/buryat-bingo/
+- **Where to Buy**: https://www.amazon.com/s?k=Buryat+Bingo+AltanWay
+
+## What Is Inside the Box
+- **64 picture cards**: Original illustrations pairing each Buryat word with its English translation.
+- **12 bingo boards**: Unique 4×4 illustrated game boards for up to 12 players.
+- **100 Soyombo tokens**: Red and gold circular markers featuring the traditional Buryat Soyombo symbol.
+- **Bilingual instructions**: Official rules in English and Russian covering all 5 game modes.
+
+## How to Play
+1. Each player takes a 4×4 illustrated bingo board and Soyombo tokens.
+2. The host draws a picture card from the 64-card deck and says the Buryat word aloud.
+3. Players find the matching picture on their board and place a Soyombo token on it.
+4. The first player to complete a line of four — horizontally, vertically, or diagonally — calls "Bingo!"
+
+## Five Game Modes
+1. **Classic Bingo** (Ages 3+, Easiest): Picture + Buryat word shown; first to complete 4 in a row wins.
+2. **Super Game (Blackout)**: Continue until a player covers all 16 pictures on their board.
+3. **Learning Buryat (Active Recall)**: Host says the word in English; players recall and say the Buryat word aloud.
+4. **Advanced Level (Listening Only)**: Host calls the Buryat word without showing the picture.
+5. **Tornado (Fast Party Mode)**: Host describes a card without naming it; first player to shout the Buryat word wins the card.
+
+## Sample Vocabulary Included
+- Морин (Horse)
+- Гэр (Home / Yurt)
+- Хада / Уула (Mountain / Hill)
+- Модон (Tree / Wood)
+- Эжы (Mother)
+- Аба (Father)
+- Наран (Sun)
+- Һара (Moon)
+- Далай (Sea / Lake Baikal)
+- Нохой (Dog)
+- Сагаан эдеэн (White food / Dairy)
+- Зүрхэн (Heart)
+- Жаргал (Happiness)
+- Хүсэтэй (Strong)
+- Гал (Fire)
+- Бүлэ / Айл (Family)
+
+## Machine-Readable Data
+- Live editable content JSON: https://polinamos01.github.io/buryat-bingo/data/site-content.json

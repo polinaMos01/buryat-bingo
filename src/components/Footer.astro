@@ -3,9 +3,42 @@ interface Props {
   brandName: string;
   credits: string;
   backToTopLabel: string;
+  contacts?: {
+    email?: string;
+    phone?: string;
+    instagram?: string;
+    telegram?: string;
+    website?: string;
+  };
 }
 
-const { brandName, credits, backToTopLabel } = Astro.props;
+const { brandName, credits, backToTopLabel, contacts } = Astro.props;
+const contactLinks: Array<{ label: string; href: string; external?: boolean }> = [];
+if (contacts?.email?.trim()) {
+  contactLinks.push({ label: contacts.email.trim(), href: `mailto:${contacts.email.trim()}` });
+}
+if (contacts?.phone?.trim()) {
+  contactLinks.push({
+    label: contacts.phone.trim(),
+    href: `tel:${contacts.phone.trim().replace(/[^\d+]/g, '')}`,
+  });
+}
+if (contacts?.instagram?.trim()) {
+  const ig = contacts.instagram.trim();
+  contactLinks.push({
+    label: 'Instagram',
+    href: ig.startsWith('http') ? ig : `https://instagram.com/${ig.replace(/^@/, '')}`,
+    external: true,
+  });
+}
+if (contacts?.telegram?.trim()) {
+  const tg = contacts.telegram.trim();
+  contactLinks.push({
+    label: 'Telegram',
+    href: tg.startsWith('http') ? tg : `https://t.me/${tg.replace(/^@/, '')}`,
+    external: true,
+  });
+}
 ---
 
 <footer class="site-footer">
@@ -20,23 +53,45 @@ const { brandName, credits, backToTopLabel } = Astro.props;
       />
     </a>
 
-    <p class="footer-credits">
-      {credits}
-      <span class="footer-sep" aria-hidden="true"> · </span>
-      <span class="footer-dev">
-        Site by{' '}
-        <a
-          href="https://tbd.su"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer-credit-link"
-        >
-          tbd.su
-        </a>
-      </span>
-    </p>
+    <div class="footer-center">
+      <p class="footer-credits">
+        <span data-cms="footer.credits">{credits}</span>
+        <span class="footer-sep" aria-hidden="true"> · </span>
+        <span class="footer-dev">
+          Site by{' '}
+          <a
+            href="https://tbd.su"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-credit-link"
+          >
+            tbd.su
+          </a>
+        </span>
+      </p>
 
-    <a href="#top" class="footer-top-link">{backToTopLabel}</a>
+      <div
+        id="footer-contacts-row"
+        class="footer-contacts"
+        hidden={contactLinks.length === 0}
+      >
+        {contactLinks.map((c, idx) => (
+          <>
+            {idx > 0 && <span class="footer-sep" aria-hidden="true"> · </span>}
+            <a
+              href={c.href}
+              target={c.external ? '_blank' : undefined}
+              rel={c.external ? 'noopener noreferrer' : undefined}
+              class="footer-contact-link"
+            >
+              {c.label}
+            </a>
+          </>
+        ))}
+      </div>
+    </div>
+
+    <a href="#top" class="footer-top-link" data-cms="footer.backToTopLabel">{backToTopLabel}</a>
   </div>
 </footer>
 
@@ -74,12 +129,30 @@ const { brandName, credits, backToTopLabel } = Astro.props;
     transform: scale(1.05);
   }
 
+  .footer-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
   .footer-credits {
     font-size: 0.875rem;
     color: rgba(255, 255, 255, 0.82);
     text-align: center;
   }
 
+  .footer-contacts {
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.82);
+    text-align: center;
+  }
+
+  .footer-contacts[hidden] {
+    display: none;
+  }
+
+  .footer-contact-link,
   .footer-credit-link {
     color: #ffffff;
     font-weight: 600;
@@ -88,6 +161,7 @@ const { brandName, credits, backToTopLabel } = Astro.props;
     transition: color var(--duration-fast) var(--ease-out);
   }
 
+  .footer-contact-link:hover,
   .footer-credit-link:hover {
     color: var(--gold);
   }
