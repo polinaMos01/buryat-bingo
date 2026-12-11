@@ -63,19 +63,25 @@ h4 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.038em;
   text-transform: uppercase;
   text-wrap: balance;
 }
 
+h1,
+h2 {
+  -webkit-text-stroke: 0.018em currentColor;
+  paint-order: stroke fill;
+}
+
 h1 {
   font-size: var(--text-hero);
-  line-height: 0.98;
+  line-height: 0.94;
 }
 
 h2 {
   font-size: var(--text-h2);
-  line-height: 1.0;
+  line-height: 0.95;
 }
 
 h3 {
