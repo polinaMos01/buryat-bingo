@@ -199,11 +199,11 @@ export function initUnbox3D(): void {
 
   const scene = new THREE.Scene();
 
-  // Studio environment so gloss-laminated exterior catches smooth, crisp reflections while rotating
+  // Softly diffused studio environment so semi-gloss paper lamination catches broad, natural reflections (never harsh plastic)
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.12).texture;
   scene.environment = envTex;
-  scene.environmentIntensity = 0.44;
+  scene.environmentIntensity = 0.24;
   pmrem.dispose();
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
@@ -288,17 +288,18 @@ export function initUnbox3D(): void {
   const lidH = 0.54;
   const wallT = 0.085;
 
-  // PBR Gloss-Laminated Exterior Cardboard (rich royal blue + crisp clearcoat varnish)
+  // Natural print-grade semi-gloss BOPP paper lamination (broad soft sheen, realistic cardboard feel, never plastic)
   const royalBlueMat = new THREE.MeshPhysicalMaterial({
-    color: 0x1340a3,
-    roughness: 0.28,
+    color: 0x143e9c,
+    roughness: 0.44,
     roughnessMap: grainTex,
     metalness: 0.0,
-    specularIntensity: 0.62,
-    clearcoat: 0.88,
-    clearcoatRoughness: 0.12,
+    ior: 1.45,
+    specularIntensity: 0.34,
+    clearcoat: 0.34,
+    clearcoatRoughness: 0.32,
     bumpMap: grainTex,
-    bumpScale: 0.01,
+    bumpScale: 0.016,
   });
 
   const trayTopMat = new THREE.MeshPhysicalMaterial({
@@ -389,14 +390,15 @@ export function initUnbox3D(): void {
       wellDarkMat,
       new THREE.MeshPhysicalMaterial({
         map: bottomBackTex,
-        roughness: 0.34,
+        roughness: 0.46,
         roughnessMap: grainTex,
         metalness: 0.0,
-        specularIntensity: 0.55,
-        clearcoat: 0.78,
-        clearcoatRoughness: 0.15,
+        ior: 1.45,
+        specularIntensity: 0.32,
+        clearcoat: 0.32,
+        clearcoatRoughness: 0.34,
         bumpMap: grainTex,
-        bumpScale: 0.008,
+        bumpScale: 0.012,
       }),
       royalBlueMat,
       royalBlueMat,
@@ -512,14 +514,15 @@ export function initUnbox3D(): void {
   const makeLidMat = (url: string, rot = 0) =>
     new THREE.MeshPhysicalMaterial({
       map: loadTex(url, rot),
-      roughness: 0.34,
+      roughness: 0.45,
       roughnessMap: grainTex,
       metalness: 0.0,
-      specularIntensity: 0.55,
-      clearcoat: 0.8,
-      clearcoatRoughness: 0.14,
+      ior: 1.45,
+      specularIntensity: 0.32,
+      clearcoat: 0.32,
+      clearcoatRoughness: 0.32,
       bumpMap: grainTex,
-      bumpScale: 0.01,
+      bumpScale: 0.014,
     });
 
   const pad = 0.04;
