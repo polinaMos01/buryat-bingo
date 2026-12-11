@@ -337,17 +337,17 @@ export function initUnbox3D(): void {
     return tex;
   };
 
-  const lidCavityTex = createCavityAOTexture('#183f87', 'rgba(6, 18, 46, 0.72)');
+  const lidCavityTex = createCavityAOTexture('#f6f4ef', 'rgba(16, 36, 72, 0.26)');
   const lidInsideMat = new THREE.MeshStandardMaterial({
     map: lidCavityTex,
     roughness: 0.9,
     metalness: 0.0,
     bumpMap: grainTex,
-    bumpScale: 0.014,
+    bumpScale: 0.012,
   });
 
   const lidInnerWallMat = new THREE.MeshStandardMaterial({
-    color: 0x12316b,
+    color: 0xeae6dd,
     roughness: 0.88,
     metalness: 0.0,
     bumpMap: grainTex,
@@ -649,13 +649,13 @@ export function initUnbox3D(): void {
   const pieces: AnimatedPiece[] = [];
 
   const boardBackMat = new THREE.MeshPhysicalMaterial({
-    color: 0x163d82,
-    roughness: 0.78,
+    color: 0xf5f3ee,
+    roughness: 0.84,
     roughnessMap: grainTex,
     metalness: 0.0,
-    specularIntensity: 0.18,
+    specularIntensity: 0.14,
     bumpMap: grainTex,
-    bumpScale: 0.01,
+    bumpScale: 0.012,
   });
 
   // QUADRANT 1 (UPPER-BACK-LEFT): Two full-size rounded-corner matte cardstock 4x4 Boards.
