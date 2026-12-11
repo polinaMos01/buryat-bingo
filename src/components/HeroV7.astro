@@ -18,11 +18,10 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
 
   <div class="container hero-content-layer">
     <div class="hero-copy" id="hero-copy-block">
-      <p class="eyebrow hero-eyebrow">{eyebrow}</p>
-
       <h1 id="hero-heading" class="hero-title">
-        <span class="line-primary">Little words.</span>
-        <span class="line-accent">Big moments.</span>
+        <span class="line-primary">Family</span>
+        <span class="line-primary">Board</span>
+        <span class="line-accent">Game</span>
       </h1>
 
       <p class="hero-desc">
@@ -34,33 +33,10 @@ const { eyebrow, priceFormatted, boxImage, boxAlt } = Astro.props;
         <a href="#get-the-game" class="btn btn-royal hero-cta">
           Get the game
         </a>
-        <a href="#inside-the-box" id="hero-unfold-trigger" class="btn-link-royal hero-secondary">
-          Watch it unfold
-        </a>
         <span class="hero-price-tag" aria-label={`Price ${priceFormatted}`}>
           {priceFormatted}
         </span>
       </div>
-
-      <div class="hero-unbox-meta">
-        <div class="unbox-progress-track" aria-hidden="true">
-          <div class="unbox-progress-fill" id="unbox-progress-fill"></div>
-        </div>
-        <p class="hero-3d-caption">Scroll to open the box &middot; Drag 360&deg; to inspect</p>
-      </div>
-
-      <a href="#full-table" class="hero-table-note">
-        <span class="hero-thumb-frame">
-          <img
-            src="./images/lifestyle/family-game-night.jpg"
-            alt="Buryat family playing Buryat Bingo together around a warm table"
-            width="107"
-            height="68"
-            loading="eager"
-          />
-        </span>
-        <span class="hero-thumb-caption">For everyone<br />at the table.</span>
-      </a>
     </div>
 
     <!-- Static fallback if WebGL is unavailable or prefers-reduced-motion -->

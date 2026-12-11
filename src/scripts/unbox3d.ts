@@ -199,11 +199,11 @@ export function initUnbox3D(): void {
 
   const scene = new THREE.Scene();
 
-  // Softly diffused studio environment so semi-gloss paper lamination catches broad, natural reflections (never harsh plastic)
+  // Soft studio environment calibrated for a thin, crisp specular highlight (not wide plastic glare)
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.12).texture;
+  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.08).texture;
   scene.environment = envTex;
-  scene.environmentIntensity = 0.24;
+  scene.environmentIntensity = 0.28;
   pmrem.dispose();
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
@@ -281,35 +281,35 @@ export function initUnbox3D(): void {
   const boxGroup = new THREE.Group();
   orbitGroup.add(boxGroup);
 
-  // Real physical box dimensions
+  // Real physical box dimensions (telescopic lid seats tightly almost flush to the bottom when closed)
   const boxW = 3.4;
   const boxD = 2.28;
   const baseH = 0.62;
-  const lidH = 0.54;
+  const lidH = 0.6;
   const wallT = 0.085;
 
-  // Natural print-grade semi-gloss BOPP paper lamination (broad soft sheen, realistic cardboard feel, never plastic)
+  // Exact sampled print color (#19609d from lid-side-bottom.png) with thin, crisp gloss varnish highlight
   const royalBlueMat = new THREE.MeshPhysicalMaterial({
-    color: 0x143e9c,
-    roughness: 0.44,
+    color: 0x19609d,
+    roughness: 0.54,
     roughnessMap: grainTex,
     metalness: 0.0,
-    ior: 1.45,
+    ior: 1.46,
     specularIntensity: 0.34,
-    clearcoat: 0.34,
-    clearcoatRoughness: 0.32,
+    clearcoat: 0.44,
+    clearcoatRoughness: 0.16,
     bumpMap: grainTex,
-    bumpScale: 0.016,
+    bumpScale: 0.012,
   });
 
   const trayTopMat = new THREE.MeshPhysicalMaterial({
-    color: 0x18428c,
+    color: 0x19609d,
     roughness: 0.78,
     roughnessMap: grainTex,
     metalness: 0.0,
-    specularIntensity: 0.22,
+    specularIntensity: 0.2,
     bumpMap: grainTex,
-    bumpScale: 0.024,
+    bumpScale: 0.02,
   });
 
   // Procedural inner-cavity ambient occlusion texture so the hollow lid interior has real depth & soft corner shadows
@@ -390,15 +390,15 @@ export function initUnbox3D(): void {
       wellDarkMat,
       new THREE.MeshPhysicalMaterial({
         map: bottomBackTex,
-        roughness: 0.46,
+        roughness: 0.54,
         roughnessMap: grainTex,
         metalness: 0.0,
-        ior: 1.45,
-        specularIntensity: 0.32,
-        clearcoat: 0.32,
-        clearcoatRoughness: 0.34,
+        ior: 1.46,
+        specularIntensity: 0.34,
+        clearcoat: 0.44,
+        clearcoatRoughness: 0.16,
         bumpMap: grainTex,
-        bumpScale: 0.012,
+        bumpScale: 0.01,
       }),
       royalBlueMat,
       royalBlueMat,
@@ -514,19 +514,19 @@ export function initUnbox3D(): void {
   const makeLidMat = (url: string, rot = 0) =>
     new THREE.MeshPhysicalMaterial({
       map: loadTex(url, rot),
-      roughness: 0.45,
+      roughness: 0.54,
       roughnessMap: grainTex,
       metalness: 0.0,
-      ior: 1.45,
-      specularIntensity: 0.32,
-      clearcoat: 0.32,
-      clearcoatRoughness: 0.32,
+      ior: 1.46,
+      specularIntensity: 0.34,
+      clearcoat: 0.44,
+      clearcoatRoughness: 0.16,
       bumpMap: grainTex,
-      bumpScale: 0.014,
+      bumpScale: 0.012,
     });
 
-  const pad = 0.04;
-  const lidY = baseH - lidH / 2 + 0.08;
+  const pad = 0.036;
+  const lidY = baseH - lidH / 2 + 0.014;
   const lidWallT = 0.068;
   const lidTopT = 0.055;
 
