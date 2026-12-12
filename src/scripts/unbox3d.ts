@@ -867,6 +867,8 @@ export function initUnbox3D(): void {
   let desktopStartOrbitX = 1.48;
   let desktopStartCamZ = 8.3;
   let desktopEndCamZ = 9.4;
+  let mobileStartCamZ = 7.4;
+  let mobileEndCamZ = 11.4;
 
   function applyProgress(p: number, tSec: number): void {
     // Strictly sequenced 3-stage windows: Turn (0..0.34) -> Open (0.32..0.64) -> Explore (0.60..1.0)
@@ -891,10 +893,19 @@ export function initUnbox3D(): void {
         heroCopyBlock.style.transform = `translate3d(${(-44 * (1 - copyFade)).toFixed(1)}px, 0, 0)`;
         heroCopyBlock.style.pointerEvents = copyFade > 0.15 ? 'auto' : 'none';
       }
-    } else if (heroCopyBlock) {
-      heroCopyBlock.style.opacity = '1';
-      heroCopyBlock.style.transform = 'none';
-      heroCopyBlock.style.pointerEvents = 'auto';
+    } else {
+      // Mobile framing: closed box fills stage close beneath buttons; zooms smoothly out on scroll to fit open lid + flying pieces
+      orbitGroup.position.x = THREE.MathUtils.lerp(0.06, -0.52, centerT);
+      orbitGroup.position.y = THREE.MathUtils.lerp(0.22, -0.78, centerT);
+      camera.position.z = THREE.MathUtils.lerp(mobileStartCamZ, mobileEndCamZ, centerT);
+      camera.position.y = THREE.MathUtils.lerp(2.25, 3.05, centerT);
+      camera.lookAt(THREE.MathUtils.lerp(0, -0.12, centerT), THREE.MathUtils.lerp(0.18, 0.52, centerT), 0);
+
+      if (heroCopyBlock) {
+        heroCopyBlock.style.opacity = '1';
+        heroCopyBlock.style.transform = 'none';
+        heroCopyBlock.style.pointerEvents = 'auto';
+      }
     }
 
     const idleFloat = prefersReducedMotion ? 0 : Math.sin(tSec * 1.25) * 0.04;
@@ -994,11 +1005,9 @@ export function initUnbox3D(): void {
       desktopStartCamZ = 8.3 + narrowFactor * 1.4;
       desktopEndCamZ = 9.4 + narrowFactor * 1.6;
     } else {
-      // Canvas uses 4:3 / landscape ratio so box stays large with zero wasted top/bottom space & zero side clipping
-      const mobileCamZ = camera.aspect >= 1.55 ? 9.8 : 11.4 / Math.max(camera.aspect / 1.33, 0.9);
-      orbitGroup.position.set(-0.52, -0.78, 0);
-      camera.position.set(0, 3.05, mobileCamZ);
-      camera.lookAt(-0.12, 0.52, 0);
+      // Canvas uses 4:3 / landscape ratio so closed box fills width cleanly and open unboxing never clips
+      mobileStartCamZ = camera.aspect >= 1.55 ? 6.8 : 7.5 / Math.max(camera.aspect / 1.33, 0.9);
+      mobileEndCamZ = camera.aspect >= 1.55 ? 9.8 : 11.4 / Math.max(camera.aspect / 1.33, 0.9);
     }
 
     camera.updateProjectionMatrix();

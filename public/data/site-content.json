@@ -29,9 +29,9 @@
     "website": "https://www.altanbingo.com/buryat"
   },
   "nav": {
-    "insideLabel": "Inside the box",
+    "insideLabel": "Inside",
     "howToPlayLabel": "How to play",
-    "getGameLabel": "Get the game"
+    "getGameLabel": "Buy"
   },
   "hero": {
     "titleLine1": "Family",
