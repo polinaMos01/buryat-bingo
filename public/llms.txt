@@ -11,7 +11,7 @@
 - **Game modes**: 5 ways to play (Classic Bingo, Super Game / Blackout, Learning Buryat, Advanced Level, Tornado)
 - **Creator**: Vlad Balburov
 - **Publisher**: AltanWay LLC (NY, USA)
-- **Official Landing Page**: https://polinamos01.github.io/buryat-bingo/
+- **Official Landing Page**: https://altanbingo.com/
 - **Where to Buy**: https://www.amazon.com/s?k=Buryat+Bingo+AltanWay
 
 ## What Is Inside the Box
@@ -52,4 +52,4 @@
 - Бүлэ / Айл (Family)
 
 ## Machine-Readable Data
-- Live editable content JSON: https://polinamos01.github.io/buryat-bingo/data/site-content.json
+- Live editable content JSON: https://altanbingo.com/data/site-content.json
