@@ -42,7 +42,7 @@ const { product } = Astro.props;
     <!-- 3. Inside the Box (64 picture cards, 12 bingo boards, 100 tokens) -->
     <WorldInOneBox content={siteContent.insideBox} />
 
-    <!-- 4. How to Play — Interactive 4x4 board + BINGO! win badge + Official Rules modal -->
+    <!-- 4. How to Play — Interactive 4x4 board + BINGO! win badge + 4-spec block + Official Rules modal -->
     <HowToPlay
       headline={product.howToPlay.headline}
       description={product.howToPlay.description}
@@ -51,6 +51,7 @@ const { product } = Astro.props;
       audioHint={product.howToPlay.audioHint}
       cards={product.howToPlay.cards}
       copy={siteContent.howToPlay}
+      glance={siteContent.glance}
     />
 
     <!-- 5. Order Now (Purchase CTA) -->

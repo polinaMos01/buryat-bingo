@@ -28,6 +28,16 @@ interface Props {
     tryTurnLabel: string;
     resetLabel: string;
   };
+  glance?: {
+    playersStrong: string;
+    playersText: string;
+    agesStrong: string;
+    agesText: string;
+    timeStrong: string;
+    timeText: string;
+    modesStrong: string;
+    modesText: string;
+  };
 }
 
 const {
@@ -38,6 +48,16 @@ const {
     rulesButtonLabel: 'Read the full game rules (EN / RU) →',
     tryTurnLabel: 'Try a turn',
     resetLabel: 'Reset board',
+  },
+  glance = {
+    playersStrong: '2–12',
+    playersText: 'players',
+    agesStrong: 'Ages 3+',
+    agesText: '',
+    timeStrong: '10–20',
+    timeText: 'minutes',
+    modesStrong: '5',
+    modesText: 'ways to play',
   },
 } = Astro.props;
 const boardCards = cards.slice(0, 16);
@@ -113,7 +133,7 @@ const boardCards = cards.slice(0, 16);
       </div>
     </div>
 
-    <!-- Right: Clean HOW TO PLAY heading, concise goal copy, and moved Official Rules modal trigger -->
+    <!-- Right: Clean HOW TO PLAY heading, concise goal, 4-spec Game-at-a-Glance grid, and Official Rules trigger -->
     <div class="htp-copy">
       <h2 id="htp-heading" class="htp-heading" data-cms="howToPlay.heading">{copy.heading}</h2>
 
@@ -121,13 +141,55 @@ const boardCards = cards.slice(0, 16);
         {copy.goal}
       </p>
 
+      <div class="htp-specs" aria-label="Game at a glance">
+        <div class="htp-spec">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span><strong data-cms="glance.playersStrong">{glance.playersStrong}</strong> <span data-cms="glance.playersText">{glance.playersText}</span></span>
+        </div>
+
+        <div class="htp-spec">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <span><strong data-cms="glance.agesStrong">{glance.agesStrong}</strong> <span data-cms="glance.agesText">{glance.agesText}</span></span>
+        </div>
+
+        <div class="htp-spec">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          <span><strong data-cms="glance.timeStrong">{glance.timeStrong}</strong> <span data-cms="glance.timeText">{glance.timeText}</span></span>
+        </div>
+
+        <div class="htp-spec">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+          </svg>
+          <span><strong data-cms="glance.modesStrong">{glance.modesStrong}</strong> <span data-cms="glance.modesText">{glance.modesText}</span></span>
+        </div>
+      </div>
+
       <button type="button" class="htp-manual-btn" id="open-manual-modal" data-cms="howToPlay.rulesButtonLabel">
         {copy.rulesButtonLabel}
       </button>
     </div>
   </div>
 
-  <!-- Official Rules modal (moved here from Inside the Box) -->
+  <!-- Official Rules modal (with English/Russian tabs + Download PDF button) -->
   <div class="manual-modal" id="manual-modal" hidden role="dialog" aria-modal="true" aria-label="Buryat Bingo official game rules">
     <div class="manual-modal__backdrop" data-manual-close></div>
     <div class="manual-modal__dialog">
@@ -136,7 +198,16 @@ const boardCards = cards.slice(0, 16);
           <button type="button" class="manual-lang-btn is-active" data-manual-lang="en" role="tab" aria-selected="true">English</button>
           <button type="button" class="manual-lang-btn" data-manual-lang="ru" role="tab" aria-selected="false">Русский</button>
         </div>
-        <button type="button" class="manual-close" data-manual-close aria-label="Close instructions">&times;</button>
+        <div class="manual-head-actions">
+          <a
+            href="./downloads/buryat-bingo-rules.pdf"
+            download="buryat-bingo-rules.pdf"
+            class="manual-download-btn"
+          >
+            Download PDF ↓
+          </a>
+          <button type="button" class="manual-close" data-manual-close aria-label="Close instructions">&times;</button>
+        </div>
       </div>
       <div class="manual-modal__body">
         <img
@@ -320,7 +391,7 @@ const boardCards = cards.slice(0, 16);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
     gap: clamp(2.25rem, 5vw, 5.25rem);
-    align-items: center;
+    align-items: start;
   }
 
   .htp-studio {
@@ -561,11 +632,12 @@ const boardCards = cards.slice(0, 16);
     padding-block: 0;
   }
 
-  /* Right column: Clean HOW TO PLAY + goal + Official Rules trigger */
+  /* Right column: Clean HOW TO PLAY + goal + 4-spec Game-at-a-Glance grid + Official Rules trigger */
   .htp-copy {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    padding-top: clamp(0.25rem, 1.5vh, 1.25rem);
   }
 
   .htp-heading {
@@ -573,7 +645,7 @@ const boardCards = cards.slice(0, 16);
     font-size: var(--text-h2);
     line-height: 1.04;
     letter-spacing: -0.025em;
-    margin-bottom: 1.35rem;
+    margin-bottom: 1.25rem;
   }
 
   .htp-goal {
@@ -582,7 +654,37 @@ const boardCards = cards.slice(0, 16);
     line-height: 1.55;
     color: var(--ink);
     max-width: 34ch;
+    margin-bottom: 1.65rem;
+  }
+
+  .htp-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: min(100%, 440px);
     margin-bottom: 1.75rem;
+  }
+
+  .htp-spec {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    background: var(--bg-gold-soft);
+    border: 1.5px solid rgba(205, 143, 36, 0.35);
+    color: var(--bg-navy);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .htp-spec svg {
+    flex-shrink: 0;
+    color: var(--bg-royal);
+  }
+
+  .htp-spec strong {
+    font-weight: 800;
   }
 
   .htp-manual-btn {
@@ -672,6 +774,31 @@ const boardCards = cards.slice(0, 16);
     font-weight: 700;
   }
 
+  .manual-head-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .manual-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #ffffff;
+    color: var(--bg-navy);
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.42rem 0.9rem;
+    border-radius: 5px;
+    transition: background var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  }
+
+  .manual-download-btn:hover {
+    background: var(--gold);
+    transform: translateY(-1px);
+  }
+
   .manual-close {
     border: none;
     background: transparent;
@@ -708,6 +835,17 @@ const boardCards = cards.slice(0, 16);
 
     .htp-studio {
       width: min(100%, 420px);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .htp-specs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .manual-download-btn {
+      font-size: 0.78rem;
+      padding: 0.36rem 0.65rem;
     }
   }
 

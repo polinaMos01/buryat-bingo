@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Buryat Bingo — Buryat & English Family Picture Board Game",
-    "description": "Buryat Bingo is a tactile Buryat & English family picture board game for 2–12 players, ages 3+. Includes 64 illustrated cards, 12 bingo boards, 100 Soyombo tokens, and 5 ways to play.",
+    "description": "Learn Buryat words and discover Buryat culture through play. Explore the traditions, foods, and everyday life of Buryatia with 64 illustrated cards in Buryat and English.",
     "siteUrl": "https://polinamos01.github.io/buryat-bingo/",
     "ogImage": "images/box/lid-front.png",
     "keywords": "Buryat Bingo, Buryat language board game, Buryat English picture bingo, family board game, AltanWay LLC, Vlad Balburov, Buryat culture gift, bilingual kids game"
@@ -13,8 +13,8 @@
     "publisher": "AltanWay LLC"
   },
   "pricing": {
-    "price": 29.0,
-    "priceFormatted": "$29.00",
+    "price": 64.0,
+    "priceFormatted": "$64.00",
     "currency": "USD"
   },
   "links": {
@@ -37,8 +37,8 @@
     "titleLine1": "Family",
     "titleLine2": "Board",
     "titleLine3": "Game",
-    "description": "A picture, a word, a little friendly competition. Discover Buryatia, one family game night at a time.",
-    "ctaLabel": "Get the game"
+    "description": "Learn Buryat words and discover Buryat culture through play. Explore the traditions, foods, and everyday life of Buryatia with 64 illustrated cards in Buryat and English.",
+    "ctaLabel": "Order now"
   },
   "glance": {
     "playersStrong": "2–12",
@@ -72,7 +72,7 @@
   },
   "order": {
     "heading": "Order now",
-    "amazonLabel": "Find on Amazon ↗",
+    "amazonLabel": "Buy on Amazon ↗",
     "giftLabel": "Make a gift"
   },
   "closing": {

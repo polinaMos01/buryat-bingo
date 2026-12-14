@@ -33,23 +33,18 @@ const {
     titleLine2: 'Board',
     titleLine3: 'Game',
     description:
-      'A picture, a word, a little friendly competition. Discover Buryatia, one family game night at a time.',
-    ctaLabel: 'Get the game',
-  },
-  glance = {
-    playersStrong: '2–12',
-    playersText: 'players',
-    agesStrong: 'Ages 3+',
-    agesText: '',
-    timeStrong: '10–20',
-    timeText: 'minutes',
-    modesStrong: '5',
-    modesText: 'ways to play',
+      'Learn Buryat words and discover Buryat culture through play. Explore the traditions, foods, and everyday life of Buryatia with 64 illustrated cards in Buryat and English.',
+    ctaLabel: 'Order now',
   },
 } = Astro.props;
 ---
 
 <section id="hero-unbox-section" class="hero-figma" aria-labelledby="hero-heading">
+  <div
+    class="hero-ornament-bg"
+    style="background-image: url('./images/ulzy-gold.png');"
+    aria-hidden="true"
+  ></div>
   <div class="hero-bg-glow" aria-hidden="true"></div>
 
   <!-- Full-bleed frameless 3D WebGL stage spanning 100% of Hero so the box, open lid, boards & cards never clip -->
@@ -90,50 +85,6 @@ const {
   </div>
 </section>
 
-<section class="glance-bar" aria-label="Game at a glance">
-  <div class="container glance-grid">
-    <div class="glance-item">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-      </svg>
-      <span><strong data-cms="glance.playersStrong">{glance.playersStrong}</strong> <span data-cms="glance.playersText">{glance.playersText}</span></span>
-    </div>
-
-    <div class="glance-item">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2" />
-        <path d="M12 20v2" />
-        <path d="m4.93 4.93 1.41 1.41" />
-        <path d="m17.66 17.66 1.41 1.41" />
-        <path d="M2 12h2" />
-        <path d="M20 12h2" />
-        <path d="m6.34 17.66-1.41 1.41" />
-        <path d="m19.07 4.93-1.41 1.41" />
-      </svg>
-      <span><strong data-cms="glance.agesStrong">{glance.agesStrong}</strong> <span data-cms="glance.agesText">{glance.agesText}</span></span>
-    </div>
-
-    <div class="glance-item">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" />
-        <polyline points="12 6 12 12 16 14" />
-      </svg>
-      <span><strong data-cms="glance.timeStrong">{glance.timeStrong}</strong> <span data-cms="glance.timeText">{glance.timeText}</span></span>
-    </div>
-
-    <div class="glance-item">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
-      </svg>
-      <span><strong data-cms="glance.modesStrong">{glance.modesStrong}</strong> <span data-cms="glance.modesText">{glance.modesText}</span></span>
-    </div>
-  </div>
-</section>
-
 <script>
   import { initUnbox3D } from '../scripts/unbox3d';
 
@@ -145,16 +96,31 @@ const {
 </script>
 
 <style>
-  /* Full-screen interactive 3D unboxing Hero on crisp white */
+  /* Full-screen interactive 3D unboxing Hero on crisp white with subtle Buryat ornament lattice */
   .hero-figma {
     position: relative;
-    min-height: min(calc(100svh - 76px), 920px);
+    min-height: min(calc(100svh - 92px), 780px);
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     background: var(--bg-white);
     color: var(--ink);
-    padding-block: clamp(2rem, 4vh, 3.75rem);
+    padding-top: clamp(1.35rem, 3.8vh, 2.75rem);
+    padding-bottom: clamp(1.5rem, 3.5vh, 2.5rem);
     overflow: hidden;
+  }
+
+  /* Translucent golden Ulzy print pattern from client PNG (15% opacity across Hero backdrop) */
+  .hero-ornament-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.15;
+    background-repeat: repeat;
+    background-size: 168px auto;
+    background-position: center;
+    -webkit-mask-image: radial-gradient(ellipse 90% 86% at 55% 48%, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, 0) 94%);
+    mask-image: radial-gradient(ellipse 90% 86% at 55% 48%, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, 0) 94%);
   }
 
   .hero-bg-glow {
@@ -162,7 +128,7 @@ const {
     inset: 0;
     background: radial-gradient(
       ellipse 52% 66% at 70% 50%,
-      rgba(214, 230, 242, 0.36) 0%,
+      rgba(214, 230, 242, 0.32) 0%,
       rgba(255, 203, 85, 0.08) 44%,
       rgba(255, 255, 255, 0) 70%
     );
@@ -227,10 +193,11 @@ const {
 
   .hero-desc {
     color: var(--ink-muted);
-    font-size: clamp(1.05rem, 1.25vw, 1.2rem);
-    line-height: 1.55;
-    max-width: 34ch;
-    margin-bottom: clamp(1.35rem, 2.6vh, 1.9rem);
+    font-size: clamp(1.05rem, 1.22vw, 1.18rem);
+    font-weight: 500;
+    line-height: 1.54;
+    max-width: 39ch;
+    margin-bottom: clamp(1.25rem, 2.4vh, 1.8rem);
   }
 
   .hero-actions {

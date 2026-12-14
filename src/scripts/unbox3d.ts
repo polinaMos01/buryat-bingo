@@ -279,6 +279,7 @@ export function initUnbox3D(): void {
   orbitGroup.add(contactShadow);
 
   const boxGroup = new THREE.Group();
+  boxGroup.rotation.order = 'ZYX';
   orbitGroup.add(boxGroup);
 
   // Real physical box dimensions (telescopic lid seats tightly almost flush to the bottom when closed)
@@ -879,12 +880,12 @@ export function initUnbox3D(): void {
     const centerT = easeInOutCubic(clamp01((p - 0.04) / 0.42));
 
     if (isDesktopView) {
-      // Start higher and 50% larger on the right; glide cleanly to center when opening
+      // Start upright & prominent on the right; glide cleanly to center when laying flat & opening
       orbitGroup.position.x = THREE.MathUtils.lerp(desktopStartOrbitX, -0.52, centerT);
-      orbitGroup.position.y = THREE.MathUtils.lerp(-0.12, -0.62, centerT);
+      orbitGroup.position.y = THREE.MathUtils.lerp(0.08, -0.62, centerT);
       camera.position.z = THREE.MathUtils.lerp(desktopStartCamZ, desktopEndCamZ, centerT);
-      camera.position.y = THREE.MathUtils.lerp(2.55, 2.85, centerT);
-      camera.lookAt(THREE.MathUtils.lerp(0.36, 0, centerT), THREE.MathUtils.lerp(0.24, 0.56, centerT), 0);
+      camera.position.y = THREE.MathUtils.lerp(1.15, 2.85, centerT);
+      camera.lookAt(THREE.MathUtils.lerp(0.32, 0, centerT), THREE.MathUtils.lerp(0.14, 0.56, centerT), 0);
 
       // Softly fade & glide the left Hero text out of the way so the centered 3D unboxing owns the full viewport
       if (heroCopyBlock) {
@@ -894,12 +895,12 @@ export function initUnbox3D(): void {
         heroCopyBlock.style.pointerEvents = copyFade > 0.15 ? 'auto' : 'none';
       }
     } else {
-      // Mobile framing: closed box fills stage close beneath buttons; zooms smoothly out on scroll to fit open lid + flying pieces
-      orbitGroup.position.x = THREE.MathUtils.lerp(0.06, -0.52, centerT);
-      orbitGroup.position.y = THREE.MathUtils.lerp(0.22, -0.78, centerT);
+      // Mobile framing: closed upright box fills stage cleanly; zooms smoothly out on scroll to fit open lid + flying pieces
+      orbitGroup.position.x = THREE.MathUtils.lerp(0.05, -0.52, centerT);
+      orbitGroup.position.y = THREE.MathUtils.lerp(0.12, -0.78, centerT);
       camera.position.z = THREE.MathUtils.lerp(mobileStartCamZ, mobileEndCamZ, centerT);
-      camera.position.y = THREE.MathUtils.lerp(2.25, 3.05, centerT);
-      camera.lookAt(THREE.MathUtils.lerp(0, -0.12, centerT), THREE.MathUtils.lerp(0.18, 0.52, centerT), 0);
+      camera.position.y = THREE.MathUtils.lerp(1.45, 3.05, centerT);
+      camera.lookAt(THREE.MathUtils.lerp(0, -0.12, centerT), THREE.MathUtils.lerp(0.12, 0.52, centerT), 0);
 
       if (heroCopyBlock) {
         heroCopyBlock.style.opacity = '1';
@@ -909,25 +910,32 @@ export function initUnbox3D(): void {
     }
 
     const idleFloat = prefersReducedMotion ? 0 : Math.sin(tSec * 1.25) * 0.04;
-    // Gentle pendulum sway around the vertical axis (no dizzying full spin!)
-    const gentleRockY = prefersReducedMotion || isDragging ? 0 : Math.sin(tSec * 1.05) * 0.24 * (1 - openT);
+    // Gentle pendulum sway around the vertical axis while standing closed
+    const gentleRockY = prefersReducedMotion || isDragging ? 0 : Math.sin(tSec * 1.05) * 0.16 * (1 - openT);
 
-    // Calm, restrained scroll turn (just +0.22 rad — no wild 360° spin when opening)
-    const spinY = -0.18 + turnT * 0.22;
-    const tiltX = 0.52 - turnT * 0.08 + openT * 0.04 - exploreT * 0.12;
+    // Closed Hero pose: upright (tiltX = 1.02 rad ~58deg) leaned 16.5deg right (tiltZ = -0.29 rad) showing bottom edge slightly
+    // On scroll: smoothly lays flat onto the table while leveling right-tilt -> opens lid & fans out pieces
+    const spinY = THREE.MathUtils.lerp(-0.14, 0.04, turnT);
+    const tiltX = THREE.MathUtils.lerp(0.96, 0.48, turnT) + openT * 0.04 - exploreT * 0.12;
+    const tiltZ = -0.29 * (1 - turnT);
 
     const totalRotY = spinY + gentleRockY + dragRotY + smoothHoverY;
     boxGroup.rotation.y = totalRotY;
     boxGroup.rotation.x = tiltX + dragRotX + smoothHoverX;
+    boxGroup.rotation.z = tiltZ;
     boxGroup.position.y = -openT * 0.22 - exploreT * 0.12 + idleFloat;
 
-    // Sync grounded studio contact shadow beneath the box base (soft natural shadow on crisp white cyclorama)
+    // Sync grounded studio contact shadow beneath whichever edge touches lowest
     const floatNorm = idleFloat / 0.04;
-    const uprightFactor = clamp01(Math.cos(boxGroup.rotation.x));
-    contactShadow.position.y = -0.58 - openT * 0.22 - exploreT * 0.12;
+    const uprightFactor = clamp01(Math.cos(boxGroup.rotation.x) + 0.35);
+    contactShadow.position.y = THREE.MathUtils.lerp(-1.14, -0.58, turnT) - openT * 0.22 - exploreT * 0.12;
     contactShadow.rotation.z = -totalRotY;
-    contactShadow.scale.set(1.24 * (1 + floatNorm * 0.03), 0.9 * (1 + floatNorm * 0.03), 1);
-    contactShadowMat.opacity = (0.34 - floatNorm * 0.04) * uprightFactor;
+    contactShadow.scale.set(
+      THREE.MathUtils.lerp(1.05, 1.24, turnT) * (1 + floatNorm * 0.03),
+      THREE.MathUtils.lerp(0.68, 0.9, turnT) * (1 + floatNorm * 0.03),
+      1
+    );
+    contactShadowMat.opacity = THREE.MathUtils.lerp(0.24, 0.34, turnT) * (1 - floatNorm * 0.1) * uprightFactor;
 
     // Stage 2 (OPEN): Lid lifts vertically clear of base walls BEFORE gliding to upper-right quadrant.
     // Final x = +2.68 (left edge ≈ +1.13, strictly clear of board-02 at +0.66 AND generous right margin).
@@ -1005,8 +1013,8 @@ export function initUnbox3D(): void {
       desktopStartCamZ = 8.3 + narrowFactor * 1.4;
       desktopEndCamZ = 9.4 + narrowFactor * 1.6;
     } else {
-      // Canvas uses 4:3 / landscape ratio so closed box fills width cleanly and open unboxing never clips
-      mobileStartCamZ = camera.aspect >= 1.55 ? 6.8 : 7.5 / Math.max(camera.aspect / 1.33, 0.9);
+      // Canvas uses 4:3 / landscape ratio so closed upright box fills width cleanly and open unboxing never clips
+      mobileStartCamZ = camera.aspect >= 1.55 ? 7.4 : 8.2 / Math.max(camera.aspect / 1.33, 0.9);
       mobileEndCamZ = camera.aspect >= 1.55 ? 9.8 : 11.4 / Math.max(camera.aspect / 1.33, 0.9);
     }
 
@@ -1069,7 +1077,7 @@ export function initUnbox3D(): void {
     st = ScrollTrigger.create({
       trigger: section,
       start: 'top top',
-      end: '+=1900',
+      end: '+=1150',
       pin: true,
       scrub: true,
       anticipatePin: 1,

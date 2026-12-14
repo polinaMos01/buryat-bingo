@@ -57,7 +57,8 @@ const {
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 1.5rem;
-    min-height: 76px;
+    min-height: 92px;
+    padding-block: 0.35rem;
   }
 
   .brand {
@@ -65,11 +66,11 @@ const {
     align-items: center;
     text-decoration: none;
     justify-self: start;
-    padding-block: 0.25rem;
+    padding-block: 0.2rem;
   }
 
   .brand-logo {
-    height: 46px;
+    height: 74px;
     width: auto;
     display: block;
     filter: drop-shadow(0 2px 5px rgba(16, 42, 81, 0.12));
@@ -98,12 +99,12 @@ const {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 2.25rem;
+    gap: 2.75rem;
   }
 
   .site-nav a {
     font-family: var(--font-body);
-    font-size: 0.94rem;
+    font-size: 1.28rem;
     font-weight: 700;
     color: var(--ink);
     text-decoration: none;
@@ -161,21 +162,21 @@ const {
   @media (max-width: 820px) {
     .header-inner {
       grid-template-columns: auto 1fr;
-      gap: 0.75rem;
-      min-height: 62px;
+      gap: 0.65rem;
+      min-height: 68px;
     }
 
     .brand-logo {
-      height: 34px;
+      height: 44px;
     }
 
     .site-nav {
       justify-self: end;
-      gap: clamp(0.75rem, 3.2vw, 1.35rem);
+      gap: clamp(0.65rem, 2.8vw, 1.25rem);
     }
 
     .site-nav a {
-      font-size: clamp(0.78rem, 3.2vw, 0.9rem);
+      font-size: clamp(0.88rem, 3.6vw, 1.05rem);
       font-weight: 700;
       padding: 0.4rem 0.1rem;
     }

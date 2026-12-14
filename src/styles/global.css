@@ -30,6 +30,16 @@ body {
   overflow-x: clip;
 }
 
+section[id] {
+  scroll-margin-top: 94px;
+}
+
+@media (max-width: 820px) {
+  section[id] {
+    scroll-margin-top: 70px;
+  }
+}
+
 img,
 svg,
 canvas {

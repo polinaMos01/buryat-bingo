@@ -3,5 +3,6 @@ dist/
 .astro/
 .DS_Store
 *.pdf
+!public/downloads/buryat-bingo-rules.pdf
 .env
 .env.*
