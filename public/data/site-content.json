@@ -2,7 +2,7 @@
   "seo": {
     "title": "Buryat Bingo — Buryat & English Family Picture Board Game",
     "description": "Learn Buryat words and discover Buryat culture through play. Explore the traditions, foods, and everyday life of Buryatia with 64 illustrated cards in Buryat and English.",
-    "siteUrl": "https://altanbingo.com/",
+    "siteUrl": "https://altanbingo.com/buryat/",
     "ogImage": "images/box/lid-front.png",
     "keywords": "Buryat Bingo, Buryat language board game, Buryat English picture bingo, family board game, AltanWay LLC, Vlad Balburov, Buryat culture gift, bilingual kids game"
   },
@@ -84,6 +84,15 @@
     "heading": "What families say",
     "subtitle": "Real stories from tables around the world.",
     "items": []
+  },
+  "shorts": {
+    "enabled": true,
+    "heading": "Watch it in action",
+    "subtitle": "Short moments, unboxing, and first Buryat words at the table.",
+    "channelOrPlaylist": "",
+    "maxItems": 4,
+    "hasApiKey": false,
+    "manualUrls": []
   },
   "footer": {
     "credits": "Created by Vlad Balburov · Published by AltanWay LLC",

@@ -55,7 +55,30 @@ if (!is_array($data) || !isset($data['seo'], $data['pricing'], $data['hero'])) {
     exit;
 }
 
-$targetFile = dirname(__DIR__) . '/data/site-content.json';
+$dataDir = dirname(__DIR__) . '/data';
+$secretFile = $dataDir . '/youtube-secret.json';
+$cacheFile = $dataDir . '/shorts-cache.json';
+
+// Handle YouTube Data API v3 key separately in server-only youtube-secret.json (never exposed in site-content.json)
+if (!empty($payload['clearYoutubeApiKey'])) {
+    if (file_exists($secretFile)) {
+        @unlink($secretFile);
+    }
+} elseif (isset($payload['youtubeApiKey']) && trim((string)$payload['youtubeApiKey']) !== '') {
+    $secretJson = json_encode(['apiKey' => trim((string)$payload['youtubeApiKey'])], JSON_PRETTY_PRINT) . "\n";
+    @file_put_contents($secretFile, $secretJson, LOCK_EX);
+}
+
+if (isset($data['shorts']) && is_array($data['shorts'])) {
+    $data['shorts']['hasApiKey'] = file_exists($secretFile);
+}
+
+// Clear cached YouTube Shorts on save so updated channel/count applies immediately
+if (file_exists($cacheFile)) {
+    @unlink($cacheFile);
+}
+
+$targetFile = $dataDir . '/site-content.json';
 $encoded = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n";
 
 if ($encoded === false) {
@@ -71,4 +94,8 @@ if (file_put_contents($tmpFile, $encoded, LOCK_EX) === false || !rename($tmpFile
     exit;
 }
 
-echo json_encode(['ok' => true, 'message' => 'Изменения сохранены на сайте!']);
+echo json_encode([
+    'ok' => true,
+    'hasApiKey' => file_exists($secretFile),
+    'message' => 'Изменения сохранены на сайте!'
+]);

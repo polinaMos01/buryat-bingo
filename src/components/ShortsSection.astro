@@ -1,0 +1,232 @@
+---
+interface Props {
+  shorts?: {
+    enabled?: boolean;
+    heading?: string;
+    subtitle?: string;
+    manualUrls?: Array<string | { url: string; title?: string }>;
+  };
+}
+
+const {
+  shorts = {
+    enabled: true,
+    heading: 'Watch it in action',
+    subtitle: 'Short moments, unboxing, and first Buryat words at the table.',
+    manualUrls: [],
+  },
+} = Astro.props;
+
+function extractYoutubeId(input: string): string | null {
+  const s = input.trim();
+  if (!s) return null;
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  const m = s.match(/(?:youtube\.com\/shorts\/|youtube\.com\/watch\?[^#]*v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/i);
+  return m ? m[1] : null;
+}
+
+const initialVideos =
+  shorts.enabled !== false && Array.isArray(shorts.manualUrls)
+    ? shorts.manualUrls
+        .map((entry) => {
+          const rawUrl = typeof entry === 'string' ? entry : entry?.url || '';
+          const title = typeof entry === 'string' ? '' : entry?.title || '';
+          const id = extractYoutubeId(rawUrl);
+          return id ? { id, title: title || 'Buryat Bingo Shorts' } : null;
+        })
+        .filter((v): v is { id: string; title: string } => v !== null)
+    : [];
+---
+
+<section
+  id="shorts"
+  class="shorts-section"
+  aria-labelledby="shorts-heading"
+  hidden={initialVideos.length === 0}
+>
+  <div class="container shorts-inner">
+    <header class="shorts-head">
+      <h2 id="shorts-heading" class="shorts-heading" data-cms="shorts.heading">
+        {shorts.heading || 'Watch it in action'}
+      </h2>
+      <p
+        id="shorts-subtitle"
+        class="shorts-subtitle"
+        data-cms="shorts.subtitle"
+        hidden={!shorts.subtitle?.trim()}
+      >
+        {shorts.subtitle}
+      </p>
+    </header>
+
+    <div
+      id="shorts-grid"
+      class="shorts-grid"
+      data-count={String(initialVideos.length)}
+    >
+      {initialVideos.map((v) => (
+        <article class="short-card" data-yt-id={v.id}>
+          <button
+            type="button"
+            class="short-card__trigger"
+            aria-label={`Play video: ${v.title}`}
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${v.id}/oar2.jpg`}
+              onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg';`}
+              alt={v.title}
+              loading="lazy"
+              class="short-card__thumb"
+            />
+            <span class="short-card__play" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6,4 20,12 6,20" />
+              </svg>
+            </span>
+          </button>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .shorts-section {
+    background-color: var(--bg-white);
+    color: var(--ink);
+    padding-block: clamp(4.25rem, 6.5vw, 5.75rem);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .shorts-section[hidden] {
+    display: none;
+  }
+
+  .shorts-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .shorts-head {
+    text-align: center;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .shorts-heading {
+    color: var(--bg-royal);
+    font-size: var(--text-h2);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.75rem;
+  }
+
+  .shorts-subtitle {
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    font-weight: 500;
+    color: var(--ink-muted);
+    max-width: 48ch;
+    margin-inline: auto;
+  }
+
+  .shorts-subtitle[hidden] {
+    display: none;
+  }
+
+  .shorts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 260px));
+    justify-content: center;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    width: 100%;
+    max-width: 1140px;
+  }
+
+  .shorts-grid[data-count='1'] {
+    grid-template-columns: minmax(0, 280px);
+  }
+
+  .shorts-grid[data-count='2'] {
+    grid-template-columns: repeat(2, minmax(0, 270px));
+  }
+
+  .shorts-grid[data-count='3'] {
+    grid-template-columns: repeat(3, minmax(0, 270px));
+  }
+
+  :global(.short-card) {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0d214f;
+    border: 2px solid rgba(16, 42, 81, 0.12);
+    box-shadow: 0 16px 34px -14px rgba(16, 42, 81, 0.28);
+  }
+
+  :global(.short-card__trigger) {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: block;
+  }
+
+  :global(.short-card__thumb) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 280ms var(--ease-out);
+  }
+
+  :global(.short-card__trigger:hover .short-card__thumb) {
+    transform: scale(1.03);
+  }
+
+  :global(.short-card__play) {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: rgba(179, 58, 37, 0.94);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    border: 2.5px solid #ffcb55;
+    transition: transform 180ms var(--ease-out), background 180ms var(--ease-out);
+  }
+
+  :global(.short-card__trigger:hover .short-card__play) {
+    transform: scale(1.08);
+    background: #972e1c;
+  }
+
+  :global(.short-card__iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  @media (max-width: 960px) {
+    .shorts-grid,
+    .shorts-grid[data-count='3'] {
+      grid-template-columns: repeat(2, minmax(0, 260px));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .shorts-grid,
+    .shorts-grid[data-count='2'],
+    .shorts-grid[data-count='3'] {
+      grid-template-columns: minmax(0, 300px);
+    }
+  }
+</style>

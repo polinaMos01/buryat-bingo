@@ -357,9 +357,63 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </div>
         </section>
 
-        <!-- 7. SEO & GEO -->
+        <!-- 7. YouTube Shorts (auto-hidden when empty) -->
         <section class="admin-card">
-          <h2 class="admin-card__title">7. SEO и GEO (поисковики и ИИ-поиск)</h2>
+          <div class="admin-card__head-row">
+            <h2 class="admin-card__title" style="margin-bottom:0;">7. YouTube Shorts и видео</h2>
+            <label class="toggle-field">
+              <input type="checkbox" name="shorts.enabled" />
+              <span>Показывать блок видео</span>
+            </label>
+          </div>
+          <p class="admin-hint" style="margin-top:0.75rem;">
+            Пока не добавлены ссылки на Shorts или данные канала YouTube, этот блок на сайте <strong>полностью скрыт</strong>.
+            Вы можете просто вставить ссылки на Shorts построчно <strong>или</strong> подключить автозагрузку всех новых Shorts с YouTube-канала через API-ключ (ключ хранится закрыто на сервере и не виден посетителям).
+          </p>
+
+          <div class="admin-grid admin-grid--2">
+            <label class="field">
+              <span>Заголовок блока (H2)</span>
+              <input type="text" name="shorts.heading" placeholder="Watch it in action" />
+            </label>
+            <label class="field">
+              <span>Подзаголовок (можно оставить пустым)</span>
+              <input type="text" name="shorts.subtitle" placeholder="Short moments, unboxing, and first Buryat words at the table." />
+            </label>
+          </div>
+
+          <div class="admin-grid admin-grid--3">
+            <label class="field">
+              <span>Канал (@handle, ссылка или Playlist ID)</span>
+              <input type="text" name="shorts.channelOrPlaylist" placeholder="@BuryatBingo или PL..." />
+            </label>
+            <label class="field">
+              <span>YouTube Data API v3 Key <em id="yt-key-badge" style="font-style:normal;color:#173c91;"></em></span>
+              <input type="password" id="yt-api-key" placeholder="Вставьте ключ (AIza...) для замены" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Макс. количество роликов</span>
+              <input type="number" min="1" max="12" name="shorts.maxItems" placeholder="4" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Или вставьте ссылки на YouTube Shorts вручную (по одной в строке)</span>
+            <textarea
+              rows="3"
+              id="shorts-manual-textarea"
+              placeholder="https://youtube.com/shorts/XXXXXXXXXXX&#10;https://youtube.com/shorts/YYYYYYYYYYY"
+            ></textarea>
+          </label>
+
+          <div class="admin-inline-actions" id="yt-clear-wrap" hidden>
+            <button type="button" id="btn-clear-yt-key" class="adm-btn adm-btn--ghost adm-btn--danger">Удалить сохранённый API-ключ</button>
+          </div>
+        </section>
+
+        <!-- 8. SEO & GEO -->
+        <section class="admin-card">
+          <h2 class="admin-card__title">8. SEO и GEO (поисковики и ИИ-поиск)</h2>
           <div class="admin-grid admin-grid--2">
             <label class="field">
               <span>Meta Title (до 60 символов)</span>
@@ -511,6 +565,27 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   const reviewsListEl = document.getElementById('reviews-list');
+  const shortsTextarea = document.getElementById('shorts-manual-textarea');
+  const ytKeyInput = document.getElementById('yt-api-key');
+  const ytKeyBadge = document.getElementById('yt-key-badge');
+  const ytClearWrap = document.getElementById('yt-clear-wrap');
+  let pendingClearYtKey = false;
+
+  function updateYtKeyBadge(hasKey) {
+    if (ytKeyBadge) {
+      ytKeyBadge.textContent = hasKey ? '· сохранён на сервере ✓' : '';
+    }
+    if (ytClearWrap) {
+      ytClearWrap.hidden = !hasKey;
+    }
+  }
+
+  document.getElementById('btn-clear-yt-key')?.addEventListener('click', () => {
+    pendingClearYtKey = true;
+    if (ytKeyInput) ytKeyInput.value = '';
+    updateYtKeyBadge(false);
+    showToast('API-ключ будет удалён после нажатия «Сохранить на сайт».', 'info');
+  });
 
   function createReviewRow(item = { author: '', badge: 'Verified Amazon Buyer', rating: 5, text: '' }) {
     if (!reviewsListEl) return;
@@ -585,6 +660,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       }
     });
     renderReviewsEditor(data.reviews?.items || []);
+    if (shortsTextarea) {
+      const list = Array.isArray(data.shorts?.manualUrls) ? data.shorts.manualUrls : [];
+      shortsTextarea.value = list
+        .map((u) => (typeof u === 'string' ? u : u?.url || ''))
+        .filter(Boolean)
+        .join('\n');
+    }
+    updateYtKeyBadge(Boolean(data.shorts?.hasApiKey));
+    pendingClearYtKey = false;
   }
 
   function readFormData() {
@@ -614,6 +698,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     });
     if (!data.reviews) data.reviews = {};
     data.reviews.items = items;
+
+    if (!data.shorts) data.shorts = {};
+    if (shortsTextarea) {
+      data.shorts.manualUrls = shortsTextarea.value
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
 
     return data;
   }
@@ -722,6 +814,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
     try {
       const data = readFormData();
+      const youtubeApiKey = (ytKeyInput?.value || '').trim();
       const res = await fetch(API_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -730,6 +823,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           login: session.login,
           password: session.password,
           data,
+          ...(youtubeApiKey ? { youtubeApiKey } : {}),
+          ...(pendingClearYtKey ? { clearYoutubeApiKey: true } : {}),
         }),
       });
 
@@ -749,6 +844,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         throw new Error(result.error || `Ошибка сохранения (${res.status})`);
       }
 
+      if (typeof result.hasApiKey === 'boolean') {
+        data.shorts = data.shorts || {};
+        data.shorts.hasApiKey = result.hasApiKey;
+        updateYtKeyBadge(result.hasApiKey);
+      }
+      if (ytKeyInput) ytKeyInput.value = '';
+      pendingClearYtKey = false;
       localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
       showToast(result.message || 'Изменения сохранены и сразу появились на сайте!', 'success');
     } catch (err) {

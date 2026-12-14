@@ -7,6 +7,7 @@ import HeroV7 from './HeroV7.astro';
 import WorldInOneBox from './WorldInOneBox.astro';
 import HowToPlay from './HowToPlay.astro';
 import ReviewsSection from './ReviewsSection.astro';
+import ShortsSection from './ShortsSection.astro';
 import GetTheGame from './GetTheGame.astro';
 import OneMoreRound from './OneMoreRound.astro';
 import CartDrawer from './CartDrawer.astro';
@@ -57,6 +58,9 @@ const { product } = Astro.props;
 
     <!-- 4b. Customer Reviews (auto-hidden until client adds reviews in /admin/) -->
     <ReviewsSection reviews={siteContent.reviews} />
+
+    <!-- 4c. YouTube Shorts (auto-hidden until client adds channel/API or Shorts URLs in /admin/) -->
+    <ShortsSection shorts={siteContent.shorts} />
 
     <!-- 5. Order Now (Purchase CTA) -->
     <GetTheGame

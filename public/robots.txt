@@ -1,15 +1,15 @@
 # Search engines & AI crawlers welcome for main product landing page
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /buryat-bingo/admin/
-Disallow: /design-system/
-Disallow: /buryat-bingo/design-system/
+Disallow: /buryat/admin/
+Disallow: /buryat/design-system/
+Disallow: /buryat/api/
+Disallow: /buryat/data/youtube-secret.json
 
 User-agent: GPTBot
 Allow: /
-Disallow: /admin/
-Disallow: /buryat-bingo/admin/
+Disallow: /buryat/admin/
+Disallow: /buryat/api/
 
 User-agent: ChatGPT-User
 Allow: /
@@ -23,4 +23,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://altanbingo.com/sitemap.xml
+Sitemap: https://altanbingo.com/buryat/sitemap.xml

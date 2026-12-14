@@ -125,7 +125,96 @@ function escapeHtml(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
+function extractYoutubeId(input: string): string | null {
+  const s = input.trim();
+  if (!s) return null;
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  const m = s.match(
+    /(?:youtube\.com\/shorts\/|youtube\.com\/watch\?[^#]*v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/i
+  );
+  return m ? m[1] : null;
+}
+
+function renderShortsVideos(
+  videos: Array<{ id: string; title?: string; thumbnail?: string; fallbackThumb?: string }>,
+  subtitle?: string
+): void {
+  const shortsSection = document.getElementById('shorts');
+  const shortsGrid = document.getElementById('shorts-grid');
+  const shortsSub = document.getElementById('shorts-subtitle');
+  if (!shortsSection || !shortsGrid) return;
+
+  if (!videos || videos.length === 0) {
+    shortsSection.hidden = true;
+    shortsGrid.innerHTML = '';
+    return;
+  }
+
+  shortsSection.hidden = false;
+  shortsGrid.setAttribute('data-count', String(videos.length));
+  if (shortsSub) {
+    shortsSub.hidden = !subtitle?.trim();
+  }
+
+  shortsGrid.innerHTML = videos
+    .map((v) => {
+      const id = escapeHtml(v.id);
+      const title = escapeHtml(v.title || 'Buryat Bingo Shorts');
+      const thumb = escapeHtml(v.thumbnail || `https://i.ytimg.com/vi/${v.id}/oar2.jpg`);
+      const fallback = escapeHtml(v.fallbackThumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`);
+      return (
+        `<article class="short-card" data-yt-id="${id}">` +
+        `<button type="button" class="short-card__trigger" aria-label="Play video: ${title}">` +
+        `<img src="${thumb}" onerror="this.onerror=null;this.src='${fallback}';" alt="${title}" loading="lazy" class="short-card__thumb" />` +
+        `<span class="short-card__play" aria-hidden="true">` +
+        `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20" /></svg>` +
+        `</span></button></article>`
+      );
+    })
+    .join('');
+}
+
+function bindShortsClickHandler(): void {
+  const shortsGrid = document.getElementById('shorts-grid');
+  if (!shortsGrid || shortsGrid.dataset.bound === '1') return;
+  shortsGrid.dataset.bound = '1';
+
+  shortsGrid.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('.short-card__trigger');
+    const card = btn?.closest<HTMLElement>('.short-card');
+    const vid = card?.dataset.ytId;
+    if (!card || !vid) return;
+
+    const iframe = document.createElement('iframe');
+    iframe.className = 'short-card__iframe';
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?autoplay=1&rel=0`;
+    iframe.title = 'Buryat Bingo Shorts';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    card.innerHTML = '';
+    card.appendChild(iframe);
+  });
+}
+
+function parseManualShorts(shortsCfg: Record<string, any> | undefined): Array<{ id: string; title: string }> {
+  if (!shortsCfg || shortsCfg.enabled === false) return [];
+  const rawList = Array.isArray(shortsCfg.manualUrls) ? shortsCfg.manualUrls : [];
+  const seen = new Set<string>();
+  const out: Array<{ id: string; title: string }> = [];
+  for (const entry of rawList) {
+    const rawUrl = typeof entry === 'string' ? entry : entry?.url || '';
+    const title = typeof entry === 'string' ? '' : entry?.title || '';
+    const id = extractYoutubeId(String(rawUrl));
+    if (id && !seen.has(id)) {
+      seen.add(id);
+      out.push({ id, title: title || 'Buryat Bingo Shorts' });
+    }
+  }
+  return out;
+}
+
 export function initCmsPreview(): void {
+  bindShortsClickHandler();
   const params = new URLSearchParams(window.location.search);
   if (params.get('preview') === '1') {
     try {
@@ -133,6 +222,7 @@ export function initCmsPreview(): void {
       if (!raw) return;
       const draft = JSON.parse(raw);
       applyCmsData(draft);
+      renderShortsVideos(parseManualShorts(draft.shorts), draft.shorts?.subtitle);
 
       // Floating preview banner
       const bar = document.createElement('div');
@@ -156,7 +246,27 @@ export function initCmsPreview(): void {
   fetch('./data/site-content.json', { cache: 'no-cache' })
     .then((res) => (res.ok ? res.json() : null))
     .then((liveData) => {
-      if (liveData) applyCmsData(liveData);
+      if (!liveData) return;
+      applyCmsData(liveData);
+
+      if (liveData.shorts?.enabled === false) {
+        renderShortsVideos([], liveData.shorts?.subtitle);
+        return;
+      }
+
+      // Fetch live YouTube Shorts (API key + channel + manual URLs merged safely on PHP server)
+      fetch('./api/youtube-shorts.php', { cache: 'no-cache' })
+        .then((r) => (r.ok && (r.headers.get('content-type') || '').includes('application/json') ? r.json() : null))
+        .then((resData) => {
+          if (resData && Array.isArray(resData.videos)) {
+            renderShortsVideos(resData.videos, liveData.shorts?.subtitle);
+          } else {
+            renderShortsVideos(parseManualShorts(liveData.shorts), liveData.shorts?.subtitle);
+          }
+        })
+        .catch(() => {
+          renderShortsVideos(parseManualShorts(liveData.shorts), liveData.shorts?.subtitle);
+        });
     })
     .catch(() => {
       // Static SSR content remains intact
