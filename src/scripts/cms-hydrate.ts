@@ -67,6 +67,50 @@ export function applyCmsData(data: Record<string, any>): void {
     }
   }
 
+  // Dynamic Reviews section (shows automatically when enabled && >= 1 valid review exists)
+  const reviewsSection = document.getElementById('reviews');
+  const reviewsGrid = document.getElementById('reviews-grid');
+  const reviewsSub = document.getElementById('reviews-subtitle');
+  if (reviewsSection && reviewsGrid && data.reviews) {
+    const revCfg = data.reviews as {
+      enabled?: boolean;
+      heading?: string;
+      subtitle?: string;
+      items?: Array<{ author?: string; badge?: string; rating?: number; text?: string }>;
+    };
+    const items = Array.isArray(revCfg.items)
+      ? revCfg.items.filter((r) => r?.text?.trim() && r?.author?.trim())
+      : [];
+
+    if (revCfg.enabled !== false && items.length > 0) {
+      reviewsSection.hidden = false;
+      reviewsGrid.setAttribute('data-count', String(items.length));
+      if (reviewsSub) {
+        reviewsSub.hidden = !revCfg.subtitle?.trim();
+      }
+      reviewsGrid.innerHTML = items
+        .map((item) => {
+          const stars = Math.max(1, Math.min(5, Math.round(Number(item.rating) || 5)));
+          const filled = '★★★★★'.slice(0, stars);
+          const empty = stars < 5 ? `<span class="review-stars--muted">${'★★★★★'.slice(0, 5 - stars)}</span>` : '';
+          const badgeHtml = item.badge?.trim()
+            ? `<span class="review-badge">${escapeHtml(item.badge.trim())}</span>`
+            : '';
+          return (
+            `<article class="review-card">` +
+            `<div class="review-stars" aria-label="${stars} out of 5 stars">${filled}${empty}</div>` +
+            `<blockquote class="review-quote">“${escapeHtml(item.text!.trim())}”</blockquote>` +
+            `<footer class="review-meta"><strong class="review-author">${escapeHtml(item.author!.trim())}</strong>${badgeHtml}</footer>` +
+            `</article>`
+          );
+        })
+        .join('');
+    } else {
+      reviewsSection.hidden = true;
+      reviewsGrid.innerHTML = '';
+    }
+  }
+
   // Update <title> in preview mode
   if (data.seo?.title && typeof data.seo.title === 'string') {
     document.title = data.seo.title;

@@ -79,6 +79,12 @@
     "heading": "БАЯРЛАА!",
     "mission": "This game was created with love to help preserve, celebrate and promote the Buryat language, traditions, and culture."
   },
+  "reviews": {
+    "enabled": true,
+    "heading": "What families say",
+    "subtitle": "Real stories from tables around the world.",
+    "items": []
+  },
   "footer": {
     "credits": "Created by Vlad Balburov · Published by AltanWay LLC",
     "backToTopLabel": "Back to top ↑"

@@ -32,6 +32,19 @@ if (siteContent.contacts?.website?.trim()) {
   sameAs.push(siteContent.contacts.website.trim());
 }
 
+const validReviews =
+  siteContent.reviews?.enabled && Array.isArray(siteContent.reviews?.items)
+    ? siteContent.reviews.items.filter((r: any) => r?.text?.trim() && r?.author?.trim())
+    : [];
+
+const avgRating =
+  validReviews.length > 0
+    ? (
+        validReviews.reduce((sum: number, r: any) => sum + (Number(r.rating) || 5), 0) /
+        validReviews.length
+      ).toFixed(1)
+    : null;
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -94,6 +107,28 @@ const structuredData = {
           '@id': `${canonicalBase}#organization`,
         },
       },
+      ...(validReviews.length > 0
+        ? {
+            aggregateRating: {
+              '@type': 'AggregateRating',
+              ratingValue: avgRating,
+              reviewCount: validReviews.length,
+              bestRating: 5,
+              worstRating: 1,
+            },
+            review: validReviews.map((r: any) => ({
+              '@type': 'Review',
+              author: { '@type': 'Person', name: r.author },
+              reviewRating: {
+                '@type': 'Rating',
+                ratingValue: Number(r.rating) || 5,
+                bestRating: 5,
+                worstRating: 1,
+              },
+              reviewBody: r.text,
+            })),
+          }
+        : {}),
     },
     {
       '@type': 'FAQPage',

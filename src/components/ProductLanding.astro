@@ -6,6 +6,7 @@ import Header from './Header.astro';
 import HeroV7 from './HeroV7.astro';
 import WorldInOneBox from './WorldInOneBox.astro';
 import HowToPlay from './HowToPlay.astro';
+import ReviewsSection from './ReviewsSection.astro';
 import GetTheGame from './GetTheGame.astro';
 import OneMoreRound from './OneMoreRound.astro';
 import CartDrawer from './CartDrawer.astro';
@@ -53,6 +54,9 @@ const { product } = Astro.props;
       copy={siteContent.howToPlay}
       glance={siteContent.glance}
     />
+
+    <!-- 4b. Customer Reviews (auto-hidden until client adds reviews in /admin/) -->
+    <ReviewsSection reviews={siteContent.reviews} />
 
     <!-- 5. Order Now (Purchase CTA) -->
     <GetTheGame

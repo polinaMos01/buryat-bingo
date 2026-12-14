@@ -296,7 +296,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
           <hr class="admin-divider" />
 
-          <div class="admin-grid admin-grid--3">
+          <div class="admin-grid admin-grid--2">
             <label class="field">
               <span>Order now — заголовок (H2)</span>
               <input type="text" name="order.heading" />
@@ -304,10 +304,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <label class="field">
               <span>Кнопка Amazon</span>
               <input type="text" name="order.amazonLabel" />
-            </label>
-            <label class="field">
-              <span>Кнопка Gift</span>
-              <input type="text" name="order.giftLabel" />
             </label>
           </div>
 
@@ -329,9 +325,41 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </label>
         </section>
 
-        <!-- 6. SEO & GEO -->
+        <!-- 6. Customer Reviews (auto-hidden when empty) -->
         <section class="admin-card">
-          <h2 class="admin-card__title">6. SEO и GEO (поисковики и ИИ-поиск)</h2>
+          <div class="admin-card__head-row">
+            <h2 class="admin-card__title" style="margin-bottom:0;">6. Отзывы покупателей</h2>
+            <label class="toggle-field">
+              <input type="checkbox" name="reviews.enabled" />
+              <span>Показывать блок отзывов</span>
+            </label>
+          </div>
+          <p class="admin-hint" style="margin-top:0.75rem;">
+            Пока список отзывов пуст (или галочка снята), секция на сайте <strong>полностью скрыта</strong>.
+            Как только вы добавите хотя бы один отзыв с именем и текстом — блок «What families say» появится между «How to play» и «Order now», а рейтинг попадёт в SEO-звёзды Google.
+          </p>
+
+          <div class="admin-grid admin-grid--2">
+            <label class="field">
+              <span>Заголовок блока (H2)</span>
+              <input type="text" name="reviews.heading" placeholder="What families say" />
+            </label>
+            <label class="field">
+              <span>Подзаголовок (можно оставить пустым)</span>
+              <input type="text" name="reviews.subtitle" placeholder="Real stories from tables around the world." />
+            </label>
+          </div>
+
+          <div id="reviews-list" class="reviews-repeater"></div>
+
+          <div class="admin-inline-actions">
+            <button type="button" id="btn-add-review" class="adm-btn adm-btn--outline">+ Добавить отзыв</button>
+          </div>
+        </section>
+
+        <!-- 7. SEO & GEO -->
+        <section class="admin-card">
+          <h2 class="admin-card__title">7. SEO и GEO (поисковики и ИИ-поиск)</h2>
           <div class="admin-grid admin-grid--2">
             <label class="field">
               <span>Meta Title (до 60 символов)</span>
@@ -482,24 +510,111 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     cur[parts[parts.length - 1]] = value;
   }
 
+  const reviewsListEl = document.getElementById('reviews-list');
+
+  function createReviewRow(item = { author: '', badge: 'Verified Amazon Buyer', rating: 5, text: '' }) {
+    if (!reviewsListEl) return;
+    const row = document.createElement('div');
+    row.className = 'review-editor-row';
+    row.innerHTML = `
+      <div class="review-editor-row__top">
+        <label class="field">
+          <span>Имя автора</span>
+          <input type="text" data-rev="author" placeholder="Elena T., San Francisco" />
+        </label>
+        <label class="field">
+          <span>Подпись / источник</span>
+          <input type="text" data-rev="badge" placeholder="Verified Amazon Buyer" />
+        </label>
+        <label class="field">
+          <span>Оценка</span>
+          <select data-rev="rating">
+            <option value="5">★★★★★ (5)</option>
+            <option value="4">★★★★☆ (4)</option>
+            <option value="3">★★★☆☆ (3)</option>
+            <option value="2">★★☆☆☆ (2)</option>
+            <option value="1">★☆☆☆☆ (1)</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">
+        <span>Текст отзыва</span>
+        <textarea rows="2" data-rev="text" placeholder="Our kids and grandma played four rounds right away..."></textarea>
+      </label>
+      <div class="review-editor-row__foot">
+        <button type="button" class="adm-btn adm-btn--ghost adm-btn--danger" data-rev-remove>Удалить отзыв</button>
+      </div>
+    `;
+
+    row.querySelector('[data-rev="author"]').value = item.author || '';
+    row.querySelector('[data-rev="badge"]').value = item.badge || '';
+    row.querySelector('[data-rev="rating"]').value = String(item.rating || 5);
+    row.querySelector('[data-rev="text"]').value = item.text || '';
+
+    row.querySelector('[data-rev-remove]')?.addEventListener('click', () => {
+      row.remove();
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(readFormData()));
+    });
+
+    reviewsListEl.appendChild(row);
+  }
+
+  function renderReviewsEditor(items) {
+    if (!reviewsListEl) return;
+    reviewsListEl.innerHTML = '';
+    if (Array.isArray(items)) {
+      items.forEach((it) => createReviewRow(it));
+    }
+  }
+
+  document.getElementById('btn-add-review')?.addEventListener('click', () => {
+    createReviewRow();
+    const enabledBox = form?.querySelector('[name="reviews.enabled"]');
+    if (enabledBox) enabledBox.checked = true;
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(readFormData()));
+  });
+
   function populateForm(data) {
     if (!form) return;
     form.querySelectorAll('[name]').forEach((input) => {
       const val = getByPath(data, input.name);
-      input.value = val != null ? String(val) : '';
+      if (input.type === 'checkbox') {
+        input.checked = Boolean(val);
+      } else {
+        input.value = val != null ? String(val) : '';
+      }
     });
+    renderReviewsEditor(data.reviews?.items || []);
   }
 
   function readFormData() {
     const data = JSON.parse(JSON.stringify(initialContent));
     if (!form) return data;
     form.querySelectorAll('[name]').forEach((input) => {
-      let val = input.value;
-      if (input.type === 'number') {
-        val = Number(val) || 0;
+      let val;
+      if (input.type === 'checkbox') {
+        val = Boolean(input.checked);
+      } else if (input.type === 'number') {
+        val = Number(input.value) || 0;
+      } else {
+        val = input.value;
       }
       setByPath(data, input.name, val);
     });
+
+    const items = [];
+    reviewsListEl?.querySelectorAll('.review-editor-row').forEach((row) => {
+      const author = row.querySelector('[data-rev="author"]')?.value?.trim() || '';
+      const badge = row.querySelector('[data-rev="badge"]')?.value?.trim() || '';
+      const rating = Number(row.querySelector('[data-rev="rating"]')?.value) || 5;
+      const text = row.querySelector('[data-rev="text"]')?.value?.trim() || '';
+      if (author || text) {
+        items.push({ author, badge, rating, text });
+      }
+    });
+    if (!data.reviews) data.reviews = {};
+    data.reviews.items = items;
+
     return data;
   }
 
@@ -536,10 +651,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     populateForm(initialContent);
   }
 
-  // Save draft automatically on any input
-  form?.addEventListener('input', () => {
+  // Save draft automatically on any input or checkbox/select change
+  const saveDraft = () => {
     localStorage.setItem(DRAFT_KEY, JSON.stringify(readFormData()));
-  });
+  };
+  form?.addEventListener('input', saveDraft);
+  form?.addEventListener('change', saveDraft);
 
   // Preview on live site
   document.getElementById('btn-preview')?.addEventListener('click', () => {
@@ -983,6 +1100,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   .field input,
+  .field select,
   .field textarea {
     width: 100%;
     padding: 0.62rem 0.78rem;
@@ -997,10 +1115,76 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   .field input:focus,
+  .field select:focus,
   .field textarea:focus {
     outline: none;
     border-color: var(--bg-royal);
     box-shadow: 0 0 0 3px rgba(23, 60, 145, 0.12);
+  }
+
+  .admin-card__head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .toggle-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: #f4f7fc;
+    border: 1px solid rgba(16, 42, 81, 0.12);
+  }
+
+  .toggle-field input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--bg-royal);
+  }
+
+  .reviews-repeater {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    margin-top: 1rem;
+  }
+
+  :global(.review-editor-row) {
+    background: #f8fafd;
+    border: 1.5px solid rgba(16, 42, 81, 0.12);
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  :global(.review-editor-row__top) {
+    display: grid;
+    grid-template-columns: 1.1fr 1.1fr 0.8fr;
+    gap: 0.85rem;
+  }
+
+  :global(.review-editor-row__foot) {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  :global(.adm-btn--danger) {
+    color: #a92b1a;
+  }
+
+  :global(.adm-btn--danger:hover) {
+    background: #fdecec;
+    color: #8f1d14;
   }
 
   .admin-divider {
@@ -1021,7 +1205,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   @media (max-width: 820px) {
     .admin-grid--2,
     .admin-grid--3,
-    .admin-grid--4 {
+    .admin-grid--4,
+    :global(.review-editor-row__top) {
       grid-template-columns: minmax(0, 1fr);
     }
   }

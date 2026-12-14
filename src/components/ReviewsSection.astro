@@ -1,0 +1,205 @@
+---
+export interface ReviewItem {
+  author: string;
+  badge?: string;
+  rating?: number;
+  text: string;
+}
+
+interface Props {
+  reviews?: {
+    enabled?: boolean;
+    heading?: string;
+    subtitle?: string;
+    items?: ReviewItem[];
+  };
+}
+
+const {
+  reviews = {
+    enabled: true,
+    heading: 'What families say',
+    subtitle: 'Real stories from tables around the world.',
+    items: [],
+  },
+} = Astro.props;
+
+const validItems =
+  reviews.enabled !== false && Array.isArray(reviews.items)
+    ? reviews.items.filter((item) => item?.text?.trim() && item?.author?.trim())
+    : [];
+
+const isVisible = validItems.length > 0;
+---
+
+<section
+  id="reviews"
+  class="reviews-section"
+  aria-labelledby="reviews-heading"
+  hidden={!isVisible}
+>
+  <div class="container reviews-inner">
+    <header class="reviews-head">
+      <h2 id="reviews-heading" class="reviews-heading" data-cms="reviews.heading">
+        {reviews.heading || 'What families say'}
+      </h2>
+      <p
+        id="reviews-subtitle"
+        class="reviews-subtitle"
+        data-cms="reviews.subtitle"
+        hidden={!reviews.subtitle?.trim()}
+      >
+        {reviews.subtitle}
+      </p>
+    </header>
+
+    <div
+      id="reviews-grid"
+      class="reviews-grid"
+      data-count={String(validItems.length)}
+    >
+      {validItems.map((item) => {
+        const stars = Math.max(1, Math.min(5, Math.round(Number(item.rating) || 5)));
+        return (
+          <article class="review-card">
+            <div class="review-stars" aria-label={`${stars} out of 5 stars`}>
+              {'★★★★★'.slice(0, stars)}
+              {stars < 5 && <span class="review-stars--muted">{'★★★★★'.slice(0, 5 - stars)}</span>}
+            </div>
+            <blockquote class="review-quote">“{item.text}”</blockquote>
+            <footer class="review-meta">
+              <strong class="review-author">{item.author}</strong>
+              {item.badge?.trim() && <span class="review-badge">{item.badge}</span>}
+            </footer>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews-section {
+    background-color: var(--bg-ice);
+    color: var(--ink);
+    padding-block: clamp(4.25rem, 6.5vw, 5.75rem);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .reviews-section[hidden] {
+    display: none;
+  }
+
+  .reviews-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .reviews-head {
+    text-align: center;
+    margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  }
+
+  .reviews-heading {
+    color: var(--bg-royal);
+    font-size: var(--text-h2);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.75rem;
+  }
+
+  .reviews-subtitle {
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    font-weight: 500;
+    color: var(--ink-muted);
+    max-width: 48ch;
+    margin-inline: auto;
+  }
+
+  .reviews-subtitle[hidden] {
+    display: none;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+    width: 100%;
+    max-width: 1180px;
+  }
+
+  .reviews-grid[data-count='1'] {
+    grid-template-columns: minmax(0, 620px);
+    justify-content: center;
+  }
+
+  .reviews-grid[data-count='2'] {
+    grid-template-columns: repeat(2, minmax(0, 480px));
+    justify-content: center;
+  }
+
+  :global(.review-card) {
+    background: #ffffff;
+    border: 1.5px solid rgba(16, 42, 81, 0.1);
+    border-radius: 12px;
+    padding: 1.75rem 1.65rem;
+    box-shadow: 0 12px 28px -12px rgba(16, 42, 81, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  :global(.review-stars) {
+    color: #e39d12;
+    font-size: 1.15rem;
+    letter-spacing: 0.1em;
+    line-height: 1;
+  }
+
+  :global(.review-stars--muted) {
+    color: rgba(16, 42, 81, 0.18);
+  }
+
+  :global(.review-quote) {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--ink);
+    flex: 1;
+  }
+
+  :global(.review-meta) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(16, 42, 81, 0.08);
+  }
+
+  :global(.review-author) {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  :global(.review-badge) {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--bg-royal);
+    background: var(--bg-gold-soft);
+    border: 1px solid rgba(205, 143, 36, 0.35);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  @media (max-width: 960px) {
+    .reviews-grid,
+    .reviews-grid[data-count='2'] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
