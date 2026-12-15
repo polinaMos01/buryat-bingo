@@ -865,8 +865,8 @@ export function initUnbox3D(): void {
 
   // Responsive framing state (Hero: big & higher on the right -> Scroll: centered full unboxing showcase)
   let isDesktopView = window.innerWidth > 720;
-  let desktopStartOrbitX = 1.48;
-  let desktopStartCamZ = 8.3;
+  let desktopStartOrbitX = 1.74;
+  let desktopStartCamZ = 8.6;
   let desktopEndCamZ = 9.4;
   let mobileStartCamZ = 7.4;
   let mobileEndCamZ = 11.4;
@@ -880,12 +880,12 @@ export function initUnbox3D(): void {
     const centerT = easeInOutCubic(clamp01((p - 0.04) / 0.42));
 
     if (isDesktopView) {
-      // Start upright & aligned vertically with Hero copy; glide cleanly to center when laying flat & opening
+      // Start upright & clearly separated to the right of Hero text; glide cleanly to center when laying flat & opening
       orbitGroup.position.x = THREE.MathUtils.lerp(desktopStartOrbitX, -0.52, centerT);
       orbitGroup.position.y = THREE.MathUtils.lerp(-0.14, -0.62, centerT);
       camera.position.z = THREE.MathUtils.lerp(desktopStartCamZ, desktopEndCamZ, centerT);
       camera.position.y = THREE.MathUtils.lerp(1.15, 2.85, centerT);
-      camera.lookAt(THREE.MathUtils.lerp(0.32, 0, centerT), THREE.MathUtils.lerp(0.18, 0.56, centerT), 0);
+      camera.lookAt(THREE.MathUtils.lerp(0.24, 0, centerT), THREE.MathUtils.lerp(0.18, 0.56, centerT), 0);
 
       // Softly fade & glide the left Hero text out of the way so the centered 3D unboxing owns the full viewport
       if (heroCopyBlock) {
@@ -911,11 +911,11 @@ export function initUnbox3D(): void {
 
     const idleFloat = prefersReducedMotion ? 0 : Math.sin(tSec * 1.25) * 0.04;
     // Gentle pendulum sway around the vertical axis while standing closed
-    const gentleRockY = prefersReducedMotion || isDragging ? 0 : Math.sin(tSec * 1.05) * 0.16 * (1 - openT);
+    const gentleRockY = prefersReducedMotion || isDragging ? 0 : Math.sin(tSec * 1.05) * 0.11 * (1 - openT);
 
-    // Closed Hero pose: upright (tiltX = 1.02 rad ~58deg) leaned 16.5deg right (tiltZ = -0.29 rad) showing bottom edge slightly
+    // Closed Hero pose: upright leaned ~16.5deg right showing bottom edge slightly
     // On scroll: smoothly lays flat onto the table while leveling right-tilt -> opens lid & fans out pieces
-    const spinY = THREE.MathUtils.lerp(-0.14, 0.04, turnT);
+    const spinY = THREE.MathUtils.lerp(-0.1, 0.04, turnT);
     const tiltX = THREE.MathUtils.lerp(0.96, 0.48, turnT) + openT * 0.04 - exploreT * 0.12;
     const tiltZ = -0.29 * (1 - turnT);
 
@@ -1009,9 +1009,9 @@ export function initUnbox3D(): void {
     isDesktopView = window.innerWidth > 720;
     if (isDesktopView) {
       const narrowFactor = clamp01((1.65 - camera.aspect) / 0.55);
-      desktopStartOrbitX = 1.48 - narrowFactor * 0.16;
-      desktopStartCamZ = 8.3 + narrowFactor * 1.4;
-      desktopEndCamZ = 9.4 + narrowFactor * 1.6;
+      desktopStartOrbitX = 1.74 + narrowFactor * 0.16;
+      desktopStartCamZ = 8.6 + narrowFactor * 1.9;
+      desktopEndCamZ = 9.4 + narrowFactor * 1.8;
     } else {
       // Canvas uses 4:3 / landscape ratio so closed upright box fills width cleanly and open unboxing never clips
       mobileStartCamZ = camera.aspect >= 1.55 ? 7.4 : 8.2 / Math.max(camera.aspect / 1.33, 0.9);
