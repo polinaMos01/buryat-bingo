@@ -20,7 +20,14 @@ export function applyCmsData(data: Record<string, any>): void {
     if (!key) return;
     const val = getByPath(data, key);
     if (typeof val === 'string') {
-      el.textContent = val;
+      if (key === 'footer.copyright') {
+        el.innerHTML = escapeHtml(val).replace(
+          /AltanWay\s+LLC/i,
+          '<a href="https://altanway.com" target="_blank" rel="noopener noreferrer" class="footer-credit-link">$&</a>'
+        );
+      } else {
+        el.textContent = val;
+      }
     }
   });
 
