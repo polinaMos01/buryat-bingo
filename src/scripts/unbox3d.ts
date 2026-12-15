@@ -880,12 +880,12 @@ export function initUnbox3D(): void {
     const centerT = easeInOutCubic(clamp01((p - 0.04) / 0.42));
 
     if (isDesktopView) {
-      // Start upright & prominent on the right; glide cleanly to center when laying flat & opening
+      // Start upright & aligned vertically with Hero copy; glide cleanly to center when laying flat & opening
       orbitGroup.position.x = THREE.MathUtils.lerp(desktopStartOrbitX, -0.52, centerT);
-      orbitGroup.position.y = THREE.MathUtils.lerp(0.08, -0.62, centerT);
+      orbitGroup.position.y = THREE.MathUtils.lerp(-0.14, -0.62, centerT);
       camera.position.z = THREE.MathUtils.lerp(desktopStartCamZ, desktopEndCamZ, centerT);
       camera.position.y = THREE.MathUtils.lerp(1.15, 2.85, centerT);
-      camera.lookAt(THREE.MathUtils.lerp(0.32, 0, centerT), THREE.MathUtils.lerp(0.14, 0.56, centerT), 0);
+      camera.lookAt(THREE.MathUtils.lerp(0.32, 0, centerT), THREE.MathUtils.lerp(0.18, 0.56, centerT), 0);
 
       // Softly fade & glide the left Hero text out of the way so the centered 3D unboxing owns the full viewport
       if (heroCopyBlock) {

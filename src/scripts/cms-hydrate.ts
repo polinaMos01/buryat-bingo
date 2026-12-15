@@ -34,7 +34,28 @@ export function applyCmsData(data: Record<string, any>): void {
     }
   });
 
-  // Optional footer contacts bar
+  // Dedicated Footer Instagram & YouTube social buttons
+  const igBtn = document.querySelector<HTMLAnchorElement>('[data-cms-social="instagram"]');
+  if (igBtn && data.contacts) {
+    const ig = (data.contacts.instagram || '').trim();
+    igBtn.href = ig
+      ? ig.startsWith('http')
+        ? ig
+        : `https://instagram.com/${ig.replace(/^@/, '')}`
+      : 'https://www.instagram.com/';
+  }
+
+  const ytBtn = document.querySelector<HTMLAnchorElement>('[data-cms-social="youtube"]');
+  if (ytBtn && data.contacts) {
+    const yt = (data.contacts.youtube || '').trim();
+    ytBtn.href = yt
+      ? yt.startsWith('http')
+        ? yt
+        : `https://www.youtube.com/@${yt.replace(/^@/, '')}`
+      : 'https://www.youtube.com/';
+  }
+
+  // Optional extra footer contacts bar (email, phone, telegram)
   const contactsWrap = document.getElementById('footer-contacts-row');
   if (contactsWrap && data.contacts) {
     const c = data.contacts as Record<string, string>;
@@ -47,11 +68,6 @@ export function applyCmsData(data: Record<string, any>): void {
       const phone = c.phone.trim();
       const tel = phone.replace(/[^\d+]/g, '');
       items.push(`<a href="tel:${escapeHtml(tel)}" class="footer-contact-link">${escapeHtml(phone)}</a>`);
-    }
-    if (c.instagram?.trim()) {
-      const ig = c.instagram.trim();
-      const href = ig.startsWith('http') ? ig : `https://instagram.com/${ig.replace(/^@/, '')}`;
-      items.push(`<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="footer-contact-link">Instagram</a>`);
     }
     if (c.telegram?.trim()) {
       const tg = c.telegram.trim();

@@ -69,6 +69,7 @@ const { product } = Astro.props;
       priceFormatted={siteContent.pricing.priceFormatted}
       currency={siteContent.pricing.currency}
       heading={siteContent.order.heading}
+      subtitle={siteContent.order.subtitle}
       description={product.purchase.description}
       addToCartLabel={product.purchase.addToCartLabel}
       amazonLabel={siteContent.order.amazonLabel}
@@ -91,6 +92,7 @@ const { product } = Astro.props;
 
   <Footer
     brandName={siteContent.brand.name}
+    copyright={siteContent.footer.copyright}
     credits={siteContent.footer.credits}
     backToTopLabel={siteContent.footer.backToTopLabel}
     contacts={siteContent.contacts}

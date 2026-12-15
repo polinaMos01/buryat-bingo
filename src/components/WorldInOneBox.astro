@@ -164,17 +164,19 @@ const {
 
   .cluster-visual {
     position: relative;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
     width: 100%;
-    height: 360px;
-    margin-bottom: 1.5rem;
+    height: 390px;
+    padding-bottom: 16px;
+    margin-bottom: 2.15rem;
   }
 
   /* Distinctly darker deep-navy oval beneath each visual cluster on the royal blue surface */
   .cluster-shadow {
     position: absolute;
-    bottom: 6px;
+    bottom: 2px;
     width: 90%;
     height: 82px;
     border-radius: 50%;
@@ -182,12 +184,14 @@ const {
     pointer-events: none;
   }
 
-  /* 64 picture cards — enlarged ~2x visual area, 4 staggered rows */
+  /* 64 picture cards — scaled -30% relative to earlier oversized cluster */
   .cards-stack {
     position: relative;
     z-index: 1;
     width: 344px;
     height: 324px;
+    transform: scale(0.72);
+    transform-origin: center bottom;
   }
 
   .cs {
@@ -221,12 +225,14 @@ const {
   .world-cluster:hover .cs-f-2 { transform: translateY(-6px); }
   .world-cluster:hover .cs-f-3 { transform: rotate(16deg) translate(5px, -4px); }
 
-  /* 12 bingo boards — enlarged ~2x visual area, 4-board fan */
+  /* 12 bingo boards — enlarged +30% cleanly with bottom spacing */
   .boards-stack {
     position: relative;
     z-index: 1;
     width: 364px;
     height: 332px;
+    transform: scale(1.16);
+    transform-origin: center bottom;
   }
 
   .bs {
@@ -247,12 +253,14 @@ const {
   .world-cluster:hover .bs-2 { transform: rotate(-10deg) translateX(-5px) scale(0.97); }
   .world-cluster:hover .bs-1 { transform: rotate(9deg) translate(5px, -4px); }
 
-  /* 100 tokens — enlarged ~2x scatter of 15 Soyombo chips */
+  /* 100 tokens — scaled -30% */
   .tokens-scatter {
     position: relative;
     z-index: 1;
     width: 332px;
     height: 256px;
+    transform: scale(0.72);
+    transform-origin: center bottom;
   }
 
   .ts {
@@ -295,21 +303,21 @@ const {
 
   .cluster-num {
     font-family: var(--font-display);
-    font-size: clamp(2.85rem, 3.8vw, 3.55rem);
+    font-size: clamp(2.5rem, 3.6vw, 3.25rem);
     font-weight: 900;
     line-height: 1;
     color: #ffffff;
   }
 
   .cluster-unit {
-    font-size: clamp(1.18rem, 1.5vw, 1.38rem);
+    font-size: clamp(1.25rem, 1.75vw, 1.5625rem);
     font-weight: 700;
     color: #ffffff;
   }
 
   .cluster-note {
-    font-size: 1.08rem;
-    font-weight: 500;
+    font-size: 1.125rem;
+    font-weight: 400;
     color: rgba(255, 255, 255, 0.9);
     max-width: 28ch;
     line-height: 1.48;
@@ -317,21 +325,26 @@ const {
 
   .world-footnote {
     margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
-    font-size: 1.05rem;
-    font-weight: 500;
+    font-size: 1.125rem;
+    font-weight: 400;
     color: rgba(255, 255, 255, 0.88);
   }
 
   @media (max-width: 1120px) {
-    .cards-stack,
-    .boards-stack,
+    .cards-stack {
+      transform: scale(0.62);
+    }
+
+    .boards-stack {
+      transform: scale(1.02);
+    }
+
     .tokens-scatter {
-      transform: scale(0.84);
-      transform-origin: center center;
+      transform: scale(0.62);
     }
 
     .cluster-visual {
-      height: 310px;
+      height: 345px;
     }
   }
 
@@ -341,14 +354,20 @@ const {
       gap: 2.75rem;
     }
 
-    .cards-stack,
-    .boards-stack,
+    .cards-stack {
+      transform: scale(0.68);
+    }
+
+    .boards-stack {
+      transform: scale(0.96);
+    }
+
     .tokens-scatter {
-      transform: scale(0.92);
+      transform: scale(0.68);
     }
 
     .cluster-visual {
-      height: 320px;
+      height: 335px;
     }
   }
 </style>

@@ -5,6 +5,7 @@ interface Props {
   priceFormatted: string;
   currency?: string;
   heading?: string;
+  subtitle?: string;
   description: string;
   addToCartLabel: string;
   amazonLabel: string;
@@ -20,12 +21,10 @@ const {
   name,
   edition,
   priceFormatted,
-  currency = 'USD',
   heading = 'Order now',
+  subtitle = 'Play with family and friends',
   amazonLabel,
   amazonUrl,
-  giftLabel = 'Make a gift',
-  giftUrl = amazonUrl,
   boxImage,
 } = Astro.props;
 ---
@@ -50,28 +49,30 @@ const {
       </div>
     </div>
 
-    <!-- Right: Clean ORDER NOW block per client markup -->
+    <!-- Right: ORDER NOW + Play with family and friends + [Buy on Amazon ↗] [$64.00] -->
     <div class="purchase-info">
       <h2 id="purchase-heading" class="purchase-title" data-cms="order.heading">
         {heading}
       </h2>
 
-      <div class="purchase-price-row">
-        <span class="purchase-price" data-cms="pricing.priceFormatted">{priceFormatted}</span>
-        <span class="purchase-edition" data-cms="pricing.currency">{currency}</span>
-      </div>
+      <p class="purchase-subtitle" data-cms="order.subtitle">
+        {subtitle}
+      </p>
 
       <div class="purchase-actions">
         <a
           href={amazonUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-royal"
+          class="btn btn-royal purchase-cta"
           data-cms="order.amazonLabel"
           data-cms-href="links.amazonUrl"
         >
           {amazonLabel}
         </a>
+        <span class="purchase-price-pill" data-cms="pricing.priceFormatted" aria-label={`Price ${priceFormatted}`}>
+          {priceFormatted}
+        </span>
       </div>
     </div>
   </div>
@@ -192,71 +193,45 @@ const {
     color: var(--accent-red);
   }
 
-  .purchase-desc {
-    margin-top: 1.25rem;
-    font-size: 1rem;
-    line-height: 1.62;
-    color: var(--ink);
-    opacity: 0.86;
-    max-width: 40ch;
-  }
-
-  .purchase-price-row {
-    display: flex;
-    align-items: baseline;
-    gap: 0.65rem;
-    margin-top: 1.5rem;
-  }
-
-  .purchase-price {
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: clamp(1.75rem, 2.5vw, 2.15rem);
-    line-height: 1;
-    color: var(--ink);
-  }
-
-  .purchase-edition {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--ink);
-    opacity: 0.68;
+  .purchase-subtitle {
+    margin-top: 0.9rem;
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.54;
+    color: var(--ink-muted);
+    max-width: 38ch;
   }
 
   .purchase-actions {
     display: flex;
     flex-wrap: nowrap;
     align-items: stretch;
-    gap: 0.85rem;
-    margin-top: 1.4rem;
+    gap: 0.75rem;
+    margin-top: 1.45rem;
   }
 
-  .purchase-actions :global(.btn) {
-    height: 48px;
-    min-height: 48px;
-    padding-block: 0;
+  .purchase-cta {
+    width: auto;
+    min-height: 52px;
+    padding-inline: 1.85rem;
+    font-size: 1rem;
+    white-space: nowrap;
   }
 
-  .purchase-actions :global(.btn-outline-dark) {
-    box-shadow: 0 4px 0 rgba(16, 42, 81, 0.14);
-  }
-
-  .purchase-actions :global(.btn-outline-dark:hover) {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 0 rgba(16, 42, 81, 0.18);
-  }
-
-  .purchase-actions :global(.btn-outline-dark:active) {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 rgba(16, 42, 81, 0.14);
-  }
-
-  .purchase-age {
-    margin-top: 1rem;
-    font-size: 0.78rem;
-    font-weight: 500;
+  .purchase-price-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 700;
     color: var(--ink);
-    opacity: 0.62;
+    padding: 0 1.25rem;
+    border-radius: var(--radius-btn);
+    background: #ffffff;
+    border: 1.5px solid rgba(205, 143, 36, 0.48);
+    white-space: nowrap;
   }
 
   @media (max-width: 900px) {
@@ -271,21 +246,6 @@ const {
 
     .still-card--front {
       right: 68px;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .purchase-actions {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      width: 100%;
-      gap: 0.65rem;
-    }
-
-    .purchase-actions :global(.btn) {
-      width: 100%;
-      padding-inline: 0.75rem;
-      font-size: 0.88rem;
     }
   }
 </style>

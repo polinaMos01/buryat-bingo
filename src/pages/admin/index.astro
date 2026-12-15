@@ -106,8 +106,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               <input type="text" name="contacts.phone" placeholder="+1 (555) 123-4567" />
             </label>
             <label class="field">
-              <span>Instagram (@username или ссылка)</span>
-              <input type="text" name="contacts.instagram" placeholder="@buryatbingo" />
+              <span>Instagram (для кнопки в подвале)</span>
+              <input type="text" name="contacts.instagram" placeholder="https://instagram.com/..." />
+            </label>
+            <label class="field">
+              <span>YouTube (для кнопки в подвале)</span>
+              <input type="text" name="contacts.youtube" placeholder="https://youtube.com/@..." />
             </label>
             <label class="field">
               <span>Telegram (@username или ссылка)</span>
@@ -118,7 +122,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               <input type="url" name="contacts.website" placeholder="https://www.altanbingo.com/buryat" />
             </label>
             <label class="field">
-              <span>Подпись копирайта в подвале</span>
+              <span>Копирайт (строка 1 в подвале)</span>
+              <input type="text" name="footer.copyright" />
+            </label>
+            <label class="field">
+              <span>Создатель (строка 2 в подвале)</span>
               <input type="text" name="footer.credits" />
             </label>
           </div>
@@ -296,10 +304,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
           <hr class="admin-divider" />
 
-          <div class="admin-grid admin-grid--2">
+          <div class="admin-grid admin-grid--3">
             <label class="field">
               <span>Order now — заголовок (H2)</span>
               <input type="text" name="order.heading" />
+            </label>
+            <label class="field">
+              <span>Order now — подзаголовок</span>
+              <input type="text" name="order.subtitle" placeholder="Play with family and friends" />
             </label>
             <label class="field">
               <span>Кнопка Amazon</span>

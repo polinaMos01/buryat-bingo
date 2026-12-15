@@ -25,6 +25,10 @@ if (siteContent.contacts?.instagram?.trim()) {
   const ig = siteContent.contacts.instagram.trim();
   sameAs.push(ig.startsWith('http') ? ig : `https://instagram.com/${ig.replace(/^@/, '')}`);
 }
+if ((siteContent.contacts as Record<string, string>)?.youtube?.trim()) {
+  const yt = (siteContent.contacts as Record<string, string>).youtube.trim();
+  sameAs.push(yt.startsWith('http') ? yt : `https://www.youtube.com/@${yt.replace(/^@/, '')}`);
+}
 if (siteContent.contacts?.telegram?.trim()) {
   const tg = siteContent.contacts.telegram.trim();
   sameAs.push(tg.startsWith('http') ? tg : `https://t.me/${tg.replace(/^@/, '')}`);

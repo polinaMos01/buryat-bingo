@@ -40,11 +40,6 @@ const {
 ---
 
 <section id="hero-unbox-section" class="hero-figma" aria-labelledby="hero-heading">
-  <div
-    class="hero-ornament-bg"
-    style="background-image: url('./images/ulzy-gold.png');"
-    aria-hidden="true"
-  ></div>
   <div class="hero-bg-glow" aria-hidden="true"></div>
 
   <!-- Full-bleed frameless 3D WebGL stage spanning 100% of Hero so the box, open lid, boards & cards never clip -->
@@ -96,31 +91,17 @@ const {
 </script>
 
 <style>
-  /* Full-screen interactive 3D unboxing Hero on crisp white with subtle Buryat ornament lattice */
+  /* Full-screen interactive 3D unboxing Hero on clean crisp white, balanced vertical spacing */
   .hero-figma {
     position: relative;
     min-height: min(calc(100svh - 92px), 780px);
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     background: var(--bg-white);
     color: var(--ink);
-    padding-top: clamp(1.35rem, 3.8vh, 2.75rem);
-    padding-bottom: clamp(1.5rem, 3.5vh, 2.5rem);
+    padding-top: clamp(2.5rem, 6vh, 4.25rem);
+    padding-bottom: clamp(2.25rem, 5vh, 3.75rem);
     overflow: hidden;
-  }
-
-  /* Translucent golden Ulzy print pattern from client PNG (15% opacity across Hero backdrop) */
-  .hero-ornament-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.15;
-    background-repeat: repeat;
-    background-size: 168px auto;
-    background-position: center;
-    -webkit-mask-image: radial-gradient(ellipse 90% 86% at 55% 48%, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, 0) 94%);
-    mask-image: radial-gradient(ellipse 90% 86% at 55% 48%, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, 0) 94%);
   }
 
   .hero-bg-glow {
@@ -193,8 +174,8 @@ const {
 
   .hero-desc {
     color: var(--ink-muted);
-    font-size: clamp(1.05rem, 1.22vw, 1.18rem);
-    font-weight: 500;
+    font-size: 1.125rem;
+    font-weight: 400;
     line-height: 1.54;
     max-width: 39ch;
     margin-bottom: clamp(1.25rem, 2.4vh, 1.8rem);

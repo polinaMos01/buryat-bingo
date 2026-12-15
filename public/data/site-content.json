@@ -25,11 +25,12 @@
     "email": "",
     "phone": "",
     "instagram": "",
+    "youtube": "",
     "telegram": "",
     "website": "https://www.altanbingo.com/buryat"
   },
   "nav": {
-    "insideLabel": "Inside",
+    "insideLabel": "Inside the box",
     "howToPlayLabel": "How to play",
     "getGameLabel": "Buy"
   },
@@ -72,6 +73,7 @@
   },
   "order": {
     "heading": "Order now",
+    "subtitle": "Play with family and friends",
     "amazonLabel": "Buy on Amazon ↗",
     "giftLabel": "Make a gift"
   },
@@ -95,7 +97,8 @@
     "manualUrls": []
   },
   "footer": {
-    "credits": "Created by Vlad Balburov · Published by AltanWay LLC",
+    "copyright": "© 2026 AltanWay LLC. All rights reserved.",
+    "credits": "Buryat Bingo created by Vlad Balburov",
     "backToTopLabel": "Back to top ↑"
   }
 }
