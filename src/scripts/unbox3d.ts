@@ -846,6 +846,34 @@ export function initUnbox3D(): void {
   let lastX = 0;
   let lastY = 0;
   let clock = 0;
+  const MIN_ZOOM = 1.0;
+  const MAX_ZOOM = 1.5; // +50% max zoom on the open box
+  let targetZoom = 1.0;
+  let smoothZoom = 1.0;
+  let canZoomNow = false;
+  const activePointers = new Map<number, { x: number; y: number }>();
+  let pinchStartDist = 0;
+  let pinchStartZoom = 1.0;
+
+  const zoomControls = document.getElementById('unbox-zoom-controls');
+  const zoomInBtn = document.getElementById('unbox-zoom-in') as HTMLButtonElement | null;
+  const zoomOutBtn = document.getElementById('unbox-zoom-out') as HTMLButtonElement | null;
+  const zoomResetBtn = document.getElementById('unbox-zoom-reset') as HTMLButtonElement | null;
+
+  const clampZoom = (z: number) => Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, z));
+
+  function updateZoomUI(isOpen: boolean): void {
+    canZoomNow = isOpen;
+    if (zoomControls) {
+      zoomControls.classList.toggle('is-visible', isOpen);
+      zoomControls.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    }
+    if (zoomInBtn) zoomInBtn.disabled = targetZoom >= MAX_ZOOM - 0.01;
+    if (zoomOutBtn) zoomOutBtn.disabled = targetZoom <= MIN_ZOOM + 0.01;
+    if (zoomResetBtn) {
+      zoomResetBtn.textContent = `${Math.round(targetZoom * 100)}%`;
+    }
+  }
 
   const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
   const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -879,13 +907,22 @@ export function initUnbox3D(): void {
     // Smooth hero-to-centerstage choreography
     const centerT = easeInOutCubic(clamp01((p - 0.04) / 0.42));
 
+    const zoomOpenBlend = clamp01((openT - 0.12) / 0.22);
+    const effectiveZoom = 1 + (smoothZoom - 1) * zoomOpenBlend;
+
+    let lookX = 0;
+    let lookY = 0.18;
+    let baseCamY = 1.15;
+    let baseCamZ = desktopStartCamZ;
+
     if (isDesktopView) {
       // Start upright & clearly separated to the right of Hero text; glide cleanly to center when laying flat & opening
       orbitGroup.position.x = THREE.MathUtils.lerp(desktopStartOrbitX, -0.52, centerT);
       orbitGroup.position.y = THREE.MathUtils.lerp(-0.14, -0.62, centerT);
-      camera.position.z = THREE.MathUtils.lerp(desktopStartCamZ, desktopEndCamZ, centerT);
-      camera.position.y = THREE.MathUtils.lerp(1.15, 2.85, centerT);
-      camera.lookAt(THREE.MathUtils.lerp(0.24, 0, centerT), THREE.MathUtils.lerp(0.18, 0.56, centerT), 0);
+      baseCamZ = THREE.MathUtils.lerp(desktopStartCamZ, desktopEndCamZ, centerT);
+      baseCamY = THREE.MathUtils.lerp(1.15, 2.85, centerT);
+      lookX = THREE.MathUtils.lerp(0.24, 0, centerT);
+      lookY = THREE.MathUtils.lerp(0.18, 0.56, centerT);
 
       // Softly fade & glide the left Hero text out of the way so the centered 3D unboxing owns the full viewport
       if (heroCopyBlock) {
@@ -898,15 +935,29 @@ export function initUnbox3D(): void {
       // Mobile framing: closed upright box fills stage cleanly; zooms smoothly out on scroll to fit open lid + flying pieces
       orbitGroup.position.x = THREE.MathUtils.lerp(0.05, -0.52, centerT);
       orbitGroup.position.y = THREE.MathUtils.lerp(0.12, -0.78, centerT);
-      camera.position.z = THREE.MathUtils.lerp(mobileStartCamZ, mobileEndCamZ, centerT);
-      camera.position.y = THREE.MathUtils.lerp(1.45, 3.05, centerT);
-      camera.lookAt(THREE.MathUtils.lerp(0, -0.12, centerT), THREE.MathUtils.lerp(0.12, 0.52, centerT), 0);
+      baseCamZ = THREE.MathUtils.lerp(mobileStartCamZ, mobileEndCamZ, centerT);
+      baseCamY = THREE.MathUtils.lerp(1.45, 3.05, centerT);
+      lookX = THREE.MathUtils.lerp(0, -0.12, centerT);
+      lookY = THREE.MathUtils.lerp(0.12, 0.52, centerT);
 
       if (heroCopyBlock) {
         heroCopyBlock.style.opacity = '1';
         heroCopyBlock.style.transform = 'none';
         heroCopyBlock.style.pointerEvents = 'auto';
       }
+    }
+
+    camera.position.x = lookX + (0 - lookX) / effectiveZoom;
+    camera.position.y = lookY + (baseCamY - lookY) / effectiveZoom;
+    camera.position.z = baseCamZ / effectiveZoom;
+    camera.lookAt(lookX, lookY, 0);
+
+    const openForZoom = openT > 0.15;
+    if (!openForZoom && targetZoom !== MIN_ZOOM) {
+      targetZoom = MIN_ZOOM;
+    }
+    if (openForZoom !== canZoomNow) {
+      updateZoomUI(openForZoom);
     }
 
     const idleFloat = prefersReducedMotion ? 0 : Math.sin(tSec * 1.25) * 0.04;
@@ -994,6 +1045,7 @@ export function initUnbox3D(): void {
     smoothHoverX += (targetHoverX - smoothHoverX) * scrollDamp;
     dragRotY += (targetDragRotY - dragRotY) * orbitDamp;
     dragRotX += (targetDragRotX - dragRotX) * orbitDamp;
+    smoothZoom += (targetZoom - smoothZoom) * orbitDamp;
 
     applyProgress(state.smoothProgress, clock);
     renderer.render(scene, camera);
@@ -1031,7 +1083,50 @@ export function initUnbox3D(): void {
 
   const dom = renderer.domElement;
   dom.style.cursor = 'grab';
+  dom.style.touchAction = 'pan-y';
+
+  const setTargetZoom = (nextZoom: number) => {
+    targetZoom = clampZoom(Math.round(nextZoom * 100) / 100);
+    updateZoomUI(canZoomNow);
+    if (prefersReducedMotion) {
+      smoothZoom = targetZoom;
+      renderFrame();
+    }
+  };
+
+  zoomInBtn?.addEventListener('click', () => setTargetZoom(targetZoom + 0.25));
+  zoomOutBtn?.addEventListener('click', () => setTargetZoom(targetZoom - 0.25));
+  zoomResetBtn?.addEventListener('click', () => {
+    setTargetZoom(targetZoom > 1.05 ? MIN_ZOOM : MAX_ZOOM);
+  });
+
+  // Trackpad/desktop pinch-zoom (Ctrl+Wheel) when box is open
+  dom.addEventListener(
+    'wheel',
+    (e) => {
+      if (!canZoomNow || (!e.ctrlKey && !e.metaKey)) return;
+      e.preventDefault();
+      const delta = -e.deltaY * 0.004;
+      setTargetZoom(targetZoom + delta);
+    },
+    { passive: false }
+  );
+
+  const getPinchDistance = (): number => {
+    const pts = Array.from(activePointers.values());
+    if (pts.length < 2) return 0;
+    return Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+  };
+
   dom.addEventListener('pointerdown', (e) => {
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePointers.size === 2) {
+      isDragging = false;
+      pinchStartDist = getPinchDistance();
+      pinchStartZoom = targetZoom;
+      dom.style.cursor = 'grab';
+      return;
+    }
     isDragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
@@ -1039,7 +1134,15 @@ export function initUnbox3D(): void {
     dom.setPointerCapture(e.pointerId);
   });
   dom.addEventListener('pointermove', (e) => {
-    if (isDragging) {
+    if (activePointers.has(e.pointerId)) {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+    if (activePointers.size === 2 && canZoomNow && pinchStartDist > 10) {
+      const ratio = getPinchDistance() / pinchStartDist;
+      setTargetZoom(pinchStartZoom * ratio);
+      return;
+    }
+    if (isDragging && activePointers.size <= 1) {
       targetDragRotY += (e.clientX - lastX) * 0.008;
       // Full 360° vertical rotation unlocked so users can flip the box and inspect the underside design
       targetDragRotX += (e.clientY - lastY) * 0.008;
@@ -1050,7 +1153,7 @@ export function initUnbox3D(): void {
         dragRotX = targetDragRotX;
         renderFrame();
       }
-    } else if (!prefersReducedMotion) {
+    } else if (!prefersReducedMotion && !isDragging) {
       const rect = dom.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -1058,9 +1161,13 @@ export function initUnbox3D(): void {
       targetHoverX = ny * 0.09;
     }
   });
-  const endDrag = () => {
+  const endDrag = (e?: PointerEvent) => {
+    if (e) activePointers.delete(e.pointerId);
     if (isDragging) {
       resumeAutoAt = performance.now() + 2400;
+    }
+    if (activePointers.size < 2) {
+      pinchStartDist = 0;
     }
     isDragging = false;
     dom.style.cursor = 'grab';

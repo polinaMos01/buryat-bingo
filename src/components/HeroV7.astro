@@ -29,8 +29,8 @@ const {
   boxImage,
   boxAlt,
   heroCopy = {
-    titleLine1: 'Family',
-    titleLine2: 'Board',
+    titleLine1: 'Board',
+    titleLine2: 'Family',
     titleLine3: 'Game',
     description:
       'Learn Buryat words and discover Buryat culture through play. Explore the traditions, foods, and everyday life of Buryatia with 64 illustrated cards in Buryat and English.',
@@ -44,6 +44,13 @@ const {
 
   <!-- Full-bleed frameless 3D WebGL stage spanning 100% of Hero so the box, open lid, boards & cards never clip -->
   <div class="unbox-canvas-layer" id="unbox-canvas-wrap" aria-label="Interactive 3D Buryat Bingo box — auto-rotates, drag 360 degrees, scroll to unbox"></div>
+
+  <!-- Compact zoom pill shown once the box opens (max +50% / 1.5x zoom) -->
+  <div class="unbox-zoom-controls" id="unbox-zoom-controls" aria-hidden="true">
+    <button type="button" class="unbox-zoom-btn" id="unbox-zoom-out" aria-label="Zoom out open box" title="Zoom out" disabled>−</button>
+    <button type="button" class="unbox-zoom-readout" id="unbox-zoom-reset" aria-label="Reset zoom to 100%" title="Reset / Toggle zoom">100%</button>
+    <button type="button" class="unbox-zoom-btn" id="unbox-zoom-in" aria-label="Zoom in up to 50%" title="Zoom in (+50% max)">+</button>
+  </div>
 
   <div class="container hero-content-layer">
     <div class="hero-copy" id="hero-copy-block">
@@ -315,6 +322,72 @@ const {
 
   .unbox-fallback__token {
     height: 48px !important;
+  }
+
+  .unbox-zoom-controls {
+    position: absolute;
+    right: clamp(0.85rem, 2.5vw, 1.75rem);
+    bottom: clamp(0.85rem, 2.5vw, 1.5rem);
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(23, 60, 145, 0.16);
+    box-shadow: 0 10px 26px rgba(16, 42, 81, 0.14);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+  }
+
+  .unbox-zoom-controls.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .unbox-zoom-btn,
+  .unbox-zoom-readout {
+    border: none;
+    background: transparent;
+    color: var(--bg-navy);
+    font-family: var(--font-body);
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 999px;
+    transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .unbox-zoom-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 1.05rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+  }
+
+  .unbox-zoom-readout {
+    min-width: 48px;
+    height: 30px;
+    padding-inline: 0.4rem;
+    font-size: 0.78rem;
+    letter-spacing: -0.01em;
+  }
+
+  .unbox-zoom-btn:hover:not(:disabled),
+  .unbox-zoom-readout:hover {
+    background: rgba(23, 60, 145, 0.1);
+    color: var(--bg-royal);
+  }
+
+  .unbox-zoom-btn:disabled {
+    opacity: 0.34;
+    cursor: default;
   }
 
   /* Section 2 — Signature Honey Gold Game at a Glance bar */
