@@ -168,28 +168,28 @@ const {
     align-items: flex-end;
     justify-content: center;
     width: 100%;
-    height: 390px;
-    padding-bottom: 16px;
-    margin-bottom: 2.15rem;
+    height: 416px;
+    padding-bottom: 38px;
+    margin-bottom: 1.35rem;
   }
 
-  /* Distinctly darker deep-navy oval beneath each visual cluster on the royal blue surface */
+  /* Distinctly darker deep-navy oval beneath each visual cluster aligned to one baseline */
   .cluster-shadow {
     position: absolute;
-    bottom: 2px;
-    width: 90%;
-    height: 82px;
+    bottom: 6px;
+    width: 88%;
+    height: 76px;
     border-radius: 50%;
     background: radial-gradient(ellipse at center, rgba(7, 20, 54, 0.62) 0%, rgba(7, 20, 54, 0.36) 58%, rgba(7, 20, 54, 0) 80%);
     pointer-events: none;
   }
 
-  /* 64 picture cards — scaled -30% relative to earlier oversized cluster */
+  /* 64 picture cards — scaled -30%, resting flush on cluster baseline */
   .cards-stack {
     position: relative;
     z-index: 1;
     width: 344px;
-    height: 324px;
+    height: 298px;
     transform: scale(0.72);
     transform-origin: center bottom;
   }
@@ -225,12 +225,12 @@ const {
   .world-cluster:hover .cs-f-2 { transform: translateY(-6px); }
   .world-cluster:hover .cs-f-3 { transform: rotate(16deg) translate(5px, -4px); }
 
-  /* 12 bingo boards — enlarged +30% cleanly with bottom spacing */
+  /* 12 bingo boards — enlarged +30%, resting flush on the exact same cluster baseline */
   .boards-stack {
     position: relative;
     z-index: 1;
     width: 364px;
-    height: 332px;
+    height: 325px;
     transform: scale(1.16);
     transform-origin: center bottom;
   }
@@ -253,12 +253,12 @@ const {
   .world-cluster:hover .bs-2 { transform: rotate(-10deg) translateX(-5px) scale(0.97); }
   .world-cluster:hover .bs-1 { transform: rotate(9deg) translate(5px, -4px); }
 
-  /* 100 tokens — scaled -30% */
+  /* 100 tokens — scaled -30%, resting flush on the exact same cluster baseline */
   .tokens-scatter {
     position: relative;
     z-index: 1;
     width: 332px;
-    height: 256px;
+    height: 242px;
     transform: scale(0.72);
     transform-origin: center bottom;
   }
@@ -344,7 +344,8 @@ const {
     }
 
     .cluster-visual {
-      height: 345px;
+      height: 365px;
+      padding-bottom: 34px;
     }
   }
 
@@ -367,7 +368,10 @@ const {
     }
 
     .cluster-visual {
-      height: 335px;
+      height: auto;
+      min-height: 220px;
+      padding-top: 1.25rem;
+      padding-bottom: 32px;
     }
   }
 </style>
