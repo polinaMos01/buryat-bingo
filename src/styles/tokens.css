@@ -6,8 +6,8 @@
   --bg-ice-tint: #f1f6fb;
 
   --bg-royal: #173c91;
-  --bg-royal-glow: #4171c6;
-  --bg-royal-deep: #0e2a6b;
+  --bg-royal-glow: #173c91;
+  --bg-royal-deep: #173c91;
   --bg-navy: #102b66;
   --bg-footer: #f7f9fc;
 
@@ -21,13 +21,13 @@
   --bg-cream: #fff9e9;
   --bg-card: #ffffff;
 
-  --accent-red: #b33a25;
-  --accent-red-hover: #972e1c;
+  --accent-red: #e41116;
+  --accent-red-hover: #c40e13;
   --gold: #ffcb55;
 
-  --ink: #102a51;
-  --ink-muted: #3a4960;
-  --ink-subtle: #5a6a82;
+  --ink: #173c91;
+  --ink-muted: #173c91;
+  --ink-subtle: #173c91;
   --ink-on-dark: #fff9e9;
   --ink-on-dark-body: #edf0f6;
   --ink-on-dark-muted: #c8d5ee;
