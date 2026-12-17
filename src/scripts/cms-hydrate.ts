@@ -69,7 +69,10 @@ export function applyCmsData(data: Record<string, any>): void {
     const items: string[] = [];
     if (c.email?.trim()) {
       const email = c.email.trim();
-      items.push(`<a href="mailto:${escapeHtml(email)}" class="footer-contact-link">${escapeHtml(email)}</a>`);
+      items.push(
+        `<span class="footer-contact-prefix">Contact us: </span>` +
+          `<a href="mailto:${escapeHtml(email)}" class="footer-contact-link">${escapeHtml(email)}</a>`
+      );
     }
     if (c.phone?.trim()) {
       const phone = c.phone.trim();
